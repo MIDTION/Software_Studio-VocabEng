@@ -42,7 +42,9 @@ npm ci --ignore-scripts
 npm test
 ```
 
-ชุดทดสอบใช้ PostgreSQL ผ่าน PGlite และตั้ง `auth.uid()`/roles สำหรับทดสอบ SQL ในเครื่อง เป็นการทดสอบการให้สิทธิ์, ตรวจคำตอบ และข้อมูลของผู้ใช้จริงใน SQL ไม่ใช่การทดสอบ JWT, PostgREST, Storage หรือเครือข่ายหลาย session บน Supabase
+ชุดทดสอบ `npm test` ใช้ PostgreSQL ผ่าน PGlite และตั้ง `auth.uid()`/roles สำหรับทดสอบ SQL ในเครื่อง ไม่ใช่การทดสอบ JWT, PostgREST, Storage หรือเครือข่ายหลาย session บน Supabase
+
+ทดสอบการส่งพร้อมกันเพิ่มเติมด้วย `VOCABENG_TEST_PGPORT=<port> node tests/backend-concurrency.mjs` ใน Bash โดยใช้ PostgreSQL **cluster ทดสอบที่แยกจากข้อมูลจริง** บน `127.0.0.1` และ role ทดสอบ `vocabeng_test` ที่สร้างฐานข้อมูลและ roles ได้ สคริปต์สร้างฐานข้อมูลชื่อสุ่ม โหลด migration แล้วลบเฉพาะฐานข้อมูลนั้นเมื่อจบ ครอบคลุมทั้งส่ง UUID เดิมพร้อมกัน (ได้ receipt เดิม) และส่งคนละ UUID พร้อมกัน (ให้ EXP ครั้งเดียว)
 
 เมื่อมี Supabase project สำหรับทดสอบ ให้นำ SQL ใน `supabase/migrations/` รันตามลำดับ **บนฐานข้อมูลทดสอบเปล่า** ตรวจ RPC ด้วยบัญชีทดสอบสองบัญชีผ่าน Supabase JS และกำหนด Auth สำหรับคนที่ได้รับเชิญ ตรวจการส่งคำขอพร้อมกันผ่าน Supabase ก่อนปล่อยจริง สำหรับ Listening ให้ทีมบันทึกเสียงตามบทสนทนาใน migration ด้วยสื่อที่มีสิทธิ์ใช้ จากนั้นอัปโหลด `campus-calls.wav` ไป bucket `lesson-audio` และตั้ง policy ให้บัญชีที่อนุญาตอ่านเท่านั้น (`audioPath` เป็นชื่อไฟล์ ไม่ใช่ URL) ทดสอบเล่นเสียงและขอ URL ของไฟล์ผ่านบัญชีจริงก่อนเดโม ส่วน Transcript ส่งจาก RPC หลังส่งคำตอบเท่านั้น
 
