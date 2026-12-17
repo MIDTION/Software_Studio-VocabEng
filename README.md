@@ -77,7 +77,8 @@
 - [x] ออกแบบหน้าจอ Desktop และเชื่อมเส้นทางหลักใน Figma
 - [x] สร้างโมเดลและตัวอย่าง Motion ของ Berry ใน Blender
 - [ ] ยืนยันรูปแบบข้อสอบ จำนวนข้อ เวลา เกณฑ์คะแนน และเงื่อนไขการฟังกับมหาวิทยาลัย
-- [ ] เลือก Tech Stack วิธีเข้าสู่ระบบ และแหล่งโจทย์กับเสียงที่มีสิทธิ์ใช้งาน
+- [x] เลือก Next.js App Router, TypeScript, Tailwind CSS และ Supabase Auth + PostgreSQL
+- [ ] ตรวจแหล่งโจทย์และเสียงที่มีสิทธิ์ใช้งาน และทดสอบบัญชีจริง
 
 ### ระยะ 2 — เวอร์ชันแรกที่เรียนได้จริง (MVP)
 
@@ -108,4 +109,14 @@ git clone https://github.com/MIDTION/Software_Studio-VocabEng.git
 cd Software_Studio-VocabEng
 ```
 
-ยังไม่มีคำสั่งรันหน้าเว็บจริงใน branch หลังบ้านนี้ สำหรับการทดสอบ SQL ใช้ Node.js 24 แล้วรัน `npm ci --ignore-scripts` และ `npm test` ดู [วิธีติดตั้ง Backend และข้อตกลง RPC สำหรับ Frontend](docs/backend-handoff.md)
+ใช้ Node.js 24 กับ npm ที่ root ของ repository:
+
+```bash
+git switch dev
+npm ci --ignore-scripts
+npm run dev
+```
+
+เปิด http://localhost:3000 เพื่อดูหน้าโครงบทเรียน Next.js ที่ยังไม่ได้เชื่อมบัญชีจริง สำหรับการเชื่อม Supabase ให้คัดลอก `.env.example` เป็น `.env.local` บนเครื่อง แล้วใช้ URL และ publishable key เท่านั้น ห้าม commit ไฟล์จริง
+
+ก่อนส่ง PR ให้รัน `npm test`, `npm run typecheck` และ `npm run build` ดู [ข้อตกลง RPC และการทดสอบ PostgreSQL](docs/backend-handoff.md) และ [วิธีส่งงานเข้า dev](docs/workflow.md) โปรเจกต์ Supabase ทดสอบลง migration สองชุดแรกแล้ว ห้ามรันซ้ำ
