@@ -1,6 +1,11 @@
 ﻿# แผน Frontend ของ MIDTION
 
-## จุดทำต่อ ณ 17 ธันวาคม 2026
+## จุดทำต่อ ณ 18 ธันวาคม 2026
+
+- [x] รวม Backend ถึง `2d0a431` และ RPC client เข้า dev แล้ว ชุดทดสอบรวม Backend, โครงสร้างและเดโมผ่าน 22/22 ด้วย `npm test` และ `npm run typecheck` ผ่าน
+- [ ] ตรวจการเรียก RPC จากหน้าเว็บด้วยสองบัญชีหลังยืนยัน migrations บน Supabase รอบนี้ยังไม่ได้ตรวจผ่านหน้าเว็บหรือทดสอบระบบ hosted
+
+## บันทึก 17 ธันวาคม 2026
 
 รวม `feat/frontend` ถึง `6f5b799` เข้า `dev` แบบ fast-forward แล้ว ตรวจบน dev ผ่าน production build, npm test 13/13 และ Playwright 11/11 ขั้นต่อไป TEE รับงานจาก dev ตาม [คู่มือส่งต่อ](frontend-handoff.md) ผลทดสอบหน้าเว็บใช้ข้อมูลจำลอง
 

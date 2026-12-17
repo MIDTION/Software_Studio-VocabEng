@@ -1,3 +1,4 @@
-# Campus calls — dev audio
+# Unit 01 — dev audio
 
 The WAV is synthetic test audio from FFmpeg/libflite (`slt` for Mina, `awb` for Ben), based on the project-written transcript in [the content migration](../../../database/supabase/migrations/202612170002_campus_content.sql). It is not recorded exam audio. Use it for integration testing; replace it with team-approved audio before release if needed. Upload to the private `lesson-audio` bucket as `campus-calls.wav`; do not place it in the frontend public directory.
+`short-talks.wav` uses FFmpeg/libflite voice `slt` for the photography-workshop announcement in [the Unit 01 expansion migration](../../../database/supabase/migrations/202612170004_unit01_expansion.sql). After approval, upload it as `short-talks.wav` in the same private bucket with content type `audio/wav`. Keep these test files out of the frontend public directory.

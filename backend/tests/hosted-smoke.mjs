@@ -32,16 +32,9 @@ async function createLearner() {
   checked(await c.auth.signInWithPassword({ email,password }),'sign in disposable learner');
   return c;
 }
-try {
-  assert.ok((await guest.rpc('learning_overview')).error,'Guests must not read the overview');
-  assert.ok((await guest.storage.from('lesson-audio').createSignedUrl('campus-calls.wav',60)).error,'Guests must not sign the audio URL');
-  const a=await createLearner(), b=await createLearner();
-  for (const c of [a,b]) assert.equal((await overview(c)).completed,0);
-  const intro=checked(await a.rpc('get_lesson',{p_lesson:'campus-calls'}),'read Campus calls');
-  assert.equal(intro.questions.length,5);
-  assert.equal(intro.audioPath,'campus-calls.wav');
-  assert.doesNotMatch(JSON.stringify(intro),/correctChoice|transcript|explanation/i);
-  const { signedUrl }=checked(await a.storage.from('lesson-audio').createSignedUrl(intro.audioPath,60),'sign lesson audio');
+async function verifyAudio(c, path) {
+  assert.ok((await guest.storage.from('lesson-audio').createSignedUrl(path,60)).error,'Guests must not sign an audio URL');
+  const { signedUrl }=checked(await c.storage.from('lesson-audio').createSignedUrl(path,60),'sign lesson audio');
   const res=await fetch(signedUrl);
   assert.equal(res.status,200);
   assert.match(res.headers.get('content-type')??'',/^audio\/(x-)?wav/i);
@@ -49,6 +42,24 @@ try {
   assert.equal(bytes.toString('ascii',0,4),'RIFF');
   assert.equal(bytes.toString('ascii',8,12),'WAVE');
   assert.ok(bytes.length>44);
+}
+
+try {
+  assert.ok((await guest.rpc('learning_overview')).error,'Guests must not read the overview');
+  const a=await createLearner(), b=await createLearner();
+  const expectedLessons=['present-simple','campus-calls','past-simple','short-talks'];
+  for (const c of [a,b]) {
+    const home=await overview(c);
+    assert.equal(home.completed,0);
+    assert.deepEqual(home.lessons.map(l=>l.slug),expectedLessons);
+  }
+  for(const [lesson,path] of [['campus-calls','campus-calls.wav'],['short-talks','short-talks.wav']]) {
+    const intro=checked(await a.rpc('get_lesson',{p_lesson:lesson}),'read listening lesson');
+    assert.equal(intro.questions.length,5);
+    assert.equal(intro.audioPath,path);
+    assert.doesNotMatch(JSON.stringify(intro),/correctChoice|transcript|explanation/i);
+    await verifyAudio(a,path);
+  }
   const key=randomUUID(), wrong=['a','a','a','a','a'];
   const [r1,r2]=await Promise.all(Array.from({length:2},()=>submit(a,'present-simple',key,wrong)));
   assert.deepEqual(r1,r2);
@@ -63,10 +74,52 @@ try {
   const listening=await Promise.all([randomUUID(),randomUUID()].map(k=>submit(a,'campus-calls',k,['a','b','c','c','a'])));
   assert.deepEqual(listening.map(r=>r.xpAward).sort((x,y)=>x-y),[0,75]);
   assert.match(listening[0].transcript,/quarter past eight/i);
-  assert.equal((await overview(a)).completed,2);
-  assert.equal((await overview(a)).xp,100);
+  assert.equal((await overview(a)).nextLesson,'past-simple');
+  const past=await submit(a,'past-simple',randomUUID(),['b','c','a','d','b']);
+  assert.equal(past.score,5);
+  assert.equal(past.transcript,null);
+  assert.equal((await overview(a)).nextLesson,'short-talks');
+  const talks=await submit(a,'short-talks',randomUUID(),['b','c','a','d','b']);
+  assert.equal(talks.score,5);
+  assert.match(talks.transcript,/Science Building/i);
+  const finished=await overview(a);
+  assert.equal(finished.completed,4);
+  assert.equal(finished.nextLesson,null);
+  assert.equal(finished.xp,250);
+  assert.deepEqual(finished.skills,{grammar:{correct:6,total:10},listening:{correct:10,total:10}});
   assert.equal((await overview(b)).completed,1);
-  console.log('PASS hosted: two Auth logins, four learning RPCs, isolated progress, safe retries, signed WAV download');
+
+  // Verify 006: Root Word Universe, saved_vocab isolation, and quiz
+  assert.ok((await guest.rpc('get_root_universe')).error, 'Guests must not read root universe');
+  const universeA = checked(await a.rpc('get_root_universe', { p_cefr: 'C1', p_query: null }), 'read C1 root universe');
+  assert.ok(universeA.words.length >= 2 && universeA.words.every(w => w.cefr === 'C1'));
+  const savedCard = checked(await a.rpc('save_vocab_card', { p_word_slug: 'credible', p_saved: true, p_mastered: true }), 'save vocab card');
+  assert.equal(savedCard.saved, true);
+  assert.equal(savedCard.mastered, true);
+  const universeB = checked(await b.rpc('get_root_universe', { p_cefr: null, p_query: 'credible' }), 'read learner B root universe');
+  assert.equal(universeB.words[0].saved, false);
+  const quiz = checked(await a.rpc('get_vocab_quiz', { p_limit: 4 }), 'read vocab quiz');
+  assert.equal(quiz.length, 4);
+
+  // Verify 007: Advanced Proficiency Exams (B2-C2) & isolation from Unit 01
+  assert.ok((await guest.rpc('list_advanced_exams')).error, 'Guests must not list advanced exams');
+  const examList = checked(await a.rpc('list_advanced_exams'), 'list advanced exams');
+  assert.deepEqual(examList.map(e => e.slug), ['advanced-c1-c2-drill', 'exit-b2-c1-mock']);
+  const examDetail = checked(await a.rpc('get_advanced_exam', { p_exam_slug: 'advanced-c1-c2-drill' }), 'get advanced exam');
+  assert.doesNotMatch(JSON.stringify(examDetail), /correctIndices|explanation|distractorRationales/i);
+  const examKey = randomUUID();
+  const examReceipt = checked(await a.rpc('submit_advanced_exam', {
+    p_exam_slug: 'advanced-c1-c2-drill',
+    p_request_key: examKey,
+    p_answers: [[0, 2], [0, 3], [1, 3], [1], [0, 2], [1]],
+    p_duration_seconds: 360,
+  }), 'submit advanced exam');
+  assert.equal(examReceipt.score, 6);
+  assert.equal(examReceipt.estimatedCefr, 'C2');
+  assert.deepEqual(await overview(a), finished);
+  assert.deepEqual(checked(await b.rpc('get_advanced_exam_history'), 'read learner B exam history'), []);
+
+  console.log('PASS hosted: two Auth logins, four learning RPCs, isolated progress, safe retries, both signed WAV downloads');
 } finally {
   let failed=0;
   for (const id of users) {

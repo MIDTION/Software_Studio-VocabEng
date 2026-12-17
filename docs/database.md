@@ -54,6 +54,13 @@ erDiagram
 | `questions` | คีย์ร่วมบท+ลำดับ ตัวเลือก `text[]` 4 ค่าไม่เป็น null คำตอบ `a`–`d` ตรงตามลำดับ เก็บเหตุผลไว้ในฐานข้อมูล |
 | `attempts` | คีย์ร่วมผู้เรียน+UUID คำขอ เก็บชุดคำตอบและ receipt ที่ส่งกลับ เลือกครั้งล่าสุดตาม id มากที่สุดต่อบท ไม่ใช้ timestamp ตัดสินเมื่อชนกัน |
 | `progress` | คีย์ร่วมผู้เรียน+บท จบครั้งแรกเมื่อส่งคำตอบครบแม้ผิดทั้งหมด เก็บ XP ครั้งเดียว: 20 + 5 ต่อข้อถูก + 30 เมื่อถูกครบ ไม่บวกเพิ่มเมื่อฝึกซ้ำ |
+| `morphemes` | รากศัพท์/คำอุปสรรค/ปัจจัย (`prefix`, `root`, `suffix`), รูปคำ และความหมาย |
+| `vocab_words` | คลังคำศัพท์ระดับ `A1`–`C2`, ชนิดคำ, ความหมาย และประโยคตัวอย่าง |
+| `vocab_morphemes` | ตารางเชื่อมหลายต่อหลายระหว่างคำศัพท์กับหน่วยคำเรียงตาม `position` |
+| `saved_vocab` | Flashcards ของผู้เรียนแต่ละคน (`learner`, `word_slug`, `mastered`, `review_count`) แยกขาดจาก `progress`/`attempts` |
+| `exam_sets` | ชุดข้อสอบระดับสูง (`exit-b2-c1-mock`, `advanced-c1-c2-drill`), ระดับเป้าหมาย และเวลาสอบ |
+| `exam_items` | ข้อสอบ B2–C2 แยกทักษะ (`grammar`, `vocabulary`, `reading`) พร้อม `correct_indices` และ `distractor_rationales` |
+| `exam_sessions` | ประวัติการส่งข้อสอบระดับสูงของแต่ละคน (`learner`, `request_key`, `accuracy_percent`, `estimated_cefr`) แยกจากบทฝึก Unit 01 |
 
 ลบผู้ใช้แล้ว attempts/progress ของคนนั้นถูกลบตาม FK ส่วนการแก้ลำดับโจทย์ที่มีประวัติแล้วต้องออก slug รุ่นใหม่หรือวาง migration ย้ายประวัติ ไม่เขียนทับให้เฉลยเดิมจับคู่ผิด ใช้ `lesson-audio` แบบ private สำหรับสื่อที่จะอัปโหลด ห้ามนำ key ลับใส่ Git
 
