@@ -46,17 +46,39 @@ npm test
 
 ทดสอบการส่งพร้อมกันเพิ่มเติมด้วย `VOCABENG_TEST_PGPORT=<port> node backend/tests/backend-concurrency.mjs` ใน Bash โดยใช้ PostgreSQL **cluster ทดสอบที่แยกจากข้อมูลจริง** บน `127.0.0.1` และ role ทดสอบ `vocabeng_test` ที่สร้างฐานข้อมูลและ roles ได้ สคริปต์สร้างฐานข้อมูลชื่อสุ่ม โหลด migration แล้วลบเฉพาะฐานข้อมูลนั้นเมื่อจบ ครอบคลุมทั้งส่ง UUID เดิมพร้อมกัน (ได้ receipt เดิม) และส่งคนละ UUID พร้อมกัน (ให้ EXP ครั้งเดียว)
 
-เมื่อมี Supabase project สำหรับทดสอบ ให้นำ SQL ใน `database/supabase/migrations/` รันตามลำดับ **บนฐานข้อมูลทดสอบเปล่า** ตรวจ RPC ด้วยบัญชีทดสอบสองบัญชีผ่าน Supabase JS และกำหนด Auth สำหรับคนที่ได้รับเชิญ ตรวจการส่งคำขอพร้อมกันผ่าน Supabase ก่อนปล่อยจริง สำหรับ Listening ให้ทีมบันทึกเสียงตามบทสนทนาใน migration ด้วยสื่อที่มีสิทธิ์ใช้ จากนั้นอัปโหลด `campus-calls.wav` ไป bucket `lesson-audio` และตั้ง policy ให้บัญชีที่อนุญาตอ่านเท่านั้น (`audioPath` เป็นชื่อไฟล์ ไม่ใช่ URL) ทดสอบเล่นเสียงและขอ URL ของไฟล์ผ่านบัญชีจริงก่อนเดโม ส่วน Transcript ส่งจาก RPC หลังส่งคำตอบเท่านั้น
+### Supabase dev และเสียง Campus calls
+
+โปรเจกต์ทดสอบ `dlzanvomievdgbtlsman` มี migration ทั้งสามแล้ว **ไม่ต้องรันซ้ำ**:
+
+| ไฟล์ Git | เวอร์ชันใน Supabase dev |
+|---|---|
+| `202612170001_learning.sql` | `20261217142117` |
+| `202612170002_campus_content.sql` | `20261217142139` |
+| `202612170003_lesson_audio.sql` | `20261217151404` |
+
+Supabase Management Tool ตั้งหมายเลขคนละชุดกับ git ต้องเทียบ migration history ก่อนเปิด deploy อัตโนมัติ อย่ารันซ้ำเพียงเพราะเลขต่างกัน
+
+`audioPath` เป็นชื่อไฟล์ ไม่ใช่ URL: หลังเข้าสู่ระบบ Frontend ใช้ `supabase.storage.from('lesson-audio').createSignedUrl(audioPath, 900)` แล้วใช้ `signedUrl` กับ `<audio>` เมื่อโหลดไม่สำเร็จให้กดลองใหม่และขอ URL ใหม่ ใช้ได้ทั้ง client หรือ server ที่ส่ง session ของผู้เรียนเอง ไม่ต้องใช้ service role และไม่เก็บลิงก์แบบใช้ร่วมกันข้ามผู้ใช้ URL มีอายุ และใช้ได้โดยผู้ถือ URL จนหมดอายุ ไฟล์ [campus-calls.wav](../backend/fixtures/audio/campus-calls.wav) เป็นเสียงสังเคราะห์สำหรับทดสอบ ตรงตาม Transcript ในฐานข้อมูล ไม่ใช่เสียงข้อสอบจริง หากเปลี่ยนไฟล์ให้ตรวจการออกเสียงและคำถามซ้ำ
+
+### Hosted smoke test
+
+```bash
+node backend/tests/hosted-smoke.mjs
+```
+
+รันจาก root เฉพาะ Supabase **โปรเจกต์ทดสอบที่ได้รับอนุญาต** หลังตั้งตัวแปร `VOCABENG_DEV_REF`, `VOCABENG_DEV_URL`, `VOCABENG_PUBLISHABLE_KEY` และ `VOCABENG_TEST_ADMIN_KEY` ผ่านสภาพแวดล้อมที่ปลอดภัย ห้ามใส่ admin key ใน `frontend/.env.local`, log, Git หรือแชต สคริปต์สร้างผู้เรียนชั่วคราวสองราย (ไม่ส่งอีเมล) ล็อกอินด้วย publishable key แล้วลบบัญชีและข้อมูลของบัญชีทดลองหลังจบ
+
+ผลทดสอบบน hosted dev: Auth สองบัญชี, RPC ทั้งสี่, การแยกผลข้ามบัญชี, การส่งซ้ำและส่งพร้อมกัน, การปฏิเสธ guest และการดาวน์โหลด WAV ผ่าน signed URL ผ่านทั้งหมด ตรวจหลังทดสอบว่าไม่เหลือบัญชีทดสอบหรือผลเรียนที่สร้างขึ้น ยังไม่ได้ทดสอบการเล่นจริงใน Next.js บนมือถือหรือกลุ่มผู้ใช้จริง
 
 ## สถานะฝั่ง Backend ตามรอบ
 
-| สัปดาห์ | หลักฐานที่อยู่ใน branch นี้ | เงื่อนไขที่ยังไม่ผ่านการยืนยัน |
+| สัปดาห์ | ผลที่มี | งานร่วมที่เหลือ |
 |---|---|---|
-| 1–2 | ERD, schema, ข้อมูลแบบฝึกสองบท และข้อตกลงข้อมูลกับ Frontend | ทีมทวนข้อกำหนดรายวิชาและสื่อเสียง |
-| 3–4 | SQL สำหรับ Grammar, สิทธิ์ และความคืบหน้า | เชื่อม Auth จริงและให้ Frontend กดเส้นทางจบจนถึงฐานข้อมูล |
-| 5–6 | ตรวจ Listening, Transcript, Mistake Review และ EXP | อัปโหลดเสียงและทดสอบเครือข่ายขาด/ส่งพร้อมกันบน Supabase |
-| 7–8 | ผลถูก/ทั้งหมดแยกทักษะใน RPC | Frontend แสดงผลและทดสอบว่าเกมเดิมไม่แก้ผลเรียน |
-| 9–10 | SQL tests ในเครื่องและ workflow บน GitHub | ทดสอบบัญชีจริง, มือถือ, เบราว์เซอร์ และให้เพื่อนลอง |
-| 11–12 | เกณฑ์ปล่อยรุ่นอยู่ในแผนหลัก | เก็บผลจริงและ sign-off ก่อน deploy; ยังไม่เปิดบริการในงานนี้ |
+| 1–2 | ERD, schema, ข้อมูลแบบฝึกสองบทและสัญญา RPC | ทีมทวนข้อกำหนดรายวิชาและอนุมัติเสียงที่จะใช้จริง |
+| 3–4 | Supabase Auth และ Grammar ผ่าน hosted smoke | เพื่อนเชื่อมหน้า Login และ Map |
+| 5–6 | Listening, signed WAV, Transcript, Mistake Review และ EXP ผ่าน hosted smoke | ทดสอบ player, การหมดอายุของลิงก์ และเครือข่ายขาดผ่าน UI |
+| 7–8 | RPC คืนผลถูก/ทั้งหมดรายทักษะ | หน้า Dashboard และการทดสอบเกมไม่กระทบผลเรียน |
+| 9–10 | มี SQL tests, native concurrency และ hosted smoke | ทดสอบครบเส้นทางบนเว็บและอุปกรณ์จริง |
+| 11–12 | มีเกณฑ์ปล่อยรุ่น | เก็บ UAT และ sign-off ก่อนเปิดให้เพื่อน |
 
-ไม่รวม Placement, Mock Exam, Streak, Shop หรือการย้ายเกมและ Canvas ใน branch หลังบ้านนี้
+ไม่รวม Placement, Mock Exam, Streak, Shop หรือการย้ายเกมและ Canvas ใน branch นี้

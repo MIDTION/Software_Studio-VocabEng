@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test backend/tests/backend.test.mjs tests/structure.test.mjs design/berry-island/smoke.test.cjs",
+    "test": "node --test backend/tests/*.test.mjs tests/structure.test.mjs design/berry-island/smoke.test.cjs",
     "dev": "next dev frontend",
     "build": "next build frontend",
     "start": "next start frontend",
