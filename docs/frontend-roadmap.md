@@ -2,6 +2,8 @@
 
 ## จุดทำต่อ ณ 17 ธันวาคม 2026
 
+รวม `feat/frontend` ถึง `6f5b799` เข้า `dev` แบบ fast-forward แล้ว ตรวจบน dev ผ่าน production build, npm test 13/13 และ Playwright 11/11 ขั้นต่อไป TEE รับงานจาก dev ตาม [คู่มือส่งต่อ](frontend-handoff.md) ผลทดสอบหน้าเว็บใช้ข้อมูลจำลอง
+
 MIDTION ทำเฉพาะ Frontend ตาม Figma ใช้ข้อมูลจำลอง งาน Supabase, Auth, RLS และการคำนวณคะแนนอยู่กับ TEE เดโม Frontend ครบ 23 เฟรมพร้อมส่งต่อ ดู [คู่มือสำหรับ TEE](frontend-handoff.md) ขั้นต่อไปตรวจ preview กับทีมและทดสอบมือถือจริง หลังเชื่อมระบบให้ตรวจผลสองบัญชีอีกครั้ง
 
 เปิด [สารบัญภาพ Desktop ใน branch นี้](../design/exit-exam-desktop/README.md) ก่อนเข้า Figma มี PNG ต้นฉบับ 1× ครบ 23 เฟรม ตรวจว่าเปิดได้และขนาด 1280 × 880 ทุกภาพแล้ว ดู [00 / Login](../design/exit-exam-desktop/00-login.png) ภาพเป็นแบบอ้างอิง ไม่มีเลเยอร์หรือการโต้ตอบของ prototype
