@@ -134,4 +134,4 @@ npm run dev
 
 เปิด http://localhost:3000 เพื่อดูหน้าโครงบทเรียน Next.js ที่ยังไม่ได้เชื่อมบัญชีจริง สำหรับการเชื่อม Supabase ให้คัดลอก `frontend/.env.example` เป็น `frontend/.env.local` บนเครื่อง แล้วใช้ URL และ publishable key เท่านั้น ห้าม commit ไฟล์จริง
 
-ก่อนส่ง PR ให้รัน `npm test`, `npm run typecheck` และ `npm run build` ดู [ข้อตกลง RPC และการทดสอบ PostgreSQL](docs/backend-handoff.md) และ [วิธีส่งงานเข้า dev](docs/workflow.md) โปรเจกต์ Supabase ทดสอบลง migration สองชุดแรกแล้ว ห้ามรันซ้ำ
+ก่อนส่ง PR ให้รัน `npm test`, `npm run typecheck` และ `npm run build` ดู [ข้อตกลง RPC และการทดสอบ PostgreSQL](docs/backend-handoff.md) และ [วิธีส่งงานเข้า dev](docs/workflow.md) โปรเจกต์ Supabase ทดสอบลง migration สำหรับ Unit 01 และ Storage แล้ว ห้ามรันซ้ำ ดูหมายเลขที่จับคู่ไว้ในคู่มือ Backend
