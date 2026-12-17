@@ -39,7 +39,7 @@
 
 ## สถาปัตยกรรมและเครื่องมือ
 
-- หน้าจอ: React + TypeScript + Vite + Tailwind + React Router, ใช้ SVG สำหรับเกาะและ Canvas เดิมสำหรับโลกศัพท์ โหลดเมื่อเข้าใช้ มี Mind Map เป็นทางเลือก
+- หน้าจอ: **Next.js (App Router) + TypeScript + Tailwind CSS** ใช้ routing ของ Next.js ไม่ต้องติดตั้ง Vite หรือ React Router สำหรับเว็บใหม่ เกาะใช้ SVG; เกมและ Canvas เดิมให้โหลดเมื่อเข้าใช้ และวางโค้ดที่ต้องใช้ `window`/Canvas ใน Client Component มี Mind Map เป็นทางเลือก
 - กติกาการเรียน: Supabase Auth ยืนยันผู้ใช้ ฟังก์ชัน PostgreSQL ตรวจสิทธิ์และคำตอบ บันทึกผลกับ EXP ใน transaction เดียว กำหนด unique key ป้องกันการให้รางวัลซ้ำ ไม่รับยอดคะแนนจาก Browser
 - ข้อมูล: PostgreSQL + RLS สำหรับข้อมูลส่วนตัว แยกเฉลยออกจากข้อมูลที่ผู้เรียนอ่านก่อนตอบ ใช้ Storage สำหรับเสียงที่มีสิทธิ์ใช้งาน ห้ามนำ secret key ใส่เว็บหรือ Git
 - เครื่องมือทดสอบ: Vitest สำหรับกติกาฝั่ง TypeScript, ทดสอบ SQL และ RLS ด้วยบัญชีแยก, Playwright สำหรับเส้นทางเรียน และใช้มือถือจริงตรวจเสียงกับประสิทธิภาพ
