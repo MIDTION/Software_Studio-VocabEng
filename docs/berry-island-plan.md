@@ -10,7 +10,7 @@
 
 | ลำดับ | เจ้าของงานที่เสนอ | งานและเกณฑ์รับ |
 | --- | --- | --- |
-| 1 · Design review | ทีม UI/UX | เทียบ [ต้นแบบคลิกได้](https://github.com/MIDTION/Software_Studio-VocabEng/blob/design/berry-island-mvp/design/berry-island/index.html) กับ Figma เดิม แล้วทำเฟรมคู่ New/Returning บนสำเนาหรือหน้า review แยก ผู้ทดสอบต้องบอกได้ว่าจบอะไร จะกดอะไร และฝึกทักษะใด โดยไม่ต้องอธิบายก่อน |
+| 1 · Design review | ทีม UI/UX | เทียบ [ต้นแบบคลิกได้](../design/berry-island/index.html) กับ Figma เดิม แล้วทำเฟรมคู่ New/Returning บนสำเนาหรือหน้า review แยก ผู้ทดสอบต้องบอกได้ว่าจบอะไร จะกดอะไร และฝึกทักษะใด โดยไม่ต้องอธิบายก่อน |
 | 2 · Learning MVP | ทีม Frontend + Content + Backend | Present simple และ Campus calls ต้องทำโจทย์จริง ดูเฉลยและทบทวนข้อผิดได้ เปิดใหม่เห็นผลเดิม และไม่รับ EXP ซ้ำจากผลเดิม ผู้เรียนใหม่เริ่มจาก Grammar ส่วนผู้กลับมาเห็นบทถัดไปตามข้อมูลที่บันทึก |
 | 3 · Explore & Play | ทีม 3D/เกม + Frontend | ตรวจการนำระบบเดิมกลับมาใช้ก่อนตัดสินใจพอร์ต เริ่มจากแยก UI ธีม Berry ออกจาก 3D และตรวจให้มี Mind Map เป็นทางเลือก จากนั้นทดลองเกมเดิมหนึ่งเกมโดยไม่เพิ่มเกมใหม่ เป้าหมายเดโมมี 3D และเกม แต่ไม่บล็อกการส่งมอบ Learning MVP |
 | 4 · วัดผล | ทีม Content + QA | ยืนยันข้อสอบกับมหาวิทยาลัยก่อนทำ Placement/Mock และ Dashboard แยกคะแนนรายทักษะ ร้านค้าและ Leaderboard ทำหลัง flow หลัก |
@@ -28,8 +28,6 @@
 ทีมจะสร้าง Learning Map ด้วย Next.js (App Router), TypeScript และ Tailwind CSS โดยใช้ SVG แสดงเกาะ แยกเครื่องเล่นเสียงและส่วนโต้ตอบเป็น Client Components และโหลด Canvas เมื่อผู้เรียนเปิดกิจกรรมเสริม
 
 ## เปิดต้นแบบและตรวจ
-
-ขั้นตอนนี้ใช้กับ branch `design/berry-island-mvp` ซึ่งเก็บต้นแบบ HTML แยกจากแอป Next.js
 
 เปิด `design/berry-island/index.html` ในเบราว์เซอร์โดยตรง ไม่ต้องติดตั้ง dependency หรือใช้บัญชี ตัวสลับผู้เรียนใช้สาธิตสถานะเท่านั้น ปุ่มเริ่มเปิดหน้าส่งต่อบทเรียนตัวอย่าง ยังไม่มีระบบข้อสอบ เสียง หรือบันทึกผล
 

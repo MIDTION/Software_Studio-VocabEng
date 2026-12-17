@@ -1,0 +1,28 @@
+{
+  "name": "vocabeng-software-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test backend/tests/backend.test.mjs tests/structure.test.mjs design/berry-island/smoke.test.cjs",
+    "dev": "next dev frontend",
+    "build": "next build frontend",
+    "start": "next start frontend",
+    "typecheck": "tsc -p frontend --noEmit"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "postcss": "8.5.35",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

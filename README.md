@@ -1,5 +1,9 @@
 # VocabEng — English Exit Exam
 
+**[เปิดแผนทั้งหมด: ERD, ฟีเจอร์, FR/NFR, User Story, Architecture และงานทีม](docs/README.md)** · [โค้ดสำหรับพัฒนา](https://github.com/MIDTION/Software_Studio-VocabEng/tree/dev)
+
+ใช้ `planning` สำหรับเอกสารและ `dev` สำหรับรวมงานก่อนออก PR ไป `main` รายการฟีเจอร์ระยะยาวด้านล่างไม่ใช่สถานะพร้อมเปิดใช้
+
 โปรเจกต์ Software Studio สำหรับนักศึกษาที่เตรียมสอบภาษาอังกฤษก่อนจบการศึกษา เน้น **Grammar** และ **Listening** ผู้เรียนเลือกบทจากแผนที่ ฝึกโจทย์สั้น ๆ อ่านเหตุผลที่ตอบผิด แล้วกลับมาฝึกจุดอ่อนก่อนลองสอบแบบจับเวลา มี **Berry** หมีแดง 3D เป็นเพื่อนร่วมเรียน
 
 **สถานะปัจจุบัน** อยู่ระหว่างออกแบบและวางแผนพัฒนา มีต้นแบบ Desktop ใน Figma 23 เฟรมและตัวอย่างแอนิเมชัน Berry ใน Blender ฟีเจอร์ด้านล่างเป็นขอบเขตที่วางแผนไว้ ตัวเลขในต้นแบบเป็นข้อมูลตัวอย่าง
@@ -8,7 +12,7 @@
 
 ## Design preview — Berry Island
 
-[แผนออกแบบและแบ่งงาน](docs/berry-island-plan.md) · [ไฟล์ต้นแบบ Learning Map](https://github.com/MIDTION/Software_Studio-VocabEng/blob/design/berry-island-mvp/design/berry-island/index.html) (ดาวน์โหลดหรือเปิดจากเครื่องเพื่อทดลองคลิก)
+[แผนออกแบบและแบ่งงาน](docs/berry-island-plan.md) · [ไฟล์ต้นแบบ Learning Map](design/berry-island/index.html) (ดาวน์โหลดหรือเปิดจากเครื่องเพื่อทดลองคลิก)
 
 ต้นแบบแสดง Unit 01 สองสถานะ: ผู้เรียนใหม่เริ่ม **Present simple** และผู้เรียนที่กลับมาเรียนต่อ **Campus calls** ใช้ธีม Berry ของทีม พร้อมภาพประกอบเกาะ 2.5D ส่วน 3D Globe, Mind Map และเกมคดีคำสุดท้ายจากเว็บเดิมเป็น **กิจกรรมเสริม** ที่วางแผนประเมินการนำกลับมาใช้ ไม่ใช่เงื่อนไขก่อนเรียนต่อ และยังไม่ได้ย้ายระบบมาในต้นแบบนี้
 
@@ -67,10 +71,17 @@
 ## Tech Stack สำหรับ MVP
 
 - **Frontend** ใช้ Next.js (App Router) กับ TypeScript และ Tailwind CSS
-- **Backend** ใช้ Next.js ฝั่งเซิร์ฟเวอร์ตรวจสิทธิ์และเรียกฟังก์ชันตรวจคำตอบใน Supabase
+- **Backend** ใช้ Supabase RPC ตรวจสิทธิ์และคำตอบใน PostgreSQL
 - **Database** ใช้ Supabase Database (PostgreSQL) เก็บบทเรียน ผลการเรียน และประวัติ EXP พร้อม Row Level Security (RLS) เพื่อแยกข้อมูลผู้เรียน
 - **Auth และ Storage** ใช้ Supabase Auth สำหรับบัญชีผู้เรียน และ Supabase Storage สำหรับไฟล์เสียง
-- **Testing** ใช้ Jest ทดสอบกติกาใน TypeScript และ Playwright ทดสอบเส้นทางเรียนตั้งแต่เข้าสู่ระบบจนถึงทบทวนข้อผิด
+- **Testing** ใช้ Node.js test runner สำหรับ RPC และต้นแบบ วางแผนใช้ Jest ทดสอบกติกาใน TypeScript และ Playwright ทดสอบเส้นทางเรียนตั้งแต่เข้าสู่ระบบจนถึงทบทวนข้อผิด
+
+## โครงสร้างโปรเจกต์
+
+- [frontend](frontend/src) — MIDTION ดูแล Next.js, UI และ Supabase client
+- [backend](backend/README.md) — TEE ดูแลกติกาและชุดทดสอบ RPC
+- [api](api/learning.ts) — ทั้งคู่ใช้ TypeScript กำหนดข้อมูลที่ส่งเข้า RPC ตาม [คู่มือ API](docs/backend-handoff.md)
+- [database](database/supabase/migrations) — TEE ดูแล SQL, RLS และฟังก์ชัน PostgreSQL
 
 ## แผนพัฒนา
 
@@ -81,8 +92,8 @@
 - [x] ออกแบบหน้าจอ Desktop และเชื่อมเส้นทางหลักใน Figma
 - [x] สร้างโมเดลและตัวอย่าง Motion ของ Berry ใน Blender
 - [ ] ยืนยันรูปแบบข้อสอบ จำนวนข้อ เวลา เกณฑ์คะแนน และเงื่อนไขการฟังกับมหาวิทยาลัย
-- [x] เลือก Next.js (App Router) สำหรับเว็บ
-- [ ] ยืนยันวิธีเข้าสู่ระบบผ่าน Supabase Auth และแหล่งโจทย์กับเสียงที่มีสิทธิ์ใช้งาน
+- [x] เลือก Next.js App Router, TypeScript, Tailwind CSS และ Supabase Auth + PostgreSQL
+- [ ] ตรวจแหล่งโจทย์และเสียงที่มีสิทธิ์ใช้งาน และทดสอบบัญชีจริง
 
 ### ระยะ 2 — เวอร์ชันแรกที่เรียนได้จริง (MVP)
 
@@ -113,4 +124,14 @@ git clone https://github.com/MIDTION/Software_Studio-VocabEng.git
 cd Software_Studio-VocabEng
 ```
 
-ขณะนี้ branch `dev` มีเฉพาะเอกสาร เมื่อสร้างแอป Next.js ในงาน B04 แล้ว ให้เพิ่มเวอร์ชันเครื่องมือ วิธีติดตั้ง ตัวแปรสภาพแวดล้อมตัวอย่าง การเตรียมฐานข้อมูล และคำสั่งรันกับทดสอบในส่วนนี้
+ใช้ Node.js 24 กับ npm ที่ root ของ repository:
+
+```bash
+git switch feat/frontend
+npm ci --ignore-scripts
+npm run dev
+```
+
+เปิด http://localhost:3000 เพื่อดูหน้าโครงบทเรียน Next.js ที่ยังไม่ได้เชื่อมบัญชีจริง สำหรับการเชื่อม Supabase ให้คัดลอก `frontend/.env.example` เป็น `frontend/.env.local` บนเครื่อง แล้วใช้ URL และ publishable key เท่านั้น ห้าม commit ไฟล์จริง
+
+ก่อนส่ง PR ให้รัน `npm test`, `npm run typecheck` และ `npm run build` ดู [ข้อตกลง RPC และการทดสอบ PostgreSQL](docs/backend-handoff.md) และ [วิธีส่งงานเข้า dev](docs/workflow.md) โปรเจกต์ Supabase ทดสอบลง migration สองชุดแรกแล้ว ห้ามรันซ้ำ
