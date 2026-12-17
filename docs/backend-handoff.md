@@ -24,7 +24,7 @@ erDiagram
 
 ## เรียกจาก React/Supabase JS
 
-ใช้ Supabase Auth และ publishable key ในเว็บ ไม่ใช้ secret หรือ service role key ใน Browser
+ใช้ Supabase Auth และ publishable key ในเว็บ (เรียกผ่าน [rpc.ts](../frontend/src/features/learning/rpc.ts) `learningApi`) ไม่ใช้ secret หรือ service role key ใน Browser
 
 | การเรียก `supabase.rpc(name, args)` | ผลตอบกลับ |
 |---|---|
@@ -32,6 +32,13 @@ erDiagram
 | `get_lesson`, `{ p_lesson }` โดยใช้ slug จาก `learning_overview.lessons` | `{ slug, title, skill, minutes, audioPath, questions }`; คำถามเรียงตาม `position`, `choices` เป็น array เรียง A–D; ไม่ส่งเฉลยหรือ Transcript |
 | `submit_lesson`, `{ p_lesson, p_request_key, p_answers }` | `{ lesson, requestKey, score, total, xpAward, feedback, transcript }`; คำตอบเป็น array ของ `a`–`d` เรียงตามคำถาม ต้องส่งครบ |
 | `mistake_review`, ไม่ส่ง args | array ของข้อที่ยังตอบผิดจากครั้งล่าสุดของแต่ละบท มี `lesson`, `skill`, `prompt`, `position`, `selectedChoice`, `correctChoice`, `correct`, `explanation` |
+| `get_root_universe`, `{ p_cefr?, p_query? }` | `{ morphemes, words }` สำหรับ Root Word Universe และ Flashcards กรองตามระดับ `A1`–`C2` หรือคำ/รากศัพท์ได้ พร้อมสถานะ `saved`, `mastered`, `reviewCount` ของผู้เรียน |
+| `save_vocab_card`, `{ p_word_slug, p_saved?, p_mastered? }` | บันทึก/ทบทวน/ยกเลิกคำศัพท์ใน `saved_vocab` คืน `{ wordSlug, saved, mastered, reviewCount }` โดยไม่เพิ่ม EXP และไม่กระทบ `learning_overview` |
+| `get_vocab_quiz`, `{ p_limit? }` | array สูงสุด 20 ข้อ (`slug`, `word`, `cefr`, `partOfSpeech`, `answer`, `distractors`) สำหรับเกมคำศัพท์เสริมโดยไม่เปลี่ยนผลการเรียน |
+| `list_advanced_exams`, ไม่ส่ง args | รายการชุดข้อสอบระดับสูง (`exit-b2-c1-mock`, `advanced-c1-c2-drill`) พร้อมสถิติผู้สอบ (`attemptCount`, `bestScore`, `latestCefr`) |
+| `get_advanced_exam`, `{ p_exam_slug }` | โจทย์ระดับ B2–C2 (`position`, `skill`, `format`, `cefr`, `prompt`, `options`, `requiredSelections`) โดยไม่ส่งเฉลยหรือคำอธิบายก่อนส่ง |
+| `submit_advanced_exam`, `{ p_exam_slug, p_request_key, p_answers, p_duration_seconds? }` | ตรวจข้อสอบระดับสูง (รองรับทั้งเลือก 1 ข้อและ GRE 2 คำตอบ) แบบ idempotent คืน `score`, `accuracyPercent`, `estimatedCefr`, `skills`, `feedback` และ `distractorRationales` หลังส่งเท่านั้น |
+| `get_advanced_exam_history`, ไม่ส่ง args | ประวัติการสอบระดับสูงของผู้เรียนปัจจุบันแยกตาม `auth.uid()` |
 
 สร้าง `crypto.randomUUID()` หนึ่งครั้งต่อการส่งหนึ่งชุด เก็บ UUID กับคำตอบเดิมถ้าเครือข่ายขาดหรือกดซ้ำ ครั้งที่ลองฝึกใหม่ใช้ UUID ใหม่ คีย์เดิม+เนื้อหาเดิมจะคืนผลเดิม (รวม `xpAward` เดิม): ใช้ยอดจาก `learning_overview` ไม่บวกค่าจาก receipt เข้ายอดแสดงผลเอง คีย์เดิมแต่เปลี่ยนข้อมูลได้ `22023`; ไม่ได้เข้าสู่ระบบจะไม่ได้สิทธิ์เรียก RPC การเล่นซ้ำไม่เพิ่ม EXP: ครั้งแรกได้ +20 เมื่อจบ +5 ต่อข้อถูก และ +30 เมื่อถูกทั้งหมด ตามกติกา MVP ที่ล็อกการรับรางวัลต่อบท
 
@@ -48,13 +55,17 @@ npm test
 
 ### Supabase dev และเสียง Listening
 
-โปรเจกต์ทดสอบ `dlzanvomievdgbtlsman` มี migration **สามชุดแรก** แล้ว ไม่ต้องรันซ้ำ; สองชุดถัดไปใน branch ยังไม่ลง Supabase dev:
+โปรเจกต์ทดสอบ `dlzanvomievdgbtlsman` ลง migration ครบทั้ง **001–007** และอัปโหลดเสียงทั้งสองไฟล์แล้ว (ไม่ต้องรันซ้ำ):
 
 | ไฟล์ Git | เวอร์ชันใน Supabase dev |
 |---|---|
 | `202612170001_learning.sql` | `20261217142117` |
 | `202612170002_campus_content.sql` | `20261217142139` |
 | `202612170003_lesson_audio.sql` | `20261217151404` |
+| `202612170004_unit01_expansion.sql` | `20261217160310` |
+| `202612170005_short_talks_audio.sql` | `20261217160314` |
+| `202612170006_vocab_root_universe.sql` | `20261217170500` |
+| `202612170007_advanced_exams.sql` | `20261217170510` |
 
 Supabase Management Tool ตั้งหมายเลขคนละชุดกับ git ต้องเทียบ migration history ก่อนเปิด deploy อัตโนมัติ อย่ารันซ้ำเพียงเพราะเลขต่างกัน
 
@@ -70,7 +81,7 @@ node backend/tests/hosted-smoke.mjs
 
 รันจาก root เฉพาะ Supabase **โปรเจกต์ทดสอบที่ได้รับอนุญาต** หลังตั้งตัวแปร `VOCABENG_DEV_REF`, `VOCABENG_DEV_URL`, `VOCABENG_PUBLISHABLE_KEY` และ `VOCABENG_TEST_ADMIN_KEY` ผ่านสภาพแวดล้อมที่ปลอดภัย ห้ามใส่ admin key ใน `frontend/.env.local`, log, Git หรือแชต สคริปต์สร้างผู้เรียนชั่วคราวสองราย (ไม่ส่งอีเมล) ล็อกอินด้วย publishable key แล้วลบบัญชีและข้อมูลของบัญชีทดลองหลังจบ
 
-ผลทดสอบที่เคยรันบน hosted dev **ชุดเดิมสองบท**: Auth สองบัญชี, RPC ทั้งสี่, การแยกผลข้ามบัญชี, การส่งซ้ำและส่งพร้อมกัน, การปฏิเสธ guest และการดาวน์โหลด WAV ผ่าน signed URL ผ่านทั้งหมด ตรวจหลังทดสอบว่าไม่เหลือบัญชีทดสอบหรือผลเรียนที่สร้างขึ้น ชุด smoke ใน branch นี้ต้องการ 4 บทและไฟล์เสียงทั้งสอง ต้องรันใหม่หลัง deploy; ยังไม่ได้ทดสอบการเล่นจริงใน Next.js บนมือถือหรือกลุ่มผู้ใช้จริง
+ผลทดสอบล่าสุดบน hosted dev (`dlzanvomievdgbtlsman`) ผ่านครบทั้ง `001`–`007`: Auth สองบัญชี, Unit 01 4 บทเรียน, WAV ทั้ง 2 ไฟล์ผ่าน signed URL, Root Word Universe (`006`), ข้อสอบระดับสูง B2–C2 (`007`), การแยกผลข้ามบัญชี, การปฏิเสธ guest และลบบัญชีทดสอบทั้ง 2 บัญชีออกเรียบร้อย; ยังเหลือการเชื่อมต่อหน้า UI ใน Next.js และทดสอบบนมือถือจริง
 
 ## สถานะฝั่ง Backend ตามรอบ
 

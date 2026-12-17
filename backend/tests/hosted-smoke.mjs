@@ -88,6 +88,37 @@ try {
   assert.equal(finished.xp,250);
   assert.deepEqual(finished.skills,{grammar:{correct:6,total:10},listening:{correct:10,total:10}});
   assert.equal((await overview(b)).completed,1);
+
+  // Verify 006: Root Word Universe, saved_vocab isolation, and quiz
+  assert.ok((await guest.rpc('get_root_universe')).error, 'Guests must not read root universe');
+  const universeA = checked(await a.rpc('get_root_universe', { p_cefr: 'C1', p_query: null }), 'read C1 root universe');
+  assert.ok(universeA.words.length >= 2 && universeA.words.every(w => w.cefr === 'C1'));
+  const savedCard = checked(await a.rpc('save_vocab_card', { p_word_slug: 'credible', p_saved: true, p_mastered: true }), 'save vocab card');
+  assert.equal(savedCard.saved, true);
+  assert.equal(savedCard.mastered, true);
+  const universeB = checked(await b.rpc('get_root_universe', { p_cefr: null, p_query: 'credible' }), 'read learner B root universe');
+  assert.equal(universeB.words[0].saved, false);
+  const quiz = checked(await a.rpc('get_vocab_quiz', { p_limit: 4 }), 'read vocab quiz');
+  assert.equal(quiz.length, 4);
+
+  // Verify 007: Advanced Proficiency Exams (B2-C2) & isolation from Unit 01
+  assert.ok((await guest.rpc('list_advanced_exams')).error, 'Guests must not list advanced exams');
+  const examList = checked(await a.rpc('list_advanced_exams'), 'list advanced exams');
+  assert.deepEqual(examList.map(e => e.slug), ['advanced-c1-c2-drill', 'exit-b2-c1-mock']);
+  const examDetail = checked(await a.rpc('get_advanced_exam', { p_exam_slug: 'advanced-c1-c2-drill' }), 'get advanced exam');
+  assert.doesNotMatch(JSON.stringify(examDetail), /correctIndices|explanation|distractorRationales/i);
+  const examKey = randomUUID();
+  const examReceipt = checked(await a.rpc('submit_advanced_exam', {
+    p_exam_slug: 'advanced-c1-c2-drill',
+    p_request_key: examKey,
+    p_answers: [[0, 2], [0, 3], [1, 3], [1], [0, 2], [1]],
+    p_duration_seconds: 360,
+  }), 'submit advanced exam');
+  assert.equal(examReceipt.score, 6);
+  assert.equal(examReceipt.estimatedCefr, 'C2');
+  assert.deepEqual(await overview(a), finished);
+  assert.deepEqual(checked(await b.rpc('get_advanced_exam_history'), 'read learner B exam history'), []);
+
   console.log('PASS hosted: two Auth logins, four learning RPCs, isolated progress, safe retries, both signed WAV downloads');
 } finally {
   let failed=0;
