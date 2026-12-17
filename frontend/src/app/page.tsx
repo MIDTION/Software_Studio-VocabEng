@@ -1,19 +1,25 @@
 ﻿'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Brand } from '@/components/brand';
 import { Button, Input } from '@/components/ui';
 import { LearningMap } from '@/features/learning/learning-map';
 
 export default function Home() {
   const [preview, setPreview] = useState(false);
+  useEffect(() => {
+    const sync = () => setPreview(location.hash === '#unit01');
+    sync();
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
   if (preview) return <>
     <div className="flex items-center justify-center gap-4 bg-blush">
       ข้อมูลตัวอย่าง
-      <Button variant="plain" onClick={() => setPreview(false)}>กลับหน้าเข้าสู่ระบบ</Button>
+      <Button variant="plain" onClick={() => location.hash = ''}>กลับหน้าเข้าสู่ระบบ</Button>
     </div>
-    <LearningMap />
+    <LearningMap demo />
   </>;
   return <>
     <header className="flex h-18 items-center bg-white px-gutter md:h-22 md:[&>span]:text-[26px] md:[&_img]:w-12"><Brand /></header>
@@ -37,7 +43,7 @@ export default function Home() {
           <div className="mt-5"><Input label="รหัสผ่าน" type="password" placeholder="••••••••••" /></div>
           <button type="button" className="mt-2 ml-auto block p-2 text-sm font-bold text-berry">ลืมรหัสผ่าน?</button>
         </fieldset>
-        <Button className="mt-6 h-[58px] w-full" onClick={() => setPreview(true)}>เข้าสู่ระบบตัวอย่าง</Button>
+        <Button className="mt-6 h-[58px] w-full" onClick={() => location.hash = 'unit01'}>เข้าสู่ระบบตัวอย่าง</Button>
         <button disabled className="my-5 block w-full py-3 font-bold text-berry">ยังไม่มีบัญชี?　สมัครสมาชิก</button>
         <Button disabled variant="secondary" className="w-full">ผู้เรียนใหม่ · วัดระดับก่อนเรียน</Button>
       </section>
