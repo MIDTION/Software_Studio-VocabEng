@@ -1,0 +1,7 @@
+{
+  "name": "vocabeng-software-studio",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test tests/backend.test.mjs" },
+  "devDependencies": { "@electric-sql/pglite": "0.6.3" }
+}

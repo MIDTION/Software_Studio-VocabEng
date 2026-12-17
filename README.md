@@ -98,4 +98,4 @@ git clone https://github.com/MIDTION/Software_Studio-VocabEng.git
 cd Software_Studio-VocabEng
 ```
 
-ขณะนี้ยังไม่มีคำสั่งรันแอปที่ยืนยันแล้วในโปรเจกต์นี้ เมื่อกำหนด Tech Stack แล้วให้เพิ่มเวอร์ชันเครื่องมือ วิธีติดตั้ง ตัวแปรสภาพแวดล้อมตัวอย่าง การเตรียมฐานข้อมูล และคำสั่งรันกับทดสอบในส่วนนี้
+ยังไม่มีคำสั่งรันหน้าเว็บจริงใน branch หลังบ้านนี้ สำหรับการทดสอบ SQL ใช้ Node.js 24 แล้วรัน `npm ci --ignore-scripts` และ `npm test` ดู [วิธีติดตั้ง Backend และข้อตกลง RPC สำหรับ Frontend](docs/backend-handoff.md)
