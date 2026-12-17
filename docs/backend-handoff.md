@@ -1,6 +1,6 @@
 # Backend — Unit 01 (handoff ให้ Frontend)
 
-[แผน 12 สัปดาห์](development-plan.md) · [งานทีม](team-backlog.md)
+[แผน 12 สัปดาห์](development-plan.md) · [งานทีม](team-backlog.md) · [งานชุดเดียวก่อนเข้า dev](unit01-backend-release.md)
 
 ## โครงสร้างข้อมูลและสิทธิ์
 
@@ -28,8 +28,8 @@ erDiagram
 
 | การเรียก `supabase.rpc(name, args)` | ผลตอบกลับ |
 |---|---|
-| `learning_overview`, ไม่ส่ง args | `{ completed, total, xp, nextLesson, lessons, skills }`; `nextLesson` เป็น `null` เมื่อจบครบ; `skills` แยกจำนวนข้อถูก/ทั้งหมดจาก **ครั้งล่าสุดของแต่ละบท** |
-| `get_lesson`, `{ p_lesson: 'present-simple' }` หรือ `'campus-calls'` | `{ slug, title, skill, minutes, audioPath, questions }`; คำถามเรียงตาม `position`, `choices` เป็น array เรียง A–D; ไม่ส่งเฉลยหรือ Transcript |
+| `learning_overview`, ไม่ส่ง args | `{ completed, total, xp, nextLesson, lessons, skills }`; `nextLesson` เป็น `null` เมื่อจบครบ; ใช้ `completed` / `total` จาก RPC ไม่กำหนดตัวหารตายตัว (ผลเดิมเก็บไว้เมื่อเพิ่มบท); `skills` แยกจำนวนข้อถูก/ทั้งหมดจาก **ครั้งล่าสุดของแต่ละบท** |
+| `get_lesson`, `{ p_lesson }` โดยใช้ slug จาก `learning_overview.lessons` | `{ slug, title, skill, minutes, audioPath, questions }`; คำถามเรียงตาม `position`, `choices` เป็น array เรียง A–D; ไม่ส่งเฉลยหรือ Transcript |
 | `submit_lesson`, `{ p_lesson, p_request_key, p_answers }` | `{ lesson, requestKey, score, total, xpAward, feedback, transcript }`; คำตอบเป็น array ของ `a`–`d` เรียงตามคำถาม ต้องส่งครบ |
 | `mistake_review`, ไม่ส่ง args | array ของข้อที่ยังตอบผิดจากครั้งล่าสุดของแต่ละบท มี `lesson`, `skill`, `prompt`, `position`, `selectedChoice`, `correctChoice`, `correct`, `explanation` |
 
@@ -46,9 +46,9 @@ npm test
 
 ทดสอบการส่งพร้อมกันเพิ่มเติมด้วย `VOCABENG_TEST_PGPORT=<port> node backend/tests/backend-concurrency.mjs` ใน Bash โดยใช้ PostgreSQL **cluster ทดสอบที่แยกจากข้อมูลจริง** บน `127.0.0.1` และ role ทดสอบ `vocabeng_test` ที่สร้างฐานข้อมูลและ roles ได้ สคริปต์สร้างฐานข้อมูลชื่อสุ่ม โหลด migration แล้วลบเฉพาะฐานข้อมูลนั้นเมื่อจบ ครอบคลุมทั้งส่ง UUID เดิมพร้อมกัน (ได้ receipt เดิม) และส่งคนละ UUID พร้อมกัน (ให้ EXP ครั้งเดียว)
 
-### Supabase dev และเสียง Campus calls
+### Supabase dev และเสียง Listening
 
-โปรเจกต์ทดสอบ `dlzanvomievdgbtlsman` มี migration ทั้งสามแล้ว **ไม่ต้องรันซ้ำ**:
+โปรเจกต์ทดสอบ `dlzanvomievdgbtlsman` มี migration **สามชุดแรก** แล้ว ไม่ต้องรันซ้ำ; สองชุดถัดไปใน branch ยังไม่ลง Supabase dev:
 
 | ไฟล์ Git | เวอร์ชันใน Supabase dev |
 |---|---|
@@ -57,6 +57,8 @@ npm test
 | `202612170003_lesson_audio.sql` | `20261217151404` |
 
 Supabase Management Tool ตั้งหมายเลขคนละชุดกับ git ต้องเทียบ migration history ก่อนเปิด deploy อัตโนมัติ อย่ารันซ้ำเพียงเพราะเลขต่างกัน
+
+สำหรับ `short-talks.wav` ใช้วิธีเดียวกันหลังลง migration `004`/`005` และอัปโหลดเสียงใหม่จาก branch นี้
 
 `audioPath` เป็นชื่อไฟล์ ไม่ใช่ URL: หลังเข้าสู่ระบบ Frontend ใช้ `supabase.storage.from('lesson-audio').createSignedUrl(audioPath, 900)` แล้วใช้ `signedUrl` กับ `<audio>` เมื่อโหลดไม่สำเร็จให้กดลองใหม่และขอ URL ใหม่ ใช้ได้ทั้ง client หรือ server ที่ส่ง session ของผู้เรียนเอง ไม่ต้องใช้ service role และไม่เก็บลิงก์แบบใช้ร่วมกันข้ามผู้ใช้ URL มีอายุ และใช้ได้โดยผู้ถือ URL จนหมดอายุ ไฟล์ [campus-calls.wav](../backend/fixtures/audio/campus-calls.wav) เป็นเสียงสังเคราะห์สำหรับทดสอบ ตรงตาม Transcript ในฐานข้อมูล ไม่ใช่เสียงข้อสอบจริง หากเปลี่ยนไฟล์ให้ตรวจการออกเสียงและคำถามซ้ำ
 
@@ -68,7 +70,7 @@ node backend/tests/hosted-smoke.mjs
 
 รันจาก root เฉพาะ Supabase **โปรเจกต์ทดสอบที่ได้รับอนุญาต** หลังตั้งตัวแปร `VOCABENG_DEV_REF`, `VOCABENG_DEV_URL`, `VOCABENG_PUBLISHABLE_KEY` และ `VOCABENG_TEST_ADMIN_KEY` ผ่านสภาพแวดล้อมที่ปลอดภัย ห้ามใส่ admin key ใน `frontend/.env.local`, log, Git หรือแชต สคริปต์สร้างผู้เรียนชั่วคราวสองราย (ไม่ส่งอีเมล) ล็อกอินด้วย publishable key แล้วลบบัญชีและข้อมูลของบัญชีทดลองหลังจบ
 
-ผลทดสอบบน hosted dev: Auth สองบัญชี, RPC ทั้งสี่, การแยกผลข้ามบัญชี, การส่งซ้ำและส่งพร้อมกัน, การปฏิเสธ guest และการดาวน์โหลด WAV ผ่าน signed URL ผ่านทั้งหมด ตรวจหลังทดสอบว่าไม่เหลือบัญชีทดสอบหรือผลเรียนที่สร้างขึ้น ยังไม่ได้ทดสอบการเล่นจริงใน Next.js บนมือถือหรือกลุ่มผู้ใช้จริง
+ผลทดสอบที่เคยรันบน hosted dev **ชุดเดิมสองบท**: Auth สองบัญชี, RPC ทั้งสี่, การแยกผลข้ามบัญชี, การส่งซ้ำและส่งพร้อมกัน, การปฏิเสธ guest และการดาวน์โหลด WAV ผ่าน signed URL ผ่านทั้งหมด ตรวจหลังทดสอบว่าไม่เหลือบัญชีทดสอบหรือผลเรียนที่สร้างขึ้น ชุด smoke ใน branch นี้ต้องการ 4 บทและไฟล์เสียงทั้งสอง ต้องรันใหม่หลัง deploy; ยังไม่ได้ทดสอบการเล่นจริงใน Next.js บนมือถือหรือกลุ่มผู้ใช้จริง
 
 ## สถานะฝั่ง Backend ตามรอบ
 
