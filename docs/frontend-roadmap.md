@@ -2,6 +2,25 @@
 
 ## จุดทำต่อ ณ 18 ธันวาคม 2026
 
+### Phase 1 · feat/frontend-backend-integration
+
+- [x] แยกบัญชี Supabase ออกจากเดโม ใช้ Auth, แผนที่จาก learning_overview, บทเรียนและเสียงจาก Storage, ส่งคำตอบด้วย request key เดิมเมื่อ retry, แสดงผลและทบทวนข้อผิดพลาด
+- [x] เชื่อมคลังรากศัพท์ บันทึกคำ ทบทวนคำ Advanced Exam และประวัติสอบในโหมดบัญชีจริง หน้าชุมชนและ placement ยังเป็นเดโม
+- [x] Backend และชุดทดสอบโครงสร้าง/เดโมในเครื่องผ่าน npm test 22/22 ส่วน Frontend ผ่าน npm run typecheck และ npm run build
+- [x] Playwright Chrome 12/12 ผ่าน เดโม 11 และ live.spec.ts 1 ด้วย Auth/RPC/Storage จำลอง ตรวจ login, โหลด WAV, retry ด้วย payload เดิม, EXP หลังรีเฟรช, รายการข้อผิดพลาดว่าง, บันทึกคำ, ข้อสอบหลายคำตอบและ logout ยังไม่ยืนยันกับ Supabase จริง
+- [ ] ขั้นต่อไปให้ตรวจ migrations 004–007 กับไฟล์เสียงใน Supabase dev ก่อนทดสอบสองบัญชีจริง ตั้ง NEXT_PUBLIC_SUPABASE_URL และ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ใน frontend/.env.local ตาม frontend/.env.example แล้วเริ่ม npm run dev ใหม่ ห้ามใส่ service role key
+
+วิธีทดสอบเว็บด้วย API จำลองใน PowerShell ให้รันจาก root ใน shell แยก แล้วปิด shell และ build ใหม่ด้วยค่าของสภาพแวดล้อมที่ต้องการก่อนใช้งานจริง
+
+```powershell
+$env:NEXT_PUBLIC_SUPABASE_URL='https://phase-one.supabase.test'
+$env:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY='sb_publishable_test'
+npm.cmd run build
+node node_modules/@playwright/test/cli.js test -c frontend/playwright.config.mjs
+```
+
+### บันทึกการ merge ก่อนเริ่ม Phase 1
+
 - [x] รวม Backend ถึง `2d0a431` และ RPC client เข้า dev แล้ว ชุดทดสอบรวม Backend, โครงสร้างและเดโมผ่าน 22/22 ด้วย `npm test` และ `npm run typecheck` ผ่าน
 - [ ] ตรวจการเรียก RPC จากหน้าเว็บด้วยสองบัญชีหลังยืนยัน migrations บน Supabase รอบนี้ยังไม่ได้ตรวจผ่านหน้าเว็บหรือทดสอบระบบ hosted
 

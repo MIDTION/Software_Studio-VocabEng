@@ -18,7 +18,7 @@ for (const width of [320, 1280]) {
     await page.setViewportSize({ width, height: 880 });
     await page.goto(url);
     const click = (name: string) => button(page, name).click();
-    await click('ผู้เรียนใหม่ · วัดระดับก่อนเรียน');
+    await page.getByRole('button', { name: /ผู้เรียนใหม่ · วัดระดับก่อนเรียน$/ }).click();
     for (const [mode, answers] of [
       ['placement', [1, 2, 1, 3]],
       ['mock', [1, 1, 0, 0]],
