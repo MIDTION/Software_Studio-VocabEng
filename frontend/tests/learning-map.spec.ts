@@ -1,7 +1,7 @@
 ﻿import { expect, test } from '@playwright/test';
 
 test.use({ channel: 'chrome' });
-const url = process.env.MAP_URL ?? 'http://localhost:3000/';
+const url = process.env.MAP_URL ?? 'http://localhost:3000/playground';
 
 for (const width of [320, 768, 1280]) {
   test('lesson recommendations and progress at ' + width, async ({ page }) => {
