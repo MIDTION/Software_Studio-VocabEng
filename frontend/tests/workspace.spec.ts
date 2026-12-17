@@ -1,0 +1,93 @@
+import { expect, test, type Page } from '@playwright/test';
+
+test.use({ channel: 'chrome' });
+const url = process.env.LOGIN_URL ?? 'http://localhost:3000/';
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
+async function check(page: Page, frame: string) {
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(page.viewportSize()!.width);
+  await page.screenshot({
+    path: 'test-results/' + frame + '-' + page.viewportSize()!.width + '.png',
+    fullPage: true,
+  });
+}
+
+for (const width of [320, 1280]) {
+  test('learner tools ' + width, async ({ page }) => {
+    test.setTimeout(90000);
+    await page.setViewportSize({ width, height: 880 });
+    await page.goto(url);
+    const click = (name: string) => button(page, name).click();
+    await click('ผู้เรียนใหม่ · วัดระดับก่อนเรียน');
+    for (const [mode, answers] of [
+      ['placement', [1, 2, 1, 3]],
+      ['mock', [1, 1, 0, 0]],
+    ] as const) {
+      if (mode === 'mock') await click('Mock Exam');
+      for (const [i, choice] of answers.entries()) {
+        const group = page.getByRole('group', { name: 'ตัวเลือกข้อสอบ' });
+        await expect(group).toBeVisible();
+        if (i === 0 || i === 2) await check(page, mode + i);
+        await group.getByRole('button').nth(choice).click();
+        await click(i === 3 ? 'ส่งข้อสอบ' : 'ยืนยันคำตอบ');
+      }
+      await expect(page.getByText('4 / 4', { exact: true })).toBeVisible();
+      await check(page, mode + '-result');
+      await click('ดูเฉลยข้อสอบ');
+      await expect(page.getByText(/เลือก .*เฉลย/)).toHaveCount(4);
+    }
+    await click('ดูรางวัล');
+    await check(page, 'level');
+    await click('เปิดตู้เสื้อผ้า');
+    await check(page, 'closet');
+    await click('ไปที่ร้านค้า');
+    await check(page, 'shop');
+    await button(page, 'ดูตัวอย่าง').first().click();
+    await click('ยืนยันแลกและสวม');
+    await expect(page.getByText('200 Coins', { exact: true }).first()).toBeVisible();
+    await click('Profile');
+    await click('แก้ไขชื่อ');
+    await page.getByLabel('ชื่อที่แสดง').fill('Learner');
+    await click('บันทึกชื่อ');
+    await expect(page.getByRole('heading', { name: 'Learner' })).toBeVisible();
+    await check(page, 'profile');
+    await click('ดูอันดับ');
+    await expect(page.getByText('Learner · คุณ')).toBeVisible();
+    await check(page, 'board');
+    await click('Daily Quests');
+    await check(page, 'quests');
+    await click('ดู Streak');
+    await check(page, 'freeze');
+    await click('ใช้ Streak Freeze · เหลือ 1 สิทธิ์');
+    await expect(button(page, 'ใช้สิทธิ์แล้ว · เหลือ 0 สิทธิ์')).toBeDisabled();
+    await click('รากศัพท์ 3D');
+    await check(page, 'roots');
+    await click('Mind Map');
+    await click('import');
+    await expect(page.getByRole('heading', { name: 'import' })).toBeVisible();
+    await page.getByLabel('ค้นหารากศัพท์').fill('inspect');
+    await click('inspect');
+    await click('บันทึกไว้ทบทวน');
+    await click('Flashcards');
+    await click('ที่บันทึก');
+    await expect(page.getByRole('heading', { name: 'inspect' })).toBeVisible();
+    await check(page, 'cards');
+    await click('พลิกบัตร');
+    await check(page, 'answer');
+    await click('จำได้แล้ว');
+    await click('ทั้งหมด');
+    for (let i = 0; i < 5; i++) {
+      await click('พลิกบัตร');
+      await click('จำได้แล้ว');
+    }
+    await click('Daily Quests');
+    await click('รับ Coins');
+    await expect(button(page, 'รับแล้ว')).toBeDisabled();
+    await click('Dashboard');
+    await check(page, 'dashboard');
+    await page.reload();
+    await click('Profile');
+    await expect(page.getByText(/210 Coins/)).toBeVisible();
+    await expect(page.getByRole('img', { name: /Berry Beats/ })).toBeVisible();
+  });
+}

@@ -3,50 +3,100 @@
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { Brand } from '@/components/brand';
-import { Button, Input } from '@/components/ui';
+import { Button, Input, Modal } from '@/components/ui';
 import { LearningMap } from '@/features/learning/learning-map';
 
 export default function Home() {
-  const [preview, setPreview] = useState(false);
+  const [preview, setPreview] = useState<'map' | 'placement' | null>(null);
+  const [notice, setNotice] = useState('');
   useEffect(() => {
-    const sync = () => setPreview(location.hash === '#unit01');
+    const sync = () =>
+      setPreview(location.hash === '#placement' ? 'placement' : location.hash === '#unit01' ? 'map' : null);
     sync();
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
   }, []);
-  if (preview) return <>
-    <div className="flex items-center justify-center gap-4 bg-blush">
-      ข้อมูลตัวอย่าง
-      <Button variant="plain" onClick={() => location.hash = ''}>กลับหน้าเข้าสู่ระบบ</Button>
-    </div>
-    <LearningMap demo />
-  </>;
-  return <>
-    <header className="flex h-18 items-center bg-white px-gutter md:h-22 md:[&>span]:text-[26px] md:[&_img]:w-12"><Brand /></header>
-    <main className="mx-auto grid max-w-[1280px] px-4 pb-8 md:grid-cols-2 md:px-8">
-      <section className="flex flex-col items-center rounded-[36px] bg-blush px-3 py-5 text-center md:min-h-[760px] md:pt-[84px]">
-        <p className="font-bold text-berry">EXIT EXAM　/　ENGLISH</p>
-        <h2 className="mt-2 text-xl font-bold md:mt-5 md:text-3xl lg:text-[38px] lg:leading-14">วันละนิด พิชิต Exit Exam</h2>
-        <p className="mt-3 text-muted md:text-xl">ฝึกไวยากรณ์และการฟังกับเบอร์รี</p>
-        <div className="relative mt-4 flex aspect-square w-24 max-w-full flex-col items-center justify-center gap-6 rounded-full bg-[#ffd1dd] md:mt-[53px] md:w-[422px]">
-          <span aria-hidden className="absolute top-[5%] -left-3 text-3xl text-berry md:text-6xl">✦</span>
-          <Image src="/images/berry-face.svg" width={300} height={252} className="w-[71%]" alt="Berry" />
-          <span aria-hidden className="absolute top-1/2 right-0 text-3xl text-white md:text-5xl">✦</span>
-          <b className="hidden rounded-control bg-white px-10 py-3 text-xl text-berry md:block">Let’s practice!</b>
+  if (preview)
+    return (
+      <>
+        <div className="flex items-center justify-center gap-4 bg-blush">
+          ข้อมูลตัวอย่าง
+          <Button variant="plain" onClick={() => (location.hash = '')}>
+            กลับหน้าเข้าสู่ระบบ
+          </Button>
         </div>
-      </section>
-      <section className="mx-auto w-full max-w-[402px] pt-8 md:w-[80%] md:pt-[114px] xl:translate-x-[13px] [&_input]:h-[58px] [&_input]:bg-white">
-        <h1 className="text-3xl font-bold lg:text-[38px] lg:leading-14">ยินดีต้อนรับกลับมา</h1>
-        <p className="mt-3 text-lg text-muted">หน้าตัวอย่าง · ไม่ต้องกรอกข้อมูลจริง</p>
-        <fieldset disabled className="mt-8 min-w-0 md:mt-11">
-          <Input label="อีเมล" type="email" placeholder="you@example.com" />
-          <div className="mt-5"><Input label="รหัสผ่าน" type="password" placeholder="••••••••••" /></div>
-          <button type="button" className="mt-2 ml-auto block p-2 text-sm font-bold text-berry">ลืมรหัสผ่าน?</button>
-        </fieldset>
-        <Button className="mt-6 h-[58px] w-full" onClick={() => location.hash = 'unit01'}>เข้าสู่ระบบตัวอย่าง</Button>
-        <button disabled className="my-5 block w-full py-3 font-bold text-berry">ยังไม่มีบัญชี?　สมัครสมาชิก</button>
-        <Button disabled variant="secondary" className="w-full">ผู้เรียนใหม่ · วัดระดับก่อนเรียน</Button>
-      </section>
-    </main>
-  </>;
+        <LearningMap key={preview} demo entry={preview} />
+      </>
+    );
+  return (
+    <>
+      <header className="flex h-18 items-center bg-white px-gutter md:h-22 md:[&>span]:text-[26px] md:[&_img]:w-12">
+        <Brand />
+      </header>
+      <main className="mx-auto grid max-w-[1280px] px-4 pb-8 md:grid-cols-2 md:px-8">
+        <section className="flex flex-col items-center rounded-[36px] bg-blush px-3 py-5 text-center md:min-h-[760px] md:pt-[84px]">
+          <p className="font-bold text-berry">EXIT EXAM　/　ENGLISH</p>
+          <h2 className="mt-2 text-xl font-bold md:mt-5 md:text-3xl lg:text-[38px] lg:leading-14">
+            วันละนิด พิชิต Exit Exam
+          </h2>
+          <p className="mt-3 text-muted md:text-xl">ฝึกไวยากรณ์และการฟังกับเบอร์รี</p>
+          <div className="relative mt-4 flex aspect-square w-24 max-w-full flex-col items-center justify-center gap-6 rounded-full bg-[#ffd1dd] md:mt-[53px] md:w-[422px]">
+            <span aria-hidden className="absolute top-[5%] -left-3 text-3xl text-berry md:text-6xl">
+              ✦
+            </span>
+            <Image src="/images/berry-face.svg" width={300} height={252} className="w-[71%]" alt="Berry" />
+            <span aria-hidden className="absolute top-1/2 right-0 text-3xl text-white md:text-5xl">
+              ✦
+            </span>
+            <b className="hidden rounded-control bg-white px-10 py-3 text-xl text-berry md:block">
+              Let’s practice!
+            </b>
+          </div>
+        </section>
+        <section className="mx-auto w-full max-w-[402px] pt-8 md:w-[80%] md:pt-[114px] xl:translate-x-[13px] [&_input]:h-[58px] [&_input]:bg-white">
+          <h1 className="text-3xl font-bold lg:text-[38px] lg:leading-14">ยินดีต้อนรับกลับมา</h1>
+          <p className="mt-3 text-lg text-muted">หน้าตัวอย่าง · ไม่ต้องกรอกข้อมูลจริง</p>
+          <fieldset disabled className="mt-8 min-w-0 md:mt-11">
+            <Input label="อีเมล" type="email" placeholder="you@example.com" />
+            <div className="mt-5">
+              <Input label="รหัสผ่าน" type="password" placeholder="••••••••••" />
+            </div>
+          </fieldset>
+          <button
+            type="button"
+            className="mt-2 ml-auto block p-2 text-sm font-bold text-berry"
+            onClick={() => setNotice('ลืมรหัสผ่าน?')}
+          >
+            ลืมรหัสผ่าน?
+          </button>
+          <Button className="mt-6 h-[58px] w-full" onClick={() => (location.hash = 'unit01')}>
+            เข้าสู่ระบบตัวอย่าง
+          </Button>
+          <button
+            className="my-5 block w-full py-3 font-bold text-berry"
+            onClick={() => setNotice('สมัครสมาชิก')}
+          >
+            ยังไม่มีบัญชี?　สมัครสมาชิก
+          </button>
+          <Button onClick={() => (location.hash = 'placement')} variant="secondary" className="w-full">
+            ผู้เรียนใหม่ · วัดระดับก่อนเรียน
+          </Button>
+        </section>
+      </main>
+      <Modal title={notice} open={!!notice} onClose={() => setNotice('')}>
+        <p>
+          เดโมนี้ใช้ข้อมูลในเบราว์เซอร์ ไม่สร้างบัญชีหรือส่งอีเมล คุณลองเรียนได้ทันทีโดยไม่ต้องใช้รหัสผ่าน
+        </p>
+        <Button
+          className="mt-5 w-full"
+          onClick={() => {
+            setNotice('');
+            location.hash = 'unit01';
+          }}
+        >
+          ลองเรียนด้วยบัญชีตัวอย่าง
+        </Button>
+      </Modal>
+    </>
+  );
 }
