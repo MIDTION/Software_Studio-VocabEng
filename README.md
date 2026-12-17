@@ -6,6 +6,12 @@
 
 [เปิด Figma](https://www.figma.com/design/hfe279wzdWK4DYPeFSupbs) · [ลองคลิก Prototype](https://www.figma.com/proto/hfe279wzdWK4DYPeFSupbs/VocabEng?node-id=2-2) · [เว็บรากศัพท์เดิม](https://vocab-eng-swart.vercel.app/) · [ซอร์สโปรเจกต์เดิม](https://github.com/Newtee0bit/VocabEng)
 
+## Design preview — Berry Island
+
+[แผนออกแบบและแบ่งงาน](docs/berry-island-plan.md) · [ไฟล์ต้นแบบ Learning Map](design/berry-island/index.html) (ดาวน์โหลดหรือเปิดจากเครื่องเพื่อทดลองคลิก)
+
+ต้นแบบแสดง Unit 01 สองสถานะ: ผู้เรียนใหม่เริ่ม **Present simple** และผู้เรียนที่กลับมาเรียนต่อ **Campus calls** ใช้ธีม Berry ของทีม พร้อมภาพประกอบเกาะ 2.5D ส่วน 3D Globe, Mind Map และเกมคดีคำสุดท้ายจากเว็บเดิมเป็น **กิจกรรมเสริม** ที่วางแผนประเมินการนำกลับมาใช้ ไม่ใช่เงื่อนไขก่อนเรียนต่อ และยังไม่ได้ย้ายระบบมาในต้นแบบนี้
+
 ## เส้นทางการเรียน
 
 1. **เข้าสู่ระบบ** เพื่อบันทึกผล ผู้เรียนใหม่ทำ Placement Test เพื่อเลือกจุดเริ่มต้น ส่วนผู้เรียนเดิมกลับไปเรียนต่อจากแผนที่
