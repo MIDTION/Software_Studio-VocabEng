@@ -15,6 +15,7 @@ test('authenticated learning, retry, saved words, exam and logout', async ({ pag
     const request = route.request();
     const name = new URL(request.url()).pathname.split('/').pop();
     const send = (json: unknown) => route.fulfill({json});
+    if (name === 'signup') return send({user, session:null});
     if (name === 'token') return send({user, access_token:'local', refresh_token:'test', expires_in:3600, token_type:'bearer'});
     if (name === 'user') return send(user);
     if (name === 'logout') return route.fulfill({status:204});
@@ -52,6 +53,11 @@ test('authenticated learning, retry, saved words, exam and logout', async ({ pag
     return route.abort();
   });
   await page.goto(process.env.LOGIN_URL!);
+  await page.getByRole('button', { name: 'ยังไม่มีบัญชี?　สมัครสมาชิก' }).click();
+  await page.getByLabel('อีเมล').fill(user.email);
+  await page.getByLabel('รหัสผ่าน').fill('local-test-only');
+  await page.getByRole('button', { name: 'สมัครสมาชิก', exact: true }).click();
+  await expect(page.getByText(/สร้างบัญชีแล้ว/)).toBeVisible();
   await page.getByLabel('อีเมล').fill(user.email);
   await page.getByLabel('รหัสผ่าน').fill('local-test-only');
   const click = (name:string) => page.getByRole('button',{name,exact:true}).click();
