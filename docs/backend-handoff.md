@@ -39,6 +39,11 @@ erDiagram
 | `get_advanced_exam`, `{ p_exam_slug }` | โจทย์ระดับ B2–C2 (`position`, `skill`, `format`, `cefr`, `prompt`, `options`, `requiredSelections`) โดยไม่ส่งเฉลยหรือคำอธิบายก่อนส่ง |
 | `submit_advanced_exam`, `{ p_exam_slug, p_request_key, p_answers, p_duration_seconds? }` | ตรวจข้อสอบระดับสูง (รองรับทั้งเลือก 1 ข้อและ GRE 2 คำตอบ) แบบ idempotent คืน `score`, `accuracyPercent`, `estimatedCefr`, `skills`, `feedback` และ `distractorRationales` หลังส่งเท่านั้น |
 | `get_advanced_exam_history`, ไม่ส่ง args | ประวัติการสอบระดับสูงของผู้เรียนปัจจุบันแยกตาม `auth.uid()` |
+| `get_learner_hub`, ไม่ส่ง args | `{ displayName, equippedItem, coins, items, quests }` สำหรับ Profile, Closet และ Daily Quests รุ่น B (ลง Supabase dev และผ่าน hosted smoke test แล้ว) |
+| `update_profile_name`, `{ p_display_name }` | อัปเดตชื่อแสดง 1–40 ตัวอักษรและคืน `get_learner_hub` |
+| `equip_closet_item`, `{ p_item_slug }` | สวมชุดเริ่มต้นหรือชุดที่เป็นเจ้าของ คืน `get_learner_hub` |
+| `buy_closet_item`, `{ p_item_slug, p_request_key }` | หักเหรียญและปลดล็อกชุดใน transaction เดียวแบบ idempotent โดยไม่กระทบ EXP |
+| `claim_daily_quest`, `{ p_quest_slug, p_request_key }` | ตรวจการส่งบทเรียนวันนี้ตามเวลา `Asia/Bangkok` แล้วให้เหรียญครั้งเดียวต่อวันแบบ idempotent |
 
 สร้าง `crypto.randomUUID()` หนึ่งครั้งต่อการส่งหนึ่งชุด เก็บ UUID กับคำตอบเดิมถ้าเครือข่ายขาดหรือกดซ้ำ ครั้งที่ลองฝึกใหม่ใช้ UUID ใหม่ คีย์เดิม+เนื้อหาเดิมจะคืนผลเดิม (รวม `xpAward` เดิม): ใช้ยอดจาก `learning_overview` ไม่บวกค่าจาก receipt เข้ายอดแสดงผลเอง คีย์เดิมแต่เปลี่ยนข้อมูลได้ `22023`; ไม่ได้เข้าสู่ระบบจะไม่ได้สิทธิ์เรียก RPC การเล่นซ้ำไม่เพิ่ม EXP: ครั้งแรกได้ +20 เมื่อจบ +5 ต่อข้อถูก และ +30 เมื่อถูกทั้งหมด ตามกติกา MVP ที่ล็อกการรับรางวัลต่อบท
 
@@ -55,7 +60,7 @@ npm test
 
 ### Supabase dev และเสียง Listening
 
-โปรเจกต์ทดสอบ `dlzanvomievdgbtlsman` ลง migration ครบทั้ง **001–007** และอัปโหลดเสียงทั้งสองไฟล์แล้ว (ไม่ต้องรันซ้ำ):
+โปรเจกต์ทดสอบ `dlzanvomievdgbtlsman` ลง migration ครบทั้ง **001–008** และอัปโหลดเสียงทั้งสองไฟล์แล้ว (ไม่ต้องรันซ้ำ):
 
 | ไฟล์ Git | เวอร์ชันใน Supabase dev |
 |---|---|
@@ -66,6 +71,7 @@ npm test
 | `202612170005_short_talks_audio.sql` | `20261217160314` |
 | `202612170006_vocab_root_universe.sql` | `20261217170500` |
 | `202612170007_advanced_exams.sql` | `20261217170510` |
+| `202612180008_profile_closet_quests.sql` | `20261218113600` |
 
 Supabase Management Tool ตั้งหมายเลขคนละชุดกับ git ต้องเทียบ migration history ก่อนเปิด deploy อัตโนมัติ อย่ารันซ้ำเพียงเพราะเลขต่างกัน
 

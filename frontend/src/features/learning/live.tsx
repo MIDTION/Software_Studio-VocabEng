@@ -6,13 +6,14 @@ import type { ExamSlug, LessonSlug, LearningOverviewResponse } from '@api/learni
 import { Brand } from '@/components/brand';
 import { Badge, Button, Card, ProgressBar } from '@/components/ui';
 import { learningApi as api } from './rpc';
+import { LiveDashboard } from './live-dashboard';
 import { Exercise } from './live-exercise';
 import { Vocabulary } from './live-vocabulary';
 import { Resource } from './resource';
 import styles from './map.module.css';
 
 const sections = ['Berry Island', 'ทบทวนข้อผิดพลาด', 'รากศัพท์', 'Advanced Exam'] as const;
-type Page = typeof sections[number] | { lesson: LessonSlug } | { exam: ExamSlug };
+type Page = typeof sections[number] | 'Dashboard' | { lesson: LessonSlug } | { exam: ExamSlug };
 
 function Overview({ data, open }: { data: LearningOverviewResponse; open: (page: Page) => void }) {
   const next = data.lessons.find(item => item.slug === data.nextLesson);
@@ -42,7 +43,11 @@ function Overview({ data, open }: { data: LearningOverviewResponse; open: (page:
       <section className="gap-4">
         <h2>ผลการเรียน</h2>
         {Object.entries(data.skills).map(([skill, score]) =>
-          <ProgressBar key={skill} label={skill} value={score.correct} max={score.total} />)}
+          score.total === 0 ? (
+            <p key={skill} className="text-sm text-muted">{skill}: ยังไม่ได้ฝึก</p>
+          ) : (
+            <ProgressBar key={skill} label={skill} value={score.correct} max={score.total} />
+          ))}
       </section>
     </aside>
   </div>;
@@ -57,6 +62,7 @@ export function LiveLearning({ email, logout }: { email: string; logout: () => v
   const [page, open] = useState<Page>(sections[0]);
   useEffect(() => { window.scrollTo(0, 0); }, [page]);
   const back = () => open(sections[0]);
+  const handle = email ? email.split('@')[0] : 'ผู้เรียน';
   return <>
     <header className={styles.top}>
       <div className={styles.bar}>
@@ -65,7 +71,19 @@ export function LiveLearning({ email, logout }: { email: string; logout: () => v
           {sections.map(name => <button key={name} aria-current={page === name ? 'page' : undefined}
             onClick={() => open(name)}>{name}</button>)}
         </nav>
-        <Button variant="plain" onClick={logout}>ออกจากระบบ</Button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            aria-label="โปรไฟล์และ Dashboard"
+            aria-current={page === 'Dashboard' ? 'page' : undefined}
+            onClick={() => open('Dashboard')}
+            className="flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-sm font-bold text-ink hover:border-berry"
+          >
+            <Image src="/images/berry-face.svg" width={28} height={24} alt="" />
+            <span className="max-w-[110px] truncate">{handle}</span>
+          </button>
+          <Button variant="plain" onClick={logout}>ออกจากระบบ</Button>
+        </div>
       </div>
     </header>
     <main className="pb-14">
@@ -74,6 +92,15 @@ export function LiveLearning({ email, logout }: { email: string; logout: () => v
         <Resource load={api.getOverview}>{data => <Overview data={data} open={open} />}</Resource> :
         <div className="mx-auto grid w-[90%] max-w-3xl gap-5 pt-6">
           {typeof page === 'string' && <h1 className="text-3xl font-bold">{page}</h1>}
+          {page === 'Dashboard' && (
+            <LiveDashboard
+              email={email}
+              openLesson={lesson => open({ lesson })}
+              openMistakes={() => open(sections[1])}
+              openExam={() => open(sections[3])}
+              back={back}
+            />
+          )}
           {page === sections[1] && <Resource load={api.getMistakeReview}>{items =>
             items.length ? items.map(item => <Card key={item.lesson + item.position}>
               <Badge>{item.lesson}</Badge>
@@ -94,7 +121,7 @@ export function LiveLearning({ email, logout }: { email: string; logout: () => v
             <Card><h2 className="mb-3 text-xl font-bold">ประวัติการสอบ</h2>
               {!history.length && 'ยังไม่มีผลสอบ'}
               {history.map(item => <p key={item.requestKey} className="border-t border-line py-3">
-                {list.find(e => e.slug === item.examSlug)?.title ?? item.examSlug} · {item.score}/{item.total} · {item.estimatedCefr} · {new Date(item.submittedAt).toLocaleString('th-TH')}
+                {list.find(e => e.slug === item.examSlug)?.title ?? item.examSlug} · {item.score}/{item.total} · ประมาณการ {item.estimatedCefr} · {new Date(item.submittedAt).toLocaleString('th-TH')}
               </p>)}
             </Card>
           </>}</Resource>}

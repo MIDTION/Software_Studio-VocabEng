@@ -119,6 +119,26 @@ try {
   assert.deepEqual(await overview(a), finished);
   assert.deepEqual(checked(await b.rpc('get_advanced_exam_history'), 'read learner B exam history'), []);
 
+  // Verify 008: Profile, Closet, Coins, and Daily Quests (TC-10 & TC-11)
+  assert.ok((await guest.rpc('get_learner_hub')).error, 'Guests must not read learner hub');
+  const hubA0 = checked(await a.rpc('get_learner_hub'), 'read learner A hub');
+  assert.equal(hubA0.coins, 0);
+  assert.equal(hubA0.quests[0].canClaim, true);
+  const questKey = randomUUID();
+  const claimedA = checked(await a.rpc('claim_daily_quest', { p_quest_slug: 'finish-lesson-today', p_request_key: questKey }), 'claim daily quest');
+  assert.equal(claimedA.coins, 20);
+  const claimedRetry = checked(await a.rpc('claim_daily_quest', { p_quest_slug: 'finish-lesson-today', p_request_key: questKey }), 'retry claim daily quest');
+  assert.deepEqual(claimedRetry, claimedA);
+  const buyKey = randomUUID();
+  const boughtA = checked(await a.rpc('buy_closet_item', { p_item_slug: 'study-glasses', p_request_key: buyKey }), 'buy study glasses');
+  assert.equal(boughtA.coins, 0);
+  const equippedA = checked(await a.rpc('equip_closet_item', { p_item_slug: 'study-glasses' }), 'equip study glasses');
+  assert.equal(equippedA.equippedItem, 'study-glasses');
+  assert.deepEqual(await overview(a), finished);
+  const hubB = checked(await b.rpc('get_learner_hub'), 'read learner B hub');
+  assert.equal(hubB.coins, 0);
+  assert.equal(hubB.equippedItem, 'starter-red');
+
   console.log('PASS hosted: two Auth logins, four learning RPCs, isolated progress, safe retries, both signed WAV downloads');
 } finally {
   let failed=0;

@@ -59,4 +59,12 @@ export const learningApi = {
       p_duration_seconds,
     }),
   getAdvancedExamHistory: () => callRpc('get_advanced_exam_history'),
+
+  getLearnerHub: () => callRpc('get_learner_hub'),
+  updateProfileName: (p_display_name: string) => callRpc('update_profile_name', { p_display_name }),
+  equipClosetItem: (p_item_slug: string) => callRpc('equip_closet_item', { p_item_slug }),
+  buyClosetItem: (p_item_slug: string, p_request_key: string) =>
+    callRpc('buy_closet_item', { p_item_slug, p_request_key }),
+  claimDailyQuest: (p_quest_slug: string, p_request_key: string) =>
+    callRpc('claim_daily_quest', { p_quest_slug, p_request_key }),
 };

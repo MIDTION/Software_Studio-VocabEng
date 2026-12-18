@@ -169,6 +169,51 @@ export interface AdvancedExamHistoryItem {
   submittedAt: string;
 }
 
+
+export interface ClosetItem {
+  slug: string;
+  name: string;
+  category: 'hat' | 'glasses' | 'outfit';
+  price: number;
+  isStarter: boolean;
+  owned: boolean;
+  equipped: boolean;
+}
+
+export interface DailyQuestItem {
+  slug: string;
+  title: string;
+  rewardCoins: number;
+  requiredLessons: number;
+  completedToday: number;
+  canClaim: boolean;
+  claimedToday: boolean;
+  questDate: string;
+}
+
+export interface LearnerHubResponse {
+  displayName: string;
+  equippedItem: string;
+  coins: number;
+  items: ClosetItem[];
+  quests: DailyQuestItem[];
+}
+
+export interface BuyClosetItemResponse {
+  itemSlug: string;
+  price: number;
+  coins: number;
+  owned: boolean;
+}
+
+export interface ClaimDailyQuestResponse {
+  questSlug: string;
+  questDate: string;
+  rewardCoins: number;
+  coins: number;
+  claimed: boolean;
+}
+
 export interface LearningRpcArgs {
   learning_overview: undefined;
   get_lesson: { p_lesson: LessonSlug };
@@ -201,6 +246,11 @@ export interface LearningRpcArgs {
     p_duration_seconds?: number | null;
   };
   get_advanced_exam_history: undefined;
+  get_learner_hub: undefined;
+  update_profile_name: { p_display_name: string };
+  equip_closet_item: { p_item_slug: string };
+  buy_closet_item: { p_item_slug: string; p_request_key: string };
+  claim_daily_quest: { p_quest_slug: string; p_request_key: string };
 }
 
 export interface LearningRpcResults {
@@ -215,4 +265,9 @@ export interface LearningRpcResults {
   get_advanced_exam: AdvancedExamDetail;
   submit_advanced_exam: SubmitAdvancedExamResponse;
   get_advanced_exam_history: AdvancedExamHistoryItem[];
+  get_learner_hub: LearnerHubResponse;
+  update_profile_name: LearnerHubResponse;
+  equip_closet_item: LearnerHubResponse;
+  buy_closet_item: BuyClosetItemResponse;
+  claim_daily_quest: ClaimDailyQuestResponse;
 }

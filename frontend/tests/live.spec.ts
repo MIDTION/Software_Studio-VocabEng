@@ -1,16 +1,35 @@
 import { expect, test } from '@playwright/test';
 
 test.use({ channel: 'chrome' });
-test('authenticated learning, retry, saved words, exam and logout', async ({ page }) => {
+test('authenticated learning, retry, saved words, globe/mindmap, dashboard, closet/quests and logout', async ({ page }) => {
   test.skip(process.env.NEXT_PUBLIC_SUPABASE_URL !== 'https://phase-one.supabase.test',
     'Build and run with the isolated Phase 1 test endpoint');
   let completed = false;
   page.on('pageerror', error => { throw error; });
   let saved = false;
+  let coins = 0;
+  let claimed = false;
+  let equippedItem = 'starter-red';
+  let ownedGlasses = false;
+  let displayName = 'ผู้เรียน';
   const submissions: unknown[] = [];
   const lesson = {slug:'campus-calls', title:'Campus calls', skill:'listening'};
   const exam = {slug:'exit-b2-c1-mock', title:'Exit Exam', minutes:10, questionCount:1};
   const user = { id:'learner-one', email:'one@example.test' };
+
+  const hubPayload = () => ({
+    displayName,
+    equippedItem,
+    coins,
+    items: [
+      { slug:'starter-red', name:'Berry Classic', category:'outfit', price:0, isStarter:true, owned:true, equipped:equippedItem==='starter-red' },
+      { slug:'study-glasses', name:'Study Glasses', category:'glasses', price:20, isStarter:false, owned:ownedGlasses, equipped:equippedItem==='study-glasses' },
+    ],
+    quests: [
+      { slug:'finish-lesson-today', title:'จบบทเรียนวันนี้', rewardCoins:20, requiredLessons:1, completedToday:Number(completed), canClaim:completed && !claimed, claimedToday:claimed, questDate:'2026-12-18' },
+    ],
+  });
+
   await page.route('https://phase-one.supabase.test/**', async route => {
     const request = route.request();
     const name = new URL(request.url()).pathname.split('/').pop();
@@ -21,7 +40,8 @@ test('authenticated learning, retry, saved words, exam and logout', async ({ pag
     if (name === 'logout') return route.fulfill({status:204});
     if (name === 'learning_overview') return send({
       completed:Number(completed), total:1, xp:completed ? 25 : 0,
-      nextLesson:completed ? null : lesson.slug, lessons:[{...lesson, completed}], skills:{},
+      nextLesson:completed ? null : lesson.slug, lessons:[{...lesson, completed}],
+      skills:{ grammar:{correct:0, total:0}, listening:{correct:Number(completed), total:Number(completed)} },
     });
     if (name === 'campus-calls.wav') {
       if (request.method() === 'POST') return send({signedURL:'/object/sign/lesson-audio/campus-calls.wav?token=test'});
@@ -36,10 +56,13 @@ test('authenticated learning, retry, saved words, exam and logout', async ({ pag
       completed = true;
       return send({score:1,total:1,xpAward:25,feedback:[{position:1,correctChoice:'a',correct:true}]});
     }
-    if (name === 'get_root_universe') return send({words:[{slug:'run',word:'run',meaning:'วิ่ง',morphemes:[],saved}]});
+    if (name === 'get_root_universe') return send({
+      morphemes:[{slug:'spect', kind:'root', form:'spect', meaning:'look', origin:'Latin'}],
+      words:[{slug:'inspect', word:'inspect', cefr:'B1', partOfSpeech:'verb', meaning:'ตรวจสอบ', exampleSentence:'Inspect it.', morphemes:[{slug:'spect', kind:'root', form:'spect', meaning:'look'}], saved, mastered:false, reviewCount:0}],
+    });
     if (name === 'save_vocab_card') {
       saved = request.postDataJSON().p_saved;
-      return send({wordSlug:'run',saved});
+      return send({wordSlug:'inspect', saved, mastered:false, reviewCount:1});
     }
     if (name === 'list_advanced_exams') return send([exam]);
     if (name === 'get_advanced_exam_history') return send([]);
@@ -50,8 +73,26 @@ test('authenticated learning, retry, saved words, exam and logout', async ({ pag
       expect(request.postDataJSON().p_answers).toEqual([[0,1]]);
       return send({score:1,total:1,estimatedCefr:'C1',accuracyPercent:100,feedback:[]});
     }
+    if (name === 'get_learner_hub') return send(hubPayload());
+    if (name === 'update_profile_name') {
+      displayName = request.postDataJSON().p_display_name;
+      return send(hubPayload());
+    }
+    if (name === 'claim_daily_quest') {
+      if (!claimed) { claimed = true; coins += 20; }
+      return send({questSlug:'finish-lesson-today', questDate:'2026-12-18', rewardCoins:20, coins, claimed:true});
+    }
+    if (name === 'buy_closet_item') {
+      if (!ownedGlasses && coins >= 20) { ownedGlasses = true; coins -= 20; }
+      return send({itemSlug:'study-glasses', price:20, coins, owned:true});
+    }
+    if (name === 'equip_closet_item') {
+      equippedItem = request.postDataJSON().p_item_slug;
+      return send(hubPayload());
+    }
     return route.abort();
   });
+
   await page.goto(process.env.LOGIN_URL!);
   await page.getByRole('button', { name: 'ยังไม่มีบัญชี?　สมัครสมาชิก' }).click();
   await page.getByLabel('อีเมล').fill(user.email);
@@ -74,15 +115,34 @@ test('authenticated learning, retry, saved words, exam and logout', async ({ pag
   await expect(page.getByText('25 EXP')).toBeVisible();
   await page.getByRole('navigation').getByText('ทบทวนข้อผิดพลาด').click();
   await expect(page.getByText('ยังไม่มีข้อผิดพลาดให้ทบทวน')).toBeVisible();
+
+  // TC-09: Root Word list + 3D Globe + Mind Map switching
   await click('รากศัพท์');
+  await click('3D Globe');
+  await expect(page.getByText('3D Root Word Globe · 1 คำ')).toBeVisible();
+  await click('Mind Map');
+  await expect(page.getByText('Mind Map · 1 คำ')).toBeVisible();
   await click('บันทึกคำ');
   await expect(page.getByText('เลิกบันทึก')).toBeVisible();
+
+  // Advanced Exam
   await click('Advanced Exam');
   await click('เริ่มสอบ');
   await page.getByLabel('quick').check();
   await page.getByLabel('fast').check();
   await click('ส่งคำตอบ');
   await expect(page.getByText(/C1 · 100%/)).toBeVisible();
+
+  // TC-08, TC-10, TC-11: Avatar -> Dashboard, Quests, Closet
+  await page.getByRole('button', { name: 'โปรไฟล์และ Dashboard' }).click();
+  await expect(page.getByText('เลเวล 1 · ไม่ใช่ระดับ CEFR')).toBeVisible();
+  await expect(page.getByText('ยังไม่ได้ฝึก')).toBeVisible();
+  await click('รับเหรียญ');
+  await expect(page.getByText('รับแล้ววันนี้')).toBeVisible();
+  await click('ซื้อ (20)');
+  await click('สวมชุด');
+  await expect(page.getByText('กำลังสวม')).toBeVisible();
+
   await click('ออกจากระบบ');
   await expect(page.getByLabel('อีเมล')).toBeVisible();
 });

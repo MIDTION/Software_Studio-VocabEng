@@ -61,6 +61,8 @@ erDiagram
 | `exam_sets` | ชุดข้อสอบระดับสูง (`exit-b2-c1-mock`, `advanced-c1-c2-drill`), ระดับเป้าหมาย และเวลาสอบ |
 | `exam_items` | ข้อสอบ B2–C2 แยกทักษะ (`grammar`, `vocabulary`, `reading`) พร้อม `correct_indices` และ `distractor_rationales` |
 | `exam_sessions` | ประวัติการส่งข้อสอบระดับสูงของแต่ละคน (`learner`, `request_key`, `accuracy_percent`, `estimated_cefr`) แยกจากบทฝึก Unit 01 |
+| `profiles`, `closet_items`, `owned_items` | โปรไฟล์ชื่อแสดง, รายการชุด/ราคาฝั่งเซิร์ฟเวอร์ และสิทธิ์การเป็นเจ้าของแยกตามผู้เรียน (B18) |
+| `coin_ledger`, `daily_quests`, `quest_claims` | บัญชีรับจ่ายเหรียญห้ามติดลบและประวัติรับรางวัลรายวันตามเวลา `Asia/Bangkok` (B18) |
 
 ลบผู้ใช้แล้ว attempts/progress ของคนนั้นถูกลบตาม FK ส่วนการแก้ลำดับโจทย์ที่มีประวัติแล้วต้องออก slug รุ่นใหม่หรือวาง migration ย้ายประวัติ ไม่เขียนทับให้เฉลยเดิมจับคู่ผิด ใช้ `lesson-audio` แบบ private สำหรับสื่อที่จะอัปโหลด ห้ามนำ key ลับใส่ Git
 

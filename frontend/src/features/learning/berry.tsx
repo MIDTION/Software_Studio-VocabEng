@@ -1,6 +1,6 @@
 import { useId } from 'react';
 
-export const outfits = ['Study glasses', 'Berry Beats', 'Graduation'];
+export const outfits = ['Study glasses', 'Berry Beats', 'Graduation', 'Berry Classic'];
 export function Berry({ look = 0 }: { look?: number }) {
   const id = useId();
   const red = 'url(#' + id + ')';
@@ -8,7 +8,7 @@ export function Berry({ look = 0 }: { look?: number }) {
     <svg
       viewBox="0 0 240 240"
       role="img"
-      aria-label={'Berry · ' + outfits[look]}
+      aria-label={'Berry · ' + (outfits[look] ?? outfits[3])}
       className="aspect-square w-full max-w-[320px] rounded-panel bg-[#fce4e6]"
     >
       <defs>
@@ -86,13 +86,13 @@ export function Berry({ look = 0 }: { look?: number }) {
             />
           ))}
         </g>
-      ) : (
+      ) : look === 2 ? (
         <g fill="#28233f">
           <path d="M71 34h98v27q-49 15-98 0z" />
           <path fill="#423959" d="M30 30l90-23 90 23-90 23z" />
           <path d="M183 37v28" stroke="#ffbe46" strokeWidth="5" />
         </g>
-      )}
+      ) : null}
     </svg>
   );
 }
