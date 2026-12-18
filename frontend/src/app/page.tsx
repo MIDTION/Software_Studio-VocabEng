@@ -5,10 +5,50 @@ import { useEffect, useState } from 'react';
 import { Brand } from '@/components/brand';
 import { Button, Input, Modal } from '@/components/ui';
 import { LearningMap } from '@/features/learning/learning-map';
+import { LiveLearning } from '@/features/learning/live';
+import { getBrowserClient } from '@/lib/supabase/client';
+import type { User } from '@supabase/supabase-js';
+
+const configured = !!(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
 
 export default function Home() {
   const [preview, setPreview] = useState<'map' | 'placement' | null>(null);
   const [notice, setNotice] = useState('');
+  const [user, setUser] = useState<User | null>(null);
+  const [busy, setBusy] = useState(configured);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    if (!configured) return;
+    try {
+      const { data } = getBrowserClient().auth.onAuthStateChange((_, session) => {
+        setUser(session?.user ?? null);
+        setBusy(false);
+      });
+      return () => data.subscription.unsubscribe();
+    } catch {
+      setError('ตรวจสอบการตั้งค่า Supabase');
+      setBusy(false);
+    }
+  }, []);
+
+  async function authenticate(form?: FormData) {
+    setBusy(true);
+    setError('');
+    try {
+      const { auth } = getBrowserClient();
+      const result = form
+        ? await auth.signInWithPassword({
+            email: String(form.get('email')).trim(),
+            password: String(form.get('password')),
+          })
+        : await auth.signOut({ scope: 'local' });
+      if (result.error) throw result.error;
+    } catch {
+      setError(form ? 'เข้าสู่ระบบไม่ได้ ตรวจสอบอีเมล รหัสผ่าน และการเชื่อมต่อ' : 'ออกจากระบบไม่ได้ ลองอีกครั้ง');
+    } finally {
+      setBusy(false);
+    }
+  }
   useEffect(() => {
     const sync = () =>
       setPreview(location.hash === '#placement' ? 'placement' : location.hash === '#unit01' ? 'map' : null);
@@ -16,6 +56,10 @@ export default function Home() {
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
   }, []);
+  if (user) return <>
+    {error && <p role="alert">{error}</p>}
+    <LiveLearning key={user.id} email={user.email ?? ''} logout={() => authenticate()} />
+  </>;
   if (preview)
     return (
       <>
@@ -55,13 +99,21 @@ export default function Home() {
         </section>
         <section className="mx-auto w-full max-w-[402px] pt-8 md:w-[80%] md:pt-[114px] xl:translate-x-[13px] [&_input]:h-[58px] [&_input]:bg-white">
           <h1 className="text-3xl font-bold lg:text-[38px] lg:leading-14">ยินดีต้อนรับกลับมา</h1>
-          <p className="mt-3 text-lg text-muted">หน้าตัวอย่าง · ไม่ต้องกรอกข้อมูลจริง</p>
-          <fieldset disabled className="mt-8 min-w-0 md:mt-11">
-            <Input label="อีเมล" type="email" placeholder="you@example.com" />
+          <p className="mt-3 text-lg text-muted">{configured ? 'ใช้บัญชีผู้เรียนของคุณ' : 'ยังไม่ได้ตั้งค่า Supabase · ลองใช้โหมดตัวอย่างได้'}</p>
+          <form onSubmit={event => {
+            event.preventDefault();
+            if (!busy && configured) void authenticate(new FormData(event.currentTarget));
+          }}>
+          <fieldset disabled={!configured || busy} className="mt-8 min-w-0 md:mt-11">
+            <Input label="อีเมล" name="email" autoComplete="username" required type="email" placeholder="you@example.com" />
             <div className="mt-5">
-              <Input label="รหัสผ่าน" type="password" placeholder="••••••••••" />
+              <Input label="รหัสผ่าน" name="password" autoComplete="current-password" required type="password" placeholder="••••••••••" />
             </div>
+            {configured && <Button type="submit" className="mt-5 w-full">{busy ? 'กำลังตรวจสอบ…' : 'เข้าสู่ระบบ'}</Button>}
           </fieldset>
+          {error && <p role="alert">{error}</p>}
+          </form>
+          {!configured && (
           <button
             type="button"
             className="mt-2 ml-auto block p-2 text-sm font-bold text-berry"
@@ -69,16 +121,18 @@ export default function Home() {
           >
             ลืมรหัสผ่าน?
           </button>
-          <Button className="mt-6 h-[58px] w-full" onClick={() => (location.hash = 'unit01')}>
+          )}
+          <Button variant={configured ? 'secondary' : 'primary'} className="mt-6 h-[58px] w-full" onClick={() => (location.hash = 'unit01')}>
             เข้าสู่ระบบตัวอย่าง
           </Button>
-          <button
+          {!configured && <button
             className="my-5 block w-full py-3 font-bold text-berry"
             onClick={() => setNotice('สมัครสมาชิก')}
           >
             ยังไม่มีบัญชี?　สมัครสมาชิก
-          </button>
-          <Button onClick={() => (location.hash = 'placement')} variant="secondary" className="w-full">
+          </button>}
+          <Button onClick={() => (location.hash = 'placement')} variant="plain" className="w-full">
+            {configured && 'ตัวอย่าง · '}
             ผู้เรียนใหม่ · วัดระดับก่อนเรียน
           </Button>
         </section>

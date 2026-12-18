@@ -1,0 +1,82 @@
+import { expect, test } from '@playwright/test';
+
+test.use({ channel: 'chrome' });
+test('authenticated learning, retry, saved words, exam and logout', async ({ page }) => {
+  test.skip(process.env.NEXT_PUBLIC_SUPABASE_URL !== 'https://phase-one.supabase.test',
+    'Build and run with the isolated Phase 1 test endpoint');
+  let completed = false;
+  page.on('pageerror', error => { throw error; });
+  let saved = false;
+  const submissions: unknown[] = [];
+  const lesson = {slug:'campus-calls', title:'Campus calls', skill:'listening'};
+  const exam = {slug:'exit-b2-c1-mock', title:'Exit Exam', minutes:10, questionCount:1};
+  const user = { id:'learner-one', email:'one@example.test' };
+  await page.route('https://phase-one.supabase.test/**', async route => {
+    const request = route.request();
+    const name = new URL(request.url()).pathname.split('/').pop();
+    const send = (json: unknown) => route.fulfill({json});
+    if (name === 'token') return send({user, access_token:'local', refresh_token:'test', expires_in:3600, token_type:'bearer'});
+    if (name === 'user') return send(user);
+    if (name === 'logout') return route.fulfill({status:204});
+    if (name === 'learning_overview') return send({
+      completed:Number(completed), total:1, xp:completed ? 25 : 0,
+      nextLesson:completed ? null : lesson.slug, lessons:[{...lesson, completed}], skills:{},
+    });
+    if (name === 'campus-calls.wav') {
+      if (request.method() === 'POST') return send({signedURL:'/object/sign/lesson-audio/campus-calls.wav?token=test'});
+      return route.fulfill({path:'backend/fixtures/audio/campus-calls.wav',contentType:'audio/wav'});
+    }
+    if (name === 'mistake_review') return send([]);
+    if (name === 'get_lesson') return send({...lesson, minutes:5, audioPath:'campus-calls.wav',
+      questions:[{position:1, prompt:'She ___', choices:['runs','run','ran','running']}]});
+    if (name === 'submit_lesson') {
+      submissions.push(request.postDataJSON());
+      if (submissions.length === 1) return route.fulfill({status:400, json:{message:'temporary failure'}});
+      completed = true;
+      return send({score:1,total:1,xpAward:25,feedback:[{position:1,correctChoice:'a',correct:true}]});
+    }
+    if (name === 'get_root_universe') return send({words:[{slug:'run',word:'run',meaning:'วิ่ง',morphemes:[],saved}]});
+    if (name === 'save_vocab_card') {
+      saved = request.postDataJSON().p_saved;
+      return send({wordSlug:'run',saved});
+    }
+    if (name === 'list_advanced_exams') return send([exam]);
+    if (name === 'get_advanced_exam_history') return send([]);
+    if (name === 'get_advanced_exam') return send({...exam, questions:[
+      {position:1, prompt:'Choose two', requiredSelections:2, options:['fast','quick','slow']},
+    ]});
+    if (name === 'submit_advanced_exam') {
+      expect(request.postDataJSON().p_answers).toEqual([[0,1]]);
+      return send({score:1,total:1,estimatedCefr:'C1',accuracyPercent:100,feedback:[]});
+    }
+    return route.abort();
+  });
+  await page.goto(process.env.LOGIN_URL!);
+  await page.getByLabel('อีเมล').fill(user.email);
+  await page.getByLabel('รหัสผ่าน').fill('local-test-only');
+  const click = (name:string) => page.getByRole('button',{name,exact:true}).click();
+  await click('เข้าสู่ระบบ');
+  await click('เริ่มเรียน');
+  await expect.poll(() => page.locator('audio').evaluate((audio: HTMLAudioElement) => audio.duration)).toBeGreaterThan(0);
+  await page.getByLabel('runs',{exact:true}).check();
+  await click('ส่งคำตอบ');
+  await click('ลองส่งอีกครั้ง');
+  await expect(page.getByText(/คะแนน 1\/1/)).toBeVisible();
+  expect(submissions[0]).toEqual(submissions[1]);
+  expect(submissions[0]).toMatchObject({p_answers:['a'],p_lesson:lesson.slug});
+  await page.reload();
+  await expect(page.getByText('25 EXP')).toBeVisible();
+  await page.getByRole('navigation').getByText('ทบทวนข้อผิดพลาด').click();
+  await expect(page.getByText('ยังไม่มีข้อผิดพลาดให้ทบทวน')).toBeVisible();
+  await click('รากศัพท์');
+  await click('บันทึกคำ');
+  await expect(page.getByText('เลิกบันทึก')).toBeVisible();
+  await click('Advanced Exam');
+  await click('เริ่มสอบ');
+  await page.getByLabel('quick').check();
+  await page.getByLabel('fast').check();
+  await click('ส่งคำตอบ');
+  await expect(page.getByText(/C1 · 100%/)).toBeVisible();
+  await click('ออกจากระบบ');
+  await expect(page.getByLabel('อีเมล')).toBeVisible();
+});
