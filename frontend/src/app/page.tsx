@@ -74,10 +74,13 @@ export default function Home() {
         setError('ออกจากระบบไม่ได้ ลองอีกครั้ง');
       } else if (mode === 'signup') {
         const message = err instanceof Error ? err.message : '';
+        const errCode = typeof err === 'object' && err && 'code' in err ? String(err.code) : '';
         setError(
-          /already registered|already exists/i.test(message)
+          /already registered|already exists/i.test(message) || errCode === 'user_already_exists'
             ? 'อีเมลนี้สมัครไว้แล้ว กรุณาเข้าสู่ระบบ'
-            : 'สมัครสมาชิกไม่สำเร็จ ตรวจสอบอีเมล รหัสผ่านอย่างน้อย 6 ตัวอักษร และการเชื่อมต่อ',
+            : /rate limit/i.test(message) || errCode === 'over_email_send_rate_limit'
+              ? 'ส่งอีเมลยืนยันเกินโควตาชั่วคราว (Supabase Free จำกัด 2 ฉบับ/ชั่วโมง) กรุณารอสักครู่หรือให้ผู้ดูแลตั้งค่า Auth เพิ่มเติม'
+              : 'สมัครสมาชิกไม่สำเร็จ ตรวจสอบอีเมล รหัสผ่านอย่างน้อย 6 ตัวอักษร และการเชื่อมต่อ',
         );
       } else {
         setError('เข้าสู่ระบบไม่ได้ ตรวจสอบอีเมล รหัสผ่าน และการเชื่อมต่อ');
