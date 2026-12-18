@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
+import { collection } from './costumes';
 import { Button, Input, ProgressBar } from '@/components/ui';
 import { Berry, outfits } from './berry';
 import { today, unique, type Go, type Model, type Screen, type Update } from './workspace';
@@ -15,7 +16,8 @@ type Props = {
 function Wardrobe({ model, update, go, page }: Props) {
   const [preview, setPreview] = useState<number | null>(null);
   const [message, setMessage] = useState('');
-  const price = [0, 120, 200];
+  const price = [0, 120, 200, 0, ...collection.map(item=>item.price)];
+  const dialog = useRef<HTMLDialogElement>(null);
   const closet = page === 'closet';
   function wear(i: number) {
     update({ style: i });
@@ -29,13 +31,15 @@ function Wardrobe({ model, update, go, page }: Props) {
           {closet ? 'ไปที่ร้านค้า' : 'เปิดตู้เสื้อผ้า'}
         </Button>
       </div>
-      <div className="grid gap-5 sm:grid-cols-3">
+      <p role="status">{message}</p>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {outfits.map((name, i) => {
-          const owned = model.owned.includes(i);
+          const owned = i === 3 || model.owned.includes(i);
           const wearing = model.style === i;
           return (
-            <div key={name} className="grid content-start gap-4">
-              <Berry look={i} />
+            <div key={name} className="grid content-start gap-3">
+              <img src={'/images/closet/'+i+'.png'} width={480} height={480} alt={'Berry · '+name}
+                loading="lazy" className="aspect-square w-full rounded-panel bg-[#fce4e6]" />
               <b>{name}</b>
               <p className="text-muted">{wearing ? 'สวมอยู่' : owned ? 'มีแล้ว' : price[i] + ' Coins'}</p>
               <Button
@@ -46,6 +50,7 @@ function Wardrobe({ model, update, go, page }: Props) {
                   else if (closet) go('shop');
                   else {
                     setPreview(i);
+                    dialog.current?.showModal();
                     setMessage('');
                   }
                 }}
@@ -56,7 +61,10 @@ function Wardrobe({ model, update, go, page }: Props) {
           );
         })}
       </div>
-      {preview !== null && (
+      <dialog ref={dialog} aria-label="ลองชุด" onClose={()=>setPreview(null)}
+        className="m-auto w-[min(92vw,380px)] rounded-panel bg-paper p-4 backdrop:bg-black/40">
+      {preview !== null && (<>
+        <div className="mx-auto max-w-[min(320px,46vh)]"><Berry look={preview} /></div>
         <div className="flex flex-wrap items-center gap-4 rounded-control bg-paper p-5">
           <b>
             {outfits[preview]} · {price[preview]} Coins
@@ -71,17 +79,17 @@ function Wardrobe({ model, update, go, page }: Props) {
                 style: preview,
               });
               setMessage('ปลดล็อกและสวม ' + outfits[preview] + ' แล้ว');
-              setPreview(null);
+              dialog.current?.close();
             }}
           >
             {model.coins < price[preview] ? 'Coins ไม่พอ' : 'ยืนยันแลกและสวม'}
           </Button>
-          <Button variant="plain" onClick={() => setPreview(null)}>
+          <Button variant="plain" onClick={() => dialog.current?.close()}>
             ยกเลิก
           </Button>
         </div>
-      )}
-      <p role="status">{message}</p>
+      </>)}
+      </dialog>
     </>
   );
 }
@@ -196,7 +204,7 @@ export function Community(props: Props) {
             </div>
             <p>ใช้สิทธิ์ป้องกันสถิติขาดได้ 1 วันในเดโม</p>
           </div>
-          <Berry look={model.style} />
+          <Berry look={model.style} action={model.frozen ? 'Encourage' : 'Lonely'} />
         </div>
         <Button disabled={model.frozen} onClick={() => update({ frozen: true })}>
           {model.frozen ? 'ใช้สิทธิ์แล้ว · เหลือ 0 สิทธิ์' : 'ใช้ Streak Freeze · เหลือ 1 สิทธิ์'}

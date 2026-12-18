@@ -1,0 +1,5098 @@
+[
+  {
+    "name": "Head",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.7232070206466545e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Body",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.4100000263232709e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Belly",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 9.400000615830096e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Tail",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 5.099996818688868e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Ear",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 8.200000269983595e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Inner",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 5.200000096628298e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Leg",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 7.234800321607929e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Foot",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 7.1423534799875965e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Arm",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 7.700000703332358e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Ear.001",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 8.200000269983595e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Inner.001",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 5.200000096628298e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Leg.001",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 7.234800321607929e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Foot.001",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 7.1423534799875965e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Arm.001",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 7.700000703332358e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Eye",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.400000042445026e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [
+      "Basis",
+      "Blink.R"
+    ],
+    "uv": 1
+  },
+  {
+    "name": "Catchlight",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [
+      "Basis",
+      "Blink.R"
+    ],
+    "uv": 1
+  },
+  {
+    "name": "Blush",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.9119992740651362e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Brow",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 5.368747311351067e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [
+      "Basis",
+      "Lonely"
+    ],
+    "uv": 1
+  },
+  {
+    "name": "Eye.001",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.400000042445026e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [
+      "Basis",
+      "Blink.L"
+    ],
+    "uv": 1
+  },
+  {
+    "name": "Catchlight.001",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [
+      "Basis",
+      "Blink.L"
+    ],
+    "uv": 1
+  },
+  {
+    "name": "Blush.001",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.9119992740651362e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Brow.001",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 5.368747311351067e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [
+      "Basis",
+      "Lonely"
+    ],
+    "uv": 1
+  },
+  {
+    "name": "Muzzle",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 7.2999982903875544e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Nose",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.651104862757646e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Smile",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.5401206161938792e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [
+      "Basis",
+      "Smile",
+      "Lonely"
+    ],
+    "uv": 1
+  },
+  {
+    "name": "Tongue",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.0999996105430378e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [
+      "Basis",
+      "Smile",
+      "Lonely"
+    ],
+    "uv": 1
+  },
+  {
+    "name": "Wrap",
+    "triangles": 432,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.4948209058500886e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Wrap.001",
+    "triangles": 432,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.746114583101707e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Knot",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 4.099998999232473e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "End",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 4.11008791781523e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Fringe",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.720953487373268e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Fringe.001",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.796674229936707e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Fringe.002",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.8753189166697805e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Fringe.003",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.9576980867058644e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Fringe.004",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 4.041762071134108e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Cable",
+    "triangles": 1920,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.307762459007935e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Cable.001",
+    "triangles": 1920,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.395000023047202e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Cable.002",
+    "triangles": 1920,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.466962138790323e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Cable.003",
+    "triangles": 1920,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.548887716810185e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Cable.004",
+    "triangles": 1920,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.6373273676204224e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Cable.005",
+    "triangles": 1920,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.711601674725174e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Pack",
+    "triangles": 188,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.3141594852123485e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Flap",
+    "triangles": 188,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 8.199129236236001e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Pouch",
+    "triangles": 188,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 6.054803439537693e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Tab",
+    "triangles": 188,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 5.31601365683622e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Side pocket",
+    "triangles": 188,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 4.5464749688019665e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Harness",
+    "triangles": 152,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.4384696511305055e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Side pocket.001",
+    "triangles": 188,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 4.5464749688019665e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Harness.001",
+    "triangles": 152,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.4384696511305055e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Binding",
+    "triangles": 288,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.7784880227220756e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.2254832576527906e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.001",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.209465256814046e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.002",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.196191831185614e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.003",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.185697289160351e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.004",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.178009158171575e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.005",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.173147838384651e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.006",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.1711263302714686e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.007",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.173147838384651e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.008",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.178009158171575e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.009",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.185697289160351e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.010",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.196191831185614e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.011",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.209465256814046e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.012",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.2254832576527906e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Binding.001",
+    "triangles": 288,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.986410619417749e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.013",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.5530353463027097e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.014",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.543763901983872e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.015",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.5360615561084843e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.016",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.5299426428337127e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.017",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.5254186698092274e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.018",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.5224982196817257e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.019",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.521186864392265e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.020",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.5224982196817257e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.021",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.5254186698092274e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.022",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.5299426428337127e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.023",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.5360615561084843e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.024",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.543763901983872e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stitch.025",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.5530353463027097e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Pocket lid",
+    "triangles": 188,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 4.786439494611486e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Clasp",
+    "triangles": 188,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.1022047487387153e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stud",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Pocket lid.001",
+    "triangles": 188,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 4.063644364238123e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Rivet",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Pocket lid.002",
+    "triangles": 188,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 4.063644364238123e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Rivet.001",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Buckle.001",
+    "triangles": 288,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.4515968028115716e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Sash",
+    "triangles": 188,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.2393362142466674e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Buckle",
+    "triangles": 288,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.9576376802734216e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.0839290611555686e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.001",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.2447692033937458e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.002",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.119029735485365e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.003",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.2809724685869082e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.004",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.1538615465627353e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.005",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.316892018934843e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.006",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.1880532234640325e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.007",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.3521832621252606e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.008",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.2213357368352136e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.009",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.386596038782762e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.010",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.253533359871243e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.011",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.419967133023388e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.012",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.2845563307393244e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.013",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.452212637294853e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.014",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.3143948275201374e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.015",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.4833227714193526e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.016",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.3431127030317404e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.017",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.513357407997734e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.018",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.3708440570218293e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.019",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.542441883933583e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.020",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.3977893086841213e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Seam.021",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.5707629487205485e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Loop",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.474141837726281e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Compass",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 4.100000281398254e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Compass.001",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.400000190313024e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Needle",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.7999999932171445e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.3064751556625896e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Rose",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.200000021222513e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.001",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.2948796745234943e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.002",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.276004356873821e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.003",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.2511741131677783e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.004",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.220772050529261e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Rose.001",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.1999999605895325e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.005",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.1854743670173266e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.006",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.1464325503928647e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.007",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.1049822030542522e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.008",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.0629112606476895e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Rose.002",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.200000021222514e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.009",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.0248018545609622e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.010",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.9892812505909378e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.011",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.957506980200316e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.012",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.9455518815372154e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Rose.003",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.1999999605895325e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.013",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.9123867162425255e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.014",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.9008788426492554e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.015",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.8974810287910885e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.016",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.919434184246802e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Rose.004",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.2000000212225176e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.017",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.9152873667081528e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.018",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.935591445408721e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.019",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.96289606947642e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.020",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.0027892878634097e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Rose.005",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.200000021222513e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.021",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.0314917397619563e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.022",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.0702585458472726e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.023",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.1125728211693048e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.024",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.1536951755158973e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Rose.006",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.200000021222513e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.025",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.1921551560719878e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.026",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.226648940742434e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.027",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.256060478816287e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.028",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.279908280674404e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Rose.007",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.199999990906023e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.029",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.2975474009174536e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.030",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.308061154042818e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Minute.031",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.311144175598662e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Pivot",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Roll",
+    "triangles": 764,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.02710307675194e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Roll.001",
+    "triangles": 764,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.0246989693347702e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Roll.002",
+    "triangles": 764,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 1.0340634306891828e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail",
+    "triangles": 224,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.930278000916393e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.001",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.678705603806062e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.002",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.6266075744112306e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.003",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.5726448929783635e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.004",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.516806271566014e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.005",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.4577009123574516e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.006",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.3941438561423145e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.007",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.339234179366112e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.008",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.2818608623644e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.009",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.219896377421798e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.010",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.15490952910673e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.011",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.087156981335599e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.012",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 3.0315147707030505e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.013",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.9789672728010057e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.014",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.940143570651399e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.015",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.948807536124178e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.016",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.748518570500743e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.017",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.6994542593281954e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.018",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.6504301730236445e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.019",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.601445274174885e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.020",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.6930303344955628e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.021",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.763290277832487e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.022",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.714579898719098e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.023",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.665874631178651e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.024",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.6171995810329533e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Trail.025",
+    "triangles": 44,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 2.707990823768787e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Leaf",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 6.781863269755156e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stem",
+    "triangles": 116,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 6.395777415930398e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Leaf.001",
+    "triangles": 1216,
+    "raw": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 6.781862577763485e-09,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Stem.001",
+    "triangles": 116,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 6.395777415930398e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Midrib",
+    "triangles": 116,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 6.496028758668602e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Vein",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 6.264968040555985e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Vein.001",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 6.335266278084241e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Vein.002",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 6.408420404880526e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Midrib.001",
+    "triangles": 116,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 6.496028758668602e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Vein.003",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 6.264968040555985e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Vein.004",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 6.335266278084241e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  },
+  {
+    "name": "Vein.005",
+    "triangles": 80,
+    "raw": {
+      "boundary": 24,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "virtual_weld": {
+      "boundary": 0,
+      "wire": 0,
+      "multi": 0,
+      "flipped": 0,
+      "tiny_faces": 0
+    },
+    "tolerance": 6.408420404880526e-08,
+    "skin": {
+      "unweighted": 0,
+      "unnormalized": 0,
+      "over_four": 0
+    },
+    "keys": [],
+    "uv": 1
+  }
+]

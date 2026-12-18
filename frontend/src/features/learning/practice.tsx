@@ -1,4 +1,4 @@
-﻿
+
 import { useRef, useState } from 'react';
 import { Badge, Button, Card, ProgressBar } from '@/components/ui';
 import { catalog } from './catalog';
@@ -187,7 +187,7 @@ export function Report({
           <div className="grid items-center gap-6 sm:grid-cols-[1fr_160px]">
             <div aria-live="polite">{rows[active]}</div>
             <div className="w-24 sm:w-full">
-              <Berry look={lesson} action={results[lesson]!.answers[active] === questions[lesson][active][2] ? 'HappyJump' : 'Encourage'} />
+              <Berry replay={active} look={lesson} action={results[lesson]!.answers[active] === questions[lesson][active][2] ? 'HappyJump' : 'Encourage'} />
             </div>
           </div>
         </>

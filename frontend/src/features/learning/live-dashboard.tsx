@@ -11,6 +11,7 @@ import type {
 } from '@api/learning';
 import { Badge, Button, Card, ProgressBar } from '@/components/ui';
 import { Berry } from './berry';
+import { collection, firstCostume } from './costumes';
 import { learningApi as api } from './rpc';
 import { Resource } from './resource';
 
@@ -18,7 +19,8 @@ export function outfitToLook(slug: string): number {
   if (slug === 'study-glasses') return 0;
   if (slug === 'detective-coat') return 1;
   if (slug === 'grad-cap') return 2;
-  return 3;
+  const index = collection.findIndex(item=>item.slug===slug);
+  return index<0 ? 3 : index+firstCostume;
 }
 
 export function LiveDashboard({
@@ -280,8 +282,10 @@ function HubSection({ initialHub }: { initialHub: LearnerHubResponse }) {
           {hub.items.map(item => (
             <div
               key={item.slug}
-              className="flex items-center justify-between gap-3 rounded-control border border-line p-4"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-line p-4"
             >
+              {collection.some(costume=>costume.slug===item.slug) &&
+                <img className="w-20" alt="" loading="lazy" src={'/images/closet/'+outfitToLook(item.slug)+'.png'} />}
               <div>
                 <p className="font-bold">{item.name}</p>
                 <p className="text-sm text-muted">

@@ -3,8 +3,9 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { Pose, mountBerry } from './berry-scene';
 
-export const outfits = ['Study glasses', 'Berry Beats', 'Graduation', 'Berry Classic'];
-export function Berry({ look = 0, action = 'Idle' }: { look?: number; action?: Pose }) {
+import { collection } from './costumes';
+export const outfits = ['Study glasses', 'Berry Beats', 'Graduation', 'Berry Classic', ...collection.map(item=>item.name)];
+export function Berry({ look = 0, action = 'Idle', replay }: { look?: number; replay?: number; action?: Pose }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [play, setPlay] = useState<Awaited<ReturnType<typeof mountBerry>>>();
   useEffect(() => {
@@ -24,12 +25,12 @@ export function Berry({ look = 0, action = 'Idle' }: { look?: number; action?: P
       controller.abort();
     };
   }, []);
-  useEffect(() => { play?.(look, action); }, [play, look, action]);
+  useEffect(() => { play?.(look, action); }, [play, look, action, replay]);
   return (
     <span role="img" aria-label={'Berry · ' + (outfits[look] ?? outfits[3])}
       data-action={action} data-renderer={play ? '3d' : 'svg'}
       className="relative block aspect-square w-full max-w-[320px] overflow-hidden rounded-panel bg-[#fce4e6]">
-      {!play && <BerryDrawing look={look} />}
+      {!play && (look >= 4 ? <img src={'/images/closet/'+look+'.png'} alt="" /> : <BerryDrawing look={look} />)}
       <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full" />
       {action === 'LevelUp' && play && Array.from({length:18}, (_,i) =>
         <i key={i} className="berry-confetti" style={{left: (i*37)%100+'%', animationDelay:i*27+'ms',

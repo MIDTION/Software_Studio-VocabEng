@@ -1,0 +1,17 @@
+﻿.field,.expanded{background:radial-gradient(ellipse at 45% 44%,#602944 0%,#321932 50%,#1e172c 100%);border-radius:20px;margin:12px 0;box-shadow:inset 0 0 0 1px #ffffff18;color:#fff}
+.expanded{position:fixed;inset:0;margin:0;z-index:100;display:flex;flex-direction:column;border-radius:0}
+.space{position:relative;isolation:isolate;user-select:none;height:clamp(420px,52vw,535px)}
+.expanded .space{flex:1}
+.bar,.legend{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;font-size:13px;color:#ffdfec}
+.bar button{white-space:nowrap;border:1px solid #ffefef45;border-radius:18px;padding:6px 12px}
+.legend{justify-content:center;flex-wrap:wrap;gap:6px 16px;font-weight:600}
+.node{position:absolute;transform:translate(-50%,-50%);font-weight:700;overflow-wrap:anywhere;line-height:1.1;border:1.4px solid;border-radius:50%;background:radial-gradient(circle at 33% 21%,#ffffff32,transparent 25%),radial-gradient(circle at 46% 40%,#281932 26%,color-mix(in srgb,currentColor 29%,#271328) 80%);box-shadow:inset 0 -5px 14px #0003,0 5px 12px #10071966;transition:box-shadow .18s}
+.node[data-kind=root]{background:radial-gradient(circle at 33% 20%,#ffadc0,#ba1846 53%,#71143a);color:white!important}
+.node[aria-pressed=true],.node:hover,.node:focus-visible{box-shadow:0 0 0 3px #fff4,0 0 22px color-mix(in srgb,currentColor 44%,transparent);opacity:1!important}
+.node[data-kind=word][aria-pressed=true]{background:#fff4e8;color:#921b44!important;border-color:white!important}
+@media(max-width:480px){.legend{font-size:11px;gap:8px;padding:10px 4px}.bar{font-size:12px;padding:10px}.space{height:456px}}
+@media(max-width:600px){.field .space[data-dense=true]{height:590px}}
+.space[data-globe=true]{overflow:hidden;height:clamp(280px,76vw,535px)}
+.pin{position:absolute;border-radius:999px;background:#351730ed;color:white;border:1px solid #f3aec7;font-size:clamp(12px,2vw,14px);font-weight:700;min-height:40px;box-shadow:0 4px 12px #18081b44}
+.pin:hover,.pin:focus-visible{border-color:white;box-shadow:0 0 14px #ffc1dc}
+.pin[aria-pressed=true]{background:#fff3dc;color:#862042;border:2px solid #ffcc79}

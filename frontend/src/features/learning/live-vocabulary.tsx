@@ -69,7 +69,7 @@ export function Vocabulary() {
           morphemeFilter={morphemeFilter}
           onPickMorpheme={setMorphemeFilter}
           view={view}
-          fallbackList={() => setView('list')}
+          fallbackList={() => setView('list')} openMap={()=>setView('mindmap')}
         />}
       </Resource>
     </>}
@@ -84,7 +84,7 @@ function Words({
   morphemeFilter,
   onPickMorpheme,
   view,
-  fallbackList,
+  fallbackList, openMap,
 }: {
   initial: RootUniverseResponse;
   query: string;
@@ -93,7 +93,7 @@ function Words({
   morphemeFilter: string;
   onPickMorpheme: (slug: string) => void;
   view: ViewMode;
-  fallbackList: () => void;
+  fallbackList: () => void; openMap: () => void;
 }) {
   const [words, update] = useState<VocabWordItem[]>(initial.words);
   const [selectedSlug, setSelectedSlug] = useState<string>(initial.words[0]?.slug ?? '');
@@ -113,10 +113,6 @@ function Words({
   );
 
   const selectedWord = visible.find(w => w.slug === selectedSlug) ?? visible[0];
-  const centerLabel =
-    initial.morphemes.find(m => m.slug === morphemeFilter)?.form ??
-    (level || 'Vocab');
-
   async function save(slug: string, keep: boolean, mastered: boolean) {
     setBusy(slug);
     setError(false);
@@ -196,7 +192,7 @@ function Words({
             <Button variant="secondary" onClick={fallbackList}>กลับแบบรายการ</Button>
           </div>
           <WordGlobe angle={angle} rotate={rotate} tilt={tilt} pitch={pitch} zoom={zoom} scale={scale}
-            flat={view === "mindmap"} label={centerLabel} words={visible.map(w => w.word)}
+            flat={view === "mindmap"} parts={visible.map(w=>w.morphemes)} openMap={openMap} words={visible.map(w => w.word)}
             selected={visible.findIndex(w => w.slug === selectedWord?.slug)} select={i => setSelectedSlug(visible[i].slug)} />
           <div className="flex flex-wrap items-center justify-center gap-4">
             {view === 'globe' && (
@@ -210,10 +206,10 @@ function Words({
                 onChange={e => rotate(+e.target.value)}
               />
             )}
-            <button type="button" className="size-10" aria-label="ย่อ" onClick={() => scale(Math.max(0.8, zoom - 0.1))}>
+            <button type="button" className="size-10" aria-label="ย่อ" onClick={() => scale(Math.max(0.68, zoom - 0.1))}>
               −
             </button>
-            <button type="button" className="size-10" aria-label="ขยาย" onClick={() => scale(Math.min(1.15, zoom + 0.1))}>
+            <button type="button" className="size-10" aria-label="ขยาย" onClick={() => scale(Math.min(1.52, zoom + 0.1))}>
               +
             </button>
             <button type="button" onClick={() => { pitch(0); rotate(0); scale(1); }}>

@@ -14,8 +14,8 @@ async function answer(page: Page, choices: number[]) {
 
 test('Berry remains usable when GLB is unavailable', async ({page}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.route('**/models/berry.glb', route => route.abort());
-  const failed = page.waitForEvent('requestfailed', request => request.url().endsWith('berry.glb'));
+  await page.route('**/models/berry-explorer.glb', route => route.abort());
+  const failed = page.waitForEvent('requestfailed', request => request.url().endsWith('berry-explorer.glb'));
   await page.goto(url + '#unit01');
   await failed;
   await expect(page.locator('[data-renderer="svg"] svg')).toBeVisible();
@@ -26,6 +26,7 @@ test('Berry remains usable when GLB is unavailable', async ({page}) => {
 for (const width of [320, 1280]) {
   test('Unit 01 preview at ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 880 });
+    if (width === 320) await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(url + '#unit01');
     const click = (name: string) => button(page, name).click();
     const fits = async () =>
@@ -34,15 +35,15 @@ for (const width of [320, 1280]) {
     await click('เริ่มทำแบบฝึกหัด');
     const capture = (name: string) =>
       page.screenshot({ path: 'test-results/' + name + '-' + width + '.png', fullPage: true });
-    await expect(page.locator('[data-action="Study"]')).toBeVisible();
+    await expect(page.locator('canvas[data-clip="Study"]')).toBeVisible();
     await capture('grammar');
     await fits();
     await answer(page, [0, 2, 0, 1, 2]);
     await expect(page.getByRole('heading', { name: /4 \/ 5/ })).toBeVisible();
-    await expect(page.locator('[data-action="Encourage"]')).toBeVisible();
+    await expect(page.locator('canvas[data-clip="Encourage"]')).toBeVisible();
     await capture('explanation');
     await click('เฉลยข้อ 2');
-    await expect(page.locator('[data-action="HappyJump"]')).toBeVisible();
+    await expect(page.locator('canvas[data-clip="HappyJump"]')).toBeVisible();
     await expect(page.getByText(/They _____ English/)).toBeVisible();
     await page.reload();
     await expect(page.getByText('1 / 2 บท')).toBeVisible();
@@ -65,6 +66,7 @@ for (const width of [320, 1280]) {
     await capture('listening');
     await page.getByLabel('ความเร็วเสียง').selectOption('0.75');
     await click('เล่นซ้ำ');
+    await expect(page.locator('canvas[data-clip="Listening"]')).toBeVisible();
     await expect.poll(() => page.locator('audio').evaluate((a) => a.currentTime)).toBeGreaterThan(0);
     await fits();
     await answer(page, [1, 0, 3, 2, 0]);

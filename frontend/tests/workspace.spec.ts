@@ -35,6 +35,7 @@ for (const width of [320, 1280]) {
       const berry = page.locator('[data-action]');
       await expect(berry).toHaveAttribute('data-action', mode === 'mock' ? 'Graduation' : 'Idle');
       await expect(berry).toHaveAttribute('data-renderer', '3d');
+      await expect(berry.locator('canvas')).toHaveAttribute('data-clip', mode === 'mock' ? 'Graduation' : 'Idle');
       await berry.screenshot({path: 'test-results/berry-' + mode + '-' + width + '.png'});
       await check(page, mode + '-result');
       await click('ดูเฉลยข้อสอบ');
@@ -42,12 +43,15 @@ for (const width of [320, 1280]) {
     }
     await click('ดูรางวัล');
     await expect(page.locator('[data-action="LevelUp"]')).toBeVisible();
+    await expect(page.locator('canvas[data-clip=LevelUp]')).toBeVisible();
     await check(page, 'level');
     await click('เปิดตู้เสื้อผ้า');
+    await expect(page.locator('img[src^="/images/closet/"]')).toHaveCount(11);
     await check(page, 'closet');
     await click('ไปที่ร้านค้า');
     await check(page, 'shop');
     await button(page, 'ดูตัวอย่าง').first().click();
+    await expect(page.getByRole('dialog').locator('canvas[data-clip=Idle]')).toBeVisible();
     await click('ยืนยันแลกและสวม');
     await expect(page.getByText('200 Coins', { exact: true }).first()).toBeVisible();
     await click('Profile');
@@ -62,6 +66,7 @@ for (const width of [320, 1280]) {
     await click('Daily Quests');
     await check(page, 'quests');
     await click('ดู Streak');
+    await expect(page.locator('canvas[data-clip=Lonely]')).toBeVisible();
     await check(page, 'freeze');
     await click('ใช้ Streak Freeze · เหลือ 1 สิทธิ์');
     await expect(button(page, 'ใช้สิทธิ์แล้ว · เหลือ 0 สิทธิ์')).toBeDisabled();
@@ -76,6 +81,12 @@ for (const width of [320, 1280]) {
     await expect(page.getByRole('slider')).not.toHaveValue('0');
     await click('Reset');
     await expect(page.getByRole('slider')).toHaveValue('0');
+    await click('เต็มจอ');
+    await page.keyboard.press('Escape');
+    await click('import');
+    await expect(button(page,'Mind Map')).toHaveAttribute('aria-pressed','true');
+    await expect(page.getByRole('heading',{name:'import'})).toBeVisible();
+    await click('3D Globe');
     await click('Mind Map');
     await click('import');
     await expect(page.getByRole('heading', { name: 'import' })).toBeVisible();
@@ -105,3 +116,27 @@ for (const width of [320, 1280]) {
     await expect(page.getByRole('img', { name: /Berry Beats/ })).toBeVisible();
   });
 }
+
+test('seven costumes preview, purchase and persist', async ({ page }) => {
+  test.setTimeout(60000);
+  await page.setViewportSize({width:375,height:812});
+  await page.goto(url);
+  await page.getByRole('button', { name: /ผู้เรียนใหม่ · วัดระดับก่อนเรียน$/ }).click();
+  await button(page,'Berry Shop').click();
+  const dialog=page.getByRole('dialog');
+  for(const name of ['Peach Bunny','Star Wizard','Puddle Frog','Sugar Chef','Ocean Sailor','Honey Bee','Rose Princess']){
+    const card=page.getByText(name,{exact:true}).locator('..');
+    await card.getByRole('button',{name:'ดูตัวอย่าง'}).click();
+    await expect(dialog.getByRole('img',{name:'Berry · '+name})).toHaveAttribute('data-renderer','3d');
+    if(name==='Rose Princess')await button(page,'ยืนยันแลกและสวม').click();
+    else await button(page,'ยกเลิก').click();
+    await expect(dialog).not.toBeVisible();
+  }
+  await expect(page.getByText('140 Coins',{exact:true}).first()).toBeVisible();
+  await button(page,'เปิดตู้เสื้อผ้า').click();
+  await expect(page.getByText('Rose Princess',{exact:true}).locator('..').getByRole('button')).toBeDisabled();
+  await page.reload();
+  await button(page,'Profile').click();
+  await expect(page.getByRole('img',{name:'Berry · Rose Princess'})).toHaveAttribute('data-renderer','3d');
+  await expect(page.getByText(/140 Coins/)).toBeVisible();
+});

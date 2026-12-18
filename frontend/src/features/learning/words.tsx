@@ -1,39 +1,15 @@
-﻿import { WordGlobe } from './word-globe';
+import { WordGlobe } from './word-globe';
 import { useState } from 'react';
 import { Button, Card } from '@/components/ui';
 import { Berry } from './berry';
 import { today, unique, type Model, type Update, type Go } from './workspace';
 
-const families = [
-  {
-    root: 'port',
-    meaning: 'carry · พกพา',
-    words: [
-      ['portable', 'พกพาได้', 'I use a portable charger.', 'port + able'],
-      ['import', 'นำเข้า', 'We import coffee beans.', 'im + port'],
-      ['export', 'ส่งออก', 'They export rice.', 'ex + port'],
-      ['transport', 'ขนส่ง', 'Trucks transport goods.', 'trans + port'],
-      ['support', 'สนับสนุน', 'We support our friends.', 'sup + port'],
-      ['report', 'รายงาน', 'Please report the issue.', 're + port'],
-    ],
-  },
-  {
-    root: 'spect',
-    meaning: 'look · มอง',
-    words: [
-      ['inspect', 'ตรวจสอบ', 'Inspect your work.', 'in + spect'],
-      ['spectator', 'ผู้ชม', 'The spectator cheered.', 'spect + ator'],
-      ['respect', 'เคารพ', 'We respect each other.', 're + spect'],
-      ['prospect', 'โอกาสในอนาคต', 'It is an exciting prospect.', 'pro + spect'],
-      ['retrospect', 'การมองย้อนกลับ', 'In retrospect, we were lucky.', 'retro + spect'],
-      ['suspect', 'สงสัย', 'I suspect a mistake.', 'sus + pect'],
-    ],
-  },
-];
+import { families } from './demo-families';
 const deck = families.flatMap((f) => f.words);
 type Props = { model: Model; update: Update; go: Go };
 export function Universe({ model, update, go }: Props) {
   const [family, change] = useState(0);
+  const [allRoots, showAll] = useState(true);
   const [selected, select] = useState(0);
   const [flat, toggle] = useState(false);
   const [zoom, scale] = useState(1);
@@ -42,6 +18,15 @@ export function Universe({ model, update, go }: Props) {
   const [search, find] = useState('');
   const { root, meaning, words } = families[family];
   const [word, thai, example, parts] = words[selected];
+  const overview = allRoots && !flat;
+  const graph = families.flatMap((f, index) => !overview && index!==family ? [] :
+    f.words.map(([text,,, decomposition], offset) => ({
+      text, index, offset,
+      parts: decomposition.split(' + ').map((form,i)=>{
+        if(form===f.root || form==='pect') return {kind:'root' as const,form:f.root};
+        return i===0?{kind:'prefix' as const,form:form+'-'}:{kind:'suffix' as const,form:'-'+form};
+      }),
+    })));
   const saved = model.saved.includes(word);
   const hits = families
     .flatMap((f, i) => f.words.map(([w, t], j) => ({ w, t, i, j, root: f.root })))
@@ -52,7 +37,7 @@ export function Universe({ model, update, go }: Props) {
         <div>
           <h1 className="text-3xl font-bold">Root Word Universe</h1>
           <p className="mt-2 text-muted">
-            {deck.length} คำ · {families.length} รากศัพท์
+            {deck.length} คำ · {families.length} รากศัพท์ · <a className="font-bold text-berry-dark underline" href="/playground/roots">ลองสำรวจต้นไม้คำศัพท์</a>
           </p>
         </div>
         <input
@@ -73,7 +58,7 @@ export function Universe({ model, update, go }: Props) {
                   variant="secondary"
                   onClick={() => {
                     change(h.i);
-                    select(h.j);
+                    select(h.j); toggle(true);
                     find('');
                   }}
                 >
@@ -84,7 +69,7 @@ export function Universe({ model, update, go }: Props) {
         </div>
       )}
       <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-        <div className="min-w-0 overflow-hidden rounded-panel bg-[#321c34] p-3 text-white sm:p-6">
+        <div className="min-w-0 overflow-hidden rounded-panel bg-[#321c34] p-3 text-white sm:p-5">
           <div className="flex flex-wrap gap-2">
             {['3D Globe', 'Mind Map'].map((name, i) => (
               <Button
@@ -99,12 +84,16 @@ export function Universe({ model, update, go }: Props) {
             <select
               className="ml-auto bg-[#321c34] p-2"
               aria-label="รากศัพท์"
-              value={family}
+              value={overview ? -1 : family}
               onChange={(e) => {
-                change(+e.target.value);
-                select(0);
+                const index=Number(e.target.value);
+                showAll(index===-1);
+                if(index===-1) toggle(false);
+                else change(index);
+                select(0); pitch(0); rotate(0); scale(1);
               }}
             >
+              <option value={-1}>ทุกราก</option>
               {families.map((f, i) => (
                 <option key={f.root} value={i}>
                   {f.root}
@@ -113,7 +102,10 @@ export function Universe({ model, update, go }: Props) {
             </select>
           </div>
           <WordGlobe angle={angle} rotate={rotate} tilt={tilt} pitch={pitch} zoom={zoom} scale={scale}
-            flat={flat} label={root} words={words.map(([w]) => w)} selected={selected} select={select} />
+            flat={flat} openMap={()=>toggle(true)}
+            parts={graph.map(item=>item.parts)} words={graph.map(item=>item.text)}
+            selected={graph.findIndex(item=>item.text===word)}
+            select={i=>{change(graph[i].index);select(graph[i].offset);}} />
           <div className="flex flex-wrap items-center justify-center gap-4">
             {!flat && (
               <input
@@ -126,10 +118,10 @@ export function Universe({ model, update, go }: Props) {
                 onChange={(e) => rotate(+e.target.value)}
               />
             )}
-            <button className="size-11" aria-label="ย่อ" onClick={() => scale(Math.max(0.85, zoom - 0.1))}>
+            <button className="size-11" aria-label="ย่อ" onClick={() => scale(Math.max(0.68, zoom - 0.1))}>
               −
             </button>
-            <button className="size-11" aria-label="ขยาย" onClick={() => scale(Math.min(1.12, zoom + 0.1))}>
+            <button className="size-11" aria-label="ขยาย" onClick={() => scale(Math.min(1.52, zoom + 0.1))}>
               +
             </button>
             <button

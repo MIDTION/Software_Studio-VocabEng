@@ -26,6 +26,7 @@ async function setupDb({ prePopulateA = false } = {}) {
     await db.exec('reset role');
   }
   await db.exec(await readFile(file('202612180008_profile_closet_quests'), 'utf8'));
+  await db.exec(await readFile(file('202612180009_berry_costumes'), 'utf8'));
   return db;
 }
 
@@ -59,6 +60,14 @@ test('TC-10 & TC-11: quests award once per Bangkok day, closet purchases prevent
     const hubInitial = (await db.query('select public.get_learner_hub() as data')).rows[0].data;
     assert.equal(hubInitial.displayName, 'ผู้เรียน');
     assert.equal(hubInitial.equippedItem, 'starter-red');
+    for (const [slug,price] of Object.entries({
+      'peach-bunny':80,'star-wizard':160,'puddle-frog':100,'sugar-chef':90,
+      'ocean-sailor':120,'honey-bee':140,'rose-princess':180,
+    })) {
+      const costume = hubInitial.items.find(item => item.slug === slug);
+      assert.equal(costume.price,price);
+      assert.equal(costume.owned,false);
+    }
     assert.equal(hubInitial.coins, 0);
     assert.equal(hubInitial.quests[0].canClaim, true);
 

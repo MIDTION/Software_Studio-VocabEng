@@ -142,6 +142,7 @@ test('authenticated learning, retry, saved words, globe/mindmap, dashboard, clos
   await click('ซื้อ (20)');
   await click('สวมชุด');
   await expect(page.getByText('กำลังสวม')).toBeVisible();
+  await expect(page.locator('[aria-label="Berry · Study glasses"] canvas[data-clip="Idle"]')).toBeVisible();
 
   await click('ออกจากระบบ');
   await expect(page.getByLabel('อีเมล')).toBeVisible();
