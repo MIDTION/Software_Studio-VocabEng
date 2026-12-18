@@ -1,5 +1,6 @@
 'use client';
 
+import { WordGlobe } from './word-globe';
 import { useState } from 'react';
 import type { MorphemeItem, RootUniverseResponse, VocabQuizItem, VocabWordItem } from '@api/learning';
 import { Badge, Button, Card, Input } from '@/components/ui';
@@ -96,6 +97,7 @@ function Words({
 }) {
   const [words, update] = useState<VocabWordItem[]>(initial.words);
   const [selectedSlug, setSelectedSlug] = useState<string>(initial.words[0]?.slug ?? '');
+  const [tilt, pitch] = useState(0);
   const [angle, rotate] = useState(0);
   const [zoom, scale] = useState(1);
   const [busy, setBusy] = useState('');
@@ -193,70 +195,9 @@ function Words({
             <span>{view === 'globe' ? '3D Root Word Globe' : 'Mind Map'} · {visible.length} คำ</span>
             <Button variant="secondary" onClick={fallbackList}>กลับแบบรายการ</Button>
           </div>
-          <div
-            className="relative mx-auto my-3 aspect-square max-w-[440px] touch-pan-y"
-            onPointerDown={e => {
-              if (!(e.target instanceof HTMLButtonElement)) e.currentTarget.setPointerCapture(e.pointerId);
-            }}
-            onPointerMove={e => {
-              const dx = e.movementX;
-              if (view === 'globe' && e.buttons && e.currentTarget.hasPointerCapture(e.pointerId)) {
-                rotate(a => a + dx * 0.014);
-              }
-            }}
-          >
-            {view === 'globe' && (
-              <svg viewBox="-110 -110 220 220" className="absolute inset-0 w-full" aria-hidden="true">
-                <circle r="92" fill="#52253f" />
-                {Array.from({ length: 140 }, (_, i) => {
-                  const y = 1 - i / 70;
-                  const r = Math.sqrt(Math.max(0, 1 - y * y));
-                  const a = i * 2.4 + angle;
-                  return (
-                    <circle
-                      key={i}
-                      cx={90 * r * Math.cos(a)}
-                      cy={90 * y}
-                      r={1.1 + r * Math.sin(a) * 0.7}
-                      fill="#ffa2bc"
-                      opacity={0.6 + r * Math.sin(a) * 0.4}
-                    />
-                  );
-                })}
-              </svg>
-            )}
-            {visible.map((w, i) => {
-              const step = (2 * Math.PI) / visible.length;
-              const a = i * step + (view === 'mindmap' ? 0 : angle);
-              const z = view === 'mindmap' ? 0 : Math.sin(a) * 0.45;
-              const x = 50 + Math.cos(a) * 33 * zoom;
-              const y = 50 + Math.sin(a) * 33 * zoom;
-              const active = selectedWord?.slug === w.slug;
-              return (
-                <div key={w.slug}>
-                  <svg className="pointer-events-none absolute inset-0 size-full" aria-hidden="true">
-                    <line x1="50%" y1="50%" x2={x + '%'} y2={y + '%'} stroke="#fcbace" />
-                  </svg>
-                  <button
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setSelectedSlug(w.slug)}
-                    style={{
-                      left: x + '%',
-                      top: y + '%',
-                      transform: 'translate(-50%,-50%) scale(' + (1 + z * 0.22) + ')',
-                    }}
-                    className="absolute z-10 min-h-10 rounded-xl bg-white px-2.5 text-xs font-bold text-ink aria-pressed:bg-blush aria-pressed:ring-2 aria-pressed:ring-berry sm:px-3 sm:text-sm"
-                  >
-                    {w.word}
-                  </button>
-                </div>
-              );
-            })}
-            <b className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-xl bg-berry px-3 py-1.5 text-sm sm:text-base">
-              {centerLabel}
-            </b>
-          </div>
+          <WordGlobe angle={angle} rotate={rotate} tilt={tilt} pitch={pitch} zoom={zoom} scale={scale}
+            flat={view === "mindmap"} label={centerLabel} words={visible.map(w => w.word)}
+            selected={visible.findIndex(w => w.slug === selectedWord?.slug)} select={i => setSelectedSlug(visible[i].slug)} />
           <div className="flex flex-wrap items-center justify-center gap-4">
             {view === 'globe' && (
               <input
@@ -275,7 +216,7 @@ function Words({
             <button type="button" className="size-10" aria-label="ขยาย" onClick={() => scale(Math.min(1.15, zoom + 0.1))}>
               +
             </button>
-            <button type="button" onClick={() => { rotate(0); scale(1); }}>
+            <button type="button" onClick={() => { pitch(0); rotate(0); scale(1); }}>
               Reset
             </button>
           </div>

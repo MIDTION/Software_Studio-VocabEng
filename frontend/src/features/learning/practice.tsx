@@ -1,4 +1,4 @@
-﻿import Image from 'next/image';
+﻿
 import { useRef, useState } from 'react';
 import { Badge, Button, Card, ProgressBar } from '@/components/ui';
 import { catalog } from './catalog';
@@ -70,13 +70,16 @@ export function Practice({
   back: () => void;
   submit: (answers: number[]) => void;
 }) {
+  const [playing, setPlaying] = useState(false);
   const list = questions[lesson];
   const [step, setStep] = useState(0);
   const [answers, choose] = useState<number[]>([]);
   const [prompt, choices] = list[step];
   const last = step === list.length - 1;
   return (
-    <main className="mx-auto w-[92%] max-w-[920px] py-9">
+    <main className="mx-auto w-[92%] max-w-[920px] py-9"
+      onPlayingCapture={() => setPlaying(true)} onPauseCapture={() => setPlaying(false)}
+      onEndedCapture={() => setPlaying(false)}>
       <ProgressBar
         label={catalog[lesson].skill + ' · ' + catalog[lesson].title}
         value={step + 1}
@@ -84,7 +87,9 @@ export function Practice({
       />
       <Card className="mt-8 lg:p-12">
         <div className="flex items-center gap-5 font-bold text-muted sm:text-xl">
-          <Image src="/images/berry-face.svg" alt="" width={64} height={54} />
+          <div className="w-24 shrink-0">
+            <Berry look={lesson} action={!lesson ? 'Study' : playing ? 'Listening' : 'Idle'} />
+          </div>
           {lesson ? 'ฟังบทสนทนาแล้วเลือกคำตอบ' : 'เลือกคำกริยาให้ตรงกับประธาน'}
         </div>
         <h1 aria-live="polite" className="my-8 text-2xl font-bold sm:text-3xl">
@@ -181,8 +186,8 @@ export function Report({
           </div>
           <div className="grid items-center gap-6 sm:grid-cols-[1fr_160px]">
             <div aria-live="polite">{rows[active]}</div>
-            <div className="hidden sm:block">
-              <Berry look={lesson} />
+            <div className="w-24 sm:w-full">
+              <Berry look={lesson} action={results[lesson]!.answers[active] === questions[lesson][active][2] ? 'HappyJump' : 'Encourage'} />
             </div>
           </div>
         </>

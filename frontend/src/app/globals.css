@@ -3,6 +3,19 @@
 @import "@fontsource-variable/noto-sans-thai";
 @source "../";
 
+@media (prefers-reduced-motion: no-preference) {
+  .berry-confetti {
+    position: absolute;
+    top: -10%;
+    width: 2%;
+    height: 4%;
+    animation: berry-fall 1.4s ease-in forwards;
+  }
+  @keyframes berry-fall {
+    to { transform: translateY(2900%) rotate(540deg); }
+  }
+}
+
 @theme {
   --font-sans: "Inter Variable", "Noto Sans Thai Variable", sans-serif;
   --color-berry: #d92146;

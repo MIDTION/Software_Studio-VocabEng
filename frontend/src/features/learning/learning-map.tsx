@@ -1,6 +1,6 @@
 ﻿'use client';
 
-import Image from 'next/image';
+import { Berry } from './berry';
 import { Practice } from './practice';
 import { Hub } from './hub';
 import { Universe } from './words';
@@ -150,13 +150,7 @@ export function LearningMap({ demo = false, entry = 'map' }: { demo?: boolean; e
             </p>
           </div>
           <section className={styles.map} aria-label="แผนที่บทเรียน">
-            <Image
-              src="/images/berry-face.svg"
-              width={124}
-              height={104}
-              alt="Berry"
-              className={styles.bear}
-            />
+            <div className={styles.bear}><Berry look={model.style} /></div>
             {nodes.map((node, i) => {
               const done = demo ? !!results[i] : i < completed;
               const status = done

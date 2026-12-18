@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { Berry } from './berry';
 import { useEffect, useState } from 'react';
 import type { ExamSlug, LessonSlug, LearningOverviewResponse } from '@api/learning';
 import { Brand } from '@/components/brand';
@@ -20,7 +21,7 @@ function Overview({ data, open }: { data: LearningOverviewResponse; open: (page:
   return <div className={styles.main}>
     <div className={styles.heading}><h1>Berry Island</h1><p>UNIT 01 / Campus life</p></div>
     <section className={data.lessons.length <= 4 ? styles.map : 'grid gap-3'} aria-label="แผนที่บทเรียน">
-      {data.lessons.length <= 4 && <Image src="/images/berry-face.svg" width={124} height={104} alt="" className={styles.bear} />}
+      {data.lessons.length <= 4 && <div className={styles.bear}><Berry look={3} /></div>}
       {data.lessons.map((item, index) => (
         <button key={item.slug} className={data.lessons.length <= 4 ? styles.node : 'rounded-panel bg-white p-4'}
           data-state={item.completed ? 'done' : item === next ? 'next' : 'new'}

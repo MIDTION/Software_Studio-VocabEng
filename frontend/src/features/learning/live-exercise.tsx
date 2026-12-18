@@ -3,6 +3,7 @@ import type { AdvancedExamDetail, Choice, ExamSlug, LessonDetailResponse, Lesson
   SubmitAdvancedExamResponse, SubmitLessonResponse } from '@api/learning';
 import { Badge, Button, Card } from '@/components/ui';
 import { learningApi as api } from './rpc';
+import { Berry } from './berry';
 import { Resource } from './resource';
 
 type Target = { lesson: LessonSlug } | { exam: ExamSlug };
@@ -30,6 +31,7 @@ function Recording({ path }: { path: string }) {
 
 function Questions({ detail, back }: { detail: Detail; back: () => void }) {
   const [answers, setAnswers] = useState<number[][]>(() => detail.questions.map(() => []));
+  const [playing, setPlaying] = useState(false);
   const [started] = useState(Date.now);
   const [receipt, setReceipt] = useState<Receipt>();
   const [busy, setBusy] = useState(false);
@@ -71,9 +73,17 @@ function Questions({ detail, back }: { detail: Detail; back: () => void }) {
 
   return <>
     <Card className="grid gap-4">
-      <h1 className="text-3xl font-bold">{detail.title}</h1>
+      <div className="flex items-center gap-4">
+        <div className="w-24 shrink-0">
+          <Berry look={'audioPath' in detail && detail.audioPath ? 1 : 0}
+            action={receipt ? receipt.score === receipt.total ? 'HappyJump' : 'Encourage'
+              : 'audioPath' in detail && detail.audioPath ? playing ? 'Listening' : 'Idle' : 'Study'} />
+        </div>
+        <h1 className="text-3xl font-bold">{detail.title}</h1>
+      </div>
       <p>{questions.length} ข้อ · {detail.minutes} นาที</p>
-      {'audioPath' in detail && detail.audioPath && <Recording path={detail.audioPath} />}
+      {'audioPath' in detail && detail.audioPath && <div onPlayingCapture={() => setPlaying(true)} onPauseCapture={() => setPlaying(false)}
+        onEndedCapture={() => setPlaying(false)}><Recording path={detail.audioPath} /></div>}
       {receipt && <div role="status" className="text-xl font-bold text-berry">
         คะแนน {receipt.score}/{receipt.total} · {'xpAward' in receipt
           ? '+' + receipt.xpAward + ' EXP' : receipt.estimatedCefr + ' · ' + receipt.accuracyPercent + '%'}

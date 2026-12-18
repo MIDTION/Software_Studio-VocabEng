@@ -12,6 +12,17 @@ async function answer(page: Page, choices: number[]) {
   }
 }
 
+test('Berry remains usable when GLB is unavailable', async ({page}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route('**/models/berry.glb', route => route.abort());
+  const failed = page.waitForEvent('requestfailed', request => request.url().endsWith('berry.glb'));
+  await page.goto(url + '#unit01');
+  await failed;
+  await expect(page.locator('[data-renderer="svg"] svg')).toBeVisible();
+  await page.getByText(/เริ่มไวยากรณ์/).click();
+  await expect(button(page,'เริ่มทำแบบฝึกหัด')).toBeVisible();
+});
+
 for (const width of [320, 1280]) {
   test('Unit 01 preview at ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 880 });
@@ -23,12 +34,15 @@ for (const width of [320, 1280]) {
     await click('เริ่มทำแบบฝึกหัด');
     const capture = (name: string) =>
       page.screenshot({ path: 'test-results/' + name + '-' + width + '.png', fullPage: true });
+    await expect(page.locator('[data-action="Study"]')).toBeVisible();
     await capture('grammar');
     await fits();
     await answer(page, [0, 2, 0, 1, 2]);
     await expect(page.getByRole('heading', { name: /4 \/ 5/ })).toBeVisible();
+    await expect(page.locator('[data-action="Encourage"]')).toBeVisible();
     await capture('explanation');
     await click('เฉลยข้อ 2');
+    await expect(page.locator('[data-action="HappyJump"]')).toBeVisible();
     await expect(page.getByText(/They _____ English/)).toBeVisible();
     await page.reload();
     await expect(page.getByText('1 / 2 บท')).toBeVisible();

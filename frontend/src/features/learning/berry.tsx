@@ -1,14 +1,50 @@
-import { useId } from 'react';
+'use client';
+
+import { useEffect, useId, useRef, useState } from 'react';
+import type { Pose, mountBerry } from './berry-scene';
 
 export const outfits = ['Study glasses', 'Berry Beats', 'Graduation', 'Berry Classic'];
-export function Berry({ look = 0 }: { look?: number }) {
+export function Berry({ look = 0, action = 'Idle' }: { look?: number; action?: Pose }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [play, setPlay] = useState<Awaited<ReturnType<typeof mountBerry>>>();
+  useEffect(() => {
+    const controller = new AbortController();
+    const node = canvas.current!;
+    const fallback = () => {
+      controller.abort();
+      setPlay(undefined);
+    };
+    node.addEventListener('webglcontextlost', fallback);
+    import('./berry-scene')
+      .then(({ mountBerry }) => controller.signal.aborted ? undefined : mountBerry(node, controller.signal))
+      .then(run => { if (!controller.signal.aborted && run) setPlay(() => run); })
+      .catch(() => { if (!controller.signal.aborted) fallback(); });
+    return () => {
+      node.removeEventListener('webglcontextlost', fallback);
+      controller.abort();
+    };
+  }, []);
+  useEffect(() => { play?.(look, action); }, [play, look, action]);
+  return (
+    <span role="img" aria-label={'Berry · ' + (outfits[look] ?? outfits[3])}
+      data-action={action} data-renderer={play ? '3d' : 'svg'}
+      className="relative block aspect-square w-full max-w-[320px] overflow-hidden rounded-panel bg-[#fce4e6]">
+      {!play && <BerryDrawing look={look} />}
+      <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full" />
+      {action === 'LevelUp' && play && Array.from({length:18}, (_,i) =>
+        <i key={i} className="berry-confetti" style={{left: (i*37)%100+'%', animationDelay:i*27+'ms',
+          backgroundColor:['#dc2045','#ffb635','#73479c'][i%3]}} />)}
+    </span>
+  );
+}
+
+function BerryDrawing({ look }: { look: number }) {
   const id = useId();
   const red = 'url(#' + id + ')';
   return (
     <svg
       viewBox="0 0 240 240"
-      role="img"
-      aria-label={'Berry · ' + (outfits[look] ?? outfits[3])}
+      aria-hidden="true"
       className="aspect-square w-full max-w-[320px] rounded-panel bg-[#fce4e6]"
     >
       <defs>

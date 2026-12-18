@@ -32,11 +32,16 @@ for (const width of [320, 1280]) {
         await click(i === 3 ? 'ส่งข้อสอบ' : 'ยืนยันคำตอบ');
       }
       await expect(page.getByText('4 / 4', { exact: true })).toBeVisible();
+      const berry = page.locator('[data-action]');
+      await expect(berry).toHaveAttribute('data-action', mode === 'mock' ? 'Graduation' : 'Idle');
+      await expect(berry).toHaveAttribute('data-renderer', '3d');
+      await berry.screenshot({path: 'test-results/berry-' + mode + '-' + width + '.png'});
       await check(page, mode + '-result');
       await click('ดูเฉลยข้อสอบ');
       await expect(page.getByText(/เลือก .*เฉลย/)).toHaveCount(4);
     }
     await click('ดูรางวัล');
+    await expect(page.locator('[data-action="LevelUp"]')).toBeVisible();
     await check(page, 'level');
     await click('เปิดตู้เสื้อผ้า');
     await check(page, 'closet');
@@ -62,6 +67,15 @@ for (const width of [320, 1280]) {
     await expect(button(page, 'ใช้สิทธิ์แล้ว · เหลือ 0 สิทธิ์')).toBeDisabled();
     await click('รากศัพท์ 3D');
     await check(page, 'roots');
+    const globe = page.locator('.touch-none').filter({has:button(page,'import')});
+    const box = (await globe.boundingBox())!;
+    await page.mouse.move(box.x+8,box.y+8);
+    await page.mouse.down();
+    await page.mouse.move(box.x+42,box.y+32,{steps:4});
+    await page.mouse.up();
+    await expect(page.getByRole('slider')).not.toHaveValue('0');
+    await click('Reset');
+    await expect(page.getByRole('slider')).toHaveValue('0');
     await click('Mind Map');
     await click('import');
     await expect(page.getByRole('heading', { name: 'import' })).toBeVisible();

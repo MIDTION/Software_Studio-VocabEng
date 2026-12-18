@@ -209,7 +209,7 @@ export function Community(props: Props) {
   if (page === 'level')
     return (
       <div className="grid items-center gap-8 sm:grid-cols-2">
-        <Berry look={2} />
+        <Berry look={model.style} action="LevelUp" />
         <div className="grid gap-6">
           <h2 className="text-4xl font-bold text-berry">Level {level}!</h2>
           <ProgressBar

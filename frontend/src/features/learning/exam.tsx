@@ -85,7 +85,8 @@ export function Assessment({
             <ProgressBar label="Grammar" value={grammar} max={2} />
             <ProgressBar label="Listening" value={listening} max={2} />
           </div>
-          <Berry look={mock ? 2 : 0} />
+          <Berry look={mock && total >= 3 ? 2 : 0}
+            action={mock ? total >= 3 ? 'Graduation' : 'Encourage' : 'Idle'} />
         </div>
         <p>ผลสาธิตเท่านั้น · ไม่ใช้รับรองระดับภาษา</p>
         <div className="flex flex-wrap gap-3">

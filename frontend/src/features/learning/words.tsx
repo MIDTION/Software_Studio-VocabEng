@@ -1,4 +1,5 @@
-﻿import { useState } from 'react';
+﻿import { WordGlobe } from './word-globe';
+import { useState } from 'react';
 import { Button, Card } from '@/components/ui';
 import { Berry } from './berry';
 import { today, unique, type Model, type Update, type Go } from './workspace';
@@ -36,6 +37,7 @@ export function Universe({ model, update, go }: Props) {
   const [selected, select] = useState(0);
   const [flat, toggle] = useState(false);
   const [zoom, scale] = useState(1);
+  const [tilt, pitch] = useState(0);
   const [angle, rotate] = useState(0);
   const [search, find] = useState('');
   const { root, meaning, words } = families[family];
@@ -110,66 +112,8 @@ export function Universe({ model, update, go }: Props) {
               ))}
             </select>
           </div>
-          <div
-            className="relative mx-auto my-3 aspect-square max-w-[470px] touch-pan-y"
-            onPointerDown={(e) => {
-              if (!(e.target instanceof HTMLButtonElement)) e.currentTarget.setPointerCapture(e.pointerId);
-            }}
-            onPointerMove={(e) => {
-              const dx = e.movementX;
-              if (!flat && e.buttons && e.currentTarget.hasPointerCapture(e.pointerId))
-                rotate((a) => a + dx * 0.014);
-            }}
-          >
-            {!flat && (
-              <svg viewBox="-110 -110 220 220" className="absolute inset-0 w-full" aria-hidden="true">
-                <circle r="92" fill="#52253f" />
-                {Array.from({ length: 160 }, (_, i) => {
-                  const y = 1 - i / 80,
-                    r = Math.sqrt(1 - y * y),
-                    a = i * 2.4 + angle;
-                  return (
-                    <circle
-                      key={i}
-                      cx={90 * r * Math.cos(a)}
-                      cy={90 * y}
-                      r={1.1 + r * Math.sin(a) * 0.7}
-                      fill="#ffa2bc"
-                      opacity={0.6 + r * Math.sin(a) * 0.4}
-                    />
-                  );
-                })}
-              </svg>
-            )}
-            {words.map(([w], i) => {
-              const a = (i * Math.PI) / 3 + (flat ? 0 : angle);
-              const z = flat ? 0 : Math.sin(a) * 0.5;
-              const x = 50 + Math.cos(a) * 30 * zoom,
-                y = 50 + Math.sin(a) * 32 * zoom;
-              return (
-                <div key={w}>
-                  <svg className="pointer-events-none absolute inset-0 size-full" aria-hidden="true">
-                    <line x1="50%" y1="50%" x2={x + '%'} y2={y + '%'} stroke="#fcbace" />
-                  </svg>
-                  <button
-                    aria-pressed={i === selected}
-                    onClick={() => select(i)}
-                    style={{
-                      left: x + '%',
-                      top: y + '%',
-                      transform: 'translate(-50%,-50%) scale(' + (1 + z * 0.25) + ')',
-                    }}
-                    className="absolute z-10 min-h-10 rounded-xl bg-white px-2 text-xs font-bold text-ink aria-pressed:bg-blush aria-pressed:ring-2 aria-pressed:ring-berry sm:px-4 sm:text-base"
-                  >
-                    {w}
-                  </button>
-                </div>
-              );
-            })}
-            <b className="pointer-events-none absolute top-1/2 left-1/2 -translate-1/2 rounded-xl bg-berry px-4 py-2 sm:text-xl">
-              {root}
-            </b>
-          </div>
+          <WordGlobe angle={angle} rotate={rotate} tilt={tilt} pitch={pitch} zoom={zoom} scale={scale}
+            flat={flat} label={root} words={words.map(([w]) => w)} selected={selected} select={select} />
           <div className="flex flex-wrap items-center justify-center gap-4">
             {!flat && (
               <input
@@ -190,7 +134,7 @@ export function Universe({ model, update, go }: Props) {
             </button>
             <button
               onClick={() => {
-                rotate(0);
+                pitch(0); rotate(0);
                 scale(1);
               }}
             >

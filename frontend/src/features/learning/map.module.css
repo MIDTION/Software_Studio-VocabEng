@@ -13,7 +13,21 @@
 .heading p { margin:20px 0 27px 2px; font-size:18px; line-height:26px; color:var(--color-berry); font-weight:700 }
 .heading span { margin:0 16px }
 .map { position:relative; aspect-ratio:730/578; background:#ffeaf0 url('/images/berry-path.svg') center/100% no-repeat; border-radius:30px; container-type:inline-size; width:100% }
-.bear { position:absolute; left:65%; top:9%; width:17% }
+.bear { position:absolute; left:65%; top:5%; width:19% }
+.bear > span { background:transparent }
+@media (prefers-reduced-motion:no-preference) {
+  .map::before {
+    content:""; position:absolute; top:6%; left:39%; width:10%; height:3%;
+    background:white; opacity:.76; border-radius:50px; pointer-events:none;
+    box-shadow:2cqw -1cqw white, -1cqw -.5cqw white;
+    animation:drift 9s ease-in-out infinite alternate;
+  }
+  .node[data-state=next] span { animation:beacon 2.4s ease-in-out infinite }
+  .node[data-state=done] span { animation:unlock .45s ease-out }
+  @keyframes drift { to { transform:translateX(60%) } }
+  @keyframes beacon { 50% { filter:drop-shadow(0 0 1.2cqw #ff588c) } }
+  @keyframes unlock { 50% { transform:scale(1.12) } }
+}
 .node { position:absolute; display:grid; justify-items:center; width:24%; transform:translateX(-50%); color:var(--color-muted); font-weight:700 }
 .node:nth-of-type(1) { left:17.8%; top:12% }
 .node:nth-of-type(2) { left:49.9%; top:31.5% }

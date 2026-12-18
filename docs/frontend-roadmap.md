@@ -2,9 +2,18 @@
 
 ## จุดทำต่อ ณ 18 ธันวาคม 2026
 
+### รอบ 3D บน dev · [แผนและรายการค้าง](../make3D.md)
+
+- [x] เริ่มจาก dev และ main ที่ b19787f เท่ากัน เพิ่ม Berry GLB 7 คลิป ลูกโลกหมุนสองแกน และเอฟเฟกต์เกาะ รอ MIDTION สั่งก่อน merge เข้า main
+- [x] Build ผ่านด้วย npm run build รวม TypeScript ตรวจ GLB พบคลิปครบ 7 และอุปกรณ์ครบ 3
+- [x] หน้าเว็บเดโม Chrome ผ่าน 12/12 ด้วย Playwright config frontend/playwright.config.mjs และ --grep-invert "authenticated learning" ตรวจแผนที่ 320/768/1280 แบบฝึกและเครื่องมือ 320/1280 ท่าตอบถูกผิด โหลด GLB จริง สลับ SVG เมื่อไฟล์โหลดไม่ได้ ลากลูกโลกและ Reset
+- [x] หน้าเว็บล็อกอินผ่าน live.spec.ts 1/1 โดย build และทดสอบแยกด้วย endpoint จำลอง https://phase-one.supabase.test จากนั้น build ค่าเดิมกลับแล้ว
+- [x] Backend และโครงสร้างรวม npm test ผ่าน 24/24 ในเครื่อง ยังไม่ได้ตรวจ Backend บน Supabase จริง
+- [ ] ต่อบน dev ตรวจข้อมูลวันเรียนสำหรับ Lonely, อุปกรณ์และชุดข้ามบัญชี, ซูมสองนิ้วและประสิทธิภาพมือถือจริง ยังไม่ได้ตรวจเว็บ Deploy หรือไฟล์ Blender ทีม
+
 ### เริ่มครั้งถัดไปที่ Phase 2 — เตรียม Supabase dev
 
-ทำต่อบน `feat/frontend-backend-integration` โค้ด Phase 1 อยู่ใน commit `c13081f` แล้ว ยังไม่ได้ยืนยันการใช้งานกับ Supabase จริง
+โค้ด Phase 1 จาก commit `c13081f` อยู่ใน dev แล้ว ยังไม่ได้ยืนยันการใช้งานกับ Supabase จริง
 
 - [ ] สร้าง `frontend/.env.local` ตาม `frontend/.env.example` ใส่ `NEXT_PUBLIC_SUPABASE_URL` และ `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` ของ dev ห้ามใช้ service role key ฝั่งเว็บ
 - [ ] ประสานทีม Backend ตรวจประวัติ migrations 004–007 และไฟล์เสียงทั้งสองใน private bucket `lesson-audio` ก่อนอัปเดตเฉพาะส่วนที่ขาด
