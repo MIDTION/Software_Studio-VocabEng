@@ -1,6 +1,8 @@
 # VocabEng · ศูนย์รวมแผนทีม
 
-เริ่มที่ [งานค้างและคนรับผิดชอบ](team-backlog.md) แล้วดู [แผน 6 Sprint](development-plan.md) • [เปิดโค้ด dev](https://github.com/MIDTION/Software_Studio-VocabEng/tree/dev) • [Figma สองเส้นทาง](https://www.figma.com/design/hfe279wzdWK4DYPeFSupbs?node-id=44-2)
+**[เริ่มที่นี่: แผนรอบถัดไป B13–B20](next-phase.md)** · Dashboard, คลังศัพท์จริง และระบบรางวัล พร้อมคนรับผิดชอบและเกณฑ์ปล่อยรุ่น
+
+แผนตั้งต้น: [งาน B01–B12 และคนรับผิดชอบ](team-backlog.md) แล้วดู [แผน 6 Sprint](development-plan.md) • [เปิดโค้ด dev](https://github.com/MIDTION/Software_Studio-VocabEng/tree/dev) • [Figma สองเส้นทาง](https://www.figma.com/design/hfe279wzdWK4DYPeFSupbs?node-id=44-2)
 
 | ต้องการรู้ | เอกสาร | ผู้ดูแล |
 |---|---|---|

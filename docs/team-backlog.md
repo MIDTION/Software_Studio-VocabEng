@@ -4,7 +4,9 @@
 
 [แผนหลัก 12 สัปดาห์](development-plan.md) · [Figma: Berry Island Design Review](https://www.figma.com/design/hfe279wzdWK4DYPeFSupbs?node-id=44-2) · [ต้นแบบ HTML / Draft PR #1](https://github.com/MIDTION/Software_Studio-VocabEng/pull/1)
 
-## สถานะปัจจุบัน
+**[งานรอบถัดไป B13–B20 และเกณฑ์รับรุ่น A/B](next-phase.md)** · ตารางและเช็กลิสต์ด้านล่างเป็นแผนตั้งต้น ไม่ใช่ผลตรวจล่าสุดบน Production
+
+## สถานะเมื่อวางแผนรอบแรก
 
 | งาน | สถานะ | หลักฐานและข้อจำกัด |
 |---|---|---|
