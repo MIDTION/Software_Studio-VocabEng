@@ -1,13 +1,15 @@
 'use client';
 
 import { WordGlobe } from './word-globe';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { RootExplorer } from '@/app/playground/roots/root-explorer';
+import { accountEntry, type Entry } from '@/app/playground/roots/search';
 import type { MorphemeItem, RootUniverseResponse, VocabQuizItem, VocabWordItem } from '@api/learning';
 import { Badge, Button, Card, Input } from '@/components/ui';
 import { learningApi as api } from './rpc';
 import { Resource } from './resource';
 
-type ViewMode = 'list' | 'globe' | 'mindmap';
+type ViewMode = 'list' | 'globe' | 'mindmap' | 'tree';
 
 export function Vocabulary() {
   const [query, search] = useState('');
@@ -16,6 +18,7 @@ export function Vocabulary() {
   const [morphemeFilter, setMorphemeFilter] = useState('');
   const [view, setView] = useState<ViewMode>('list');
   const [quiz, showQuiz] = useState(false);
+  const [revision, refresh] = useState(0);
   return <>
     <div className="flex flex-wrap gap-3">
       <Button variant="secondary" onClick={() => showQuiz(!quiz)}>
@@ -27,6 +30,7 @@ export function Vocabulary() {
             ['list', 'รายการ'],
             ['globe', '3D Globe'],
             ['mindmap', 'Mind Map'],
+            ['tree', 'ต้นไม้คำศัพท์ V2'],
           ] as const).map(([id, label]) => (
             <Button
               key={id}
@@ -42,7 +46,11 @@ export function Vocabulary() {
     </div>
     {quiz ? <Resource load={api.getVocabQuiz}>{items =>
       items.length ? items.map(item => <Quiz key={item.slug} item={item} />) : <Card>ยังไม่มีคำให้ฝึก</Card>}
-    </Resource> : <>
+    </Resource> : view==='tree' ? (
+      <Resource key={revision} load={api.getRootUniverse}>{data =>
+        <AccountTree words={data.words} refresh={()=>refresh(n=>n+1)} />
+      }</Resource>
+    ) : <>
       <Card className="grid gap-4">
         <Input label="ค้นหาคำหรือรากศัพท์" value={query} onChange={e => search(e.target.value)} />
         <div className="flex flex-wrap gap-4">
@@ -74,6 +82,53 @@ export function Vocabulary() {
       </Resource>
     </>}
   </>;
+}
+
+function AccountTree({words,refresh}:{words:VocabWordItem[];refresh:()=>void}){
+  const entries=useMemo(()=>words.filter(w=>w.slug && w.word.trim()).map(accountEntry),[words]);
+  const [cards,setCards]=useState(()=>new Map(words.map(w=>[w.slug,{saved:w.saved,mastered:w.mastered}])));
+  const [busy,setBusy]=useState(false);
+  const [failed,setFailed]=useState(false);
+  async function save(entry:Entry,keep:boolean,mastered=cards.get(entry.slug)?.mastered??false){
+    setBusy(true);
+    setFailed(false);
+    try{
+      const result=await api.saveVocabCard(entry.slug,keep,keep && mastered);
+      if(result.wordSlug!==entry.slug)throw new Error('Unexpected vocabulary slug');
+      setCards(old=>new Map(old).set(result.wordSlug,result));
+      return true;
+    }catch{
+      setFailed(true);
+      return false;
+    }finally{
+      setBusy(false);
+    }
+  }
+  return <>
+    <Button variant="secondary" disabled={busy} onClick={refresh}>โหลดคลังใหม่</Button>
+    {!entries.length ? <Card>ยังไม่มีคำศัพท์ในคลัง</Card> :
+      <RootExplorer entries={entries} ready={!busy} failed={failed}
+        isSaved={entry=>!!cards.get(entry.slug)?.saved} save={save}
+        card={(entry,close)=><AccountCard entry={entry} busy={busy} mark={async known=>{
+          if(await save(entry,true,known))close();
+        }}/>}/>}
+  </>;
+}
+
+function AccountCard({entry,busy,mark}:{entry:Entry;busy:boolean;mark:(known:boolean)=>void}){
+  const [answer,flip]=useState(false);
+  return <div className="grid gap-4">
+    <h2 className="text-3xl font-bold">{entry.word}</h2>
+    <p>{answer?entry.definition:'ลองนึกความหมายก่อนพลิกบัตร'}</p>
+    <p>{entry.example}</p>
+    {answer ? <>
+      <p>ประเมินแล้วจะบันทึกคำนี้ในบัญชี</p>
+      <div className="flex flex-wrap gap-2">
+        <Button disabled={busy} variant="secondary" onClick={()=>mark(false)}>ยังจำไม่ได้</Button>
+        <Button disabled={busy} onClick={()=>mark(true)}>จำได้แล้ว</Button>
+      </div>
+    </> : <Button onClick={()=>flip(true)}>พลิกบัตร</Button>}
+  </div>;
 }
 
 function Words({

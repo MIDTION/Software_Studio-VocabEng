@@ -13,5 +13,6 @@
 @media(max-width:600px){.field .space[data-dense=true]{height:590px}}
 .space[data-globe=true]{overflow:hidden;height:clamp(280px,76vw,535px)}
 .pin{position:absolute;border-radius:999px;background:#351730ed;color:white;border:1px solid #f3aec7;font-size:clamp(12px,2vw,14px);font-weight:700;min-height:40px;box-shadow:0 4px 12px #18081b44}
+.pin{overflow-wrap:anywhere;line-height:1.15;padding:4px}
 .pin:hover,.pin:focus-visible{border-color:white;box-shadow:0 0 14px #ffc1dc}
 .pin[aria-pressed=true]{background:#fff3dc;color:#862042;border:2px solid #ffcc79}

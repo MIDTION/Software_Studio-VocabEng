@@ -120,7 +120,9 @@ export function WordGlobe(props:Props) {
       <svg className="pointer-events-none absolute inset-0 size-full" aria-hidden="true">
         {!flat && Array.from({length:105},(_,i)=>{
           const a=i*2.39996,b=i*1.74;
-          return <circle key={i} cx={50+48*Math.sin(a)+'%'} cy={50+48*Math.cos(b)+'%'} r={i%9===0?1.6:.8} fill="#ffcee0" opacity={.24+.18*Math.sin(a+b)}/>;
+          // Keep SVG attributes stable across server and browser math implementations.
+          return <circle key={i} cx={(50+48*Math.sin(a)).toFixed(4)+'%'} cy={(50+48*Math.cos(b)).toFixed(4)+'%'}
+            r={i%9===0?1.6:.8} fill="#ffcee0" opacity={(.24+.18*Math.sin(a+b)).toFixed(4)}/>;
         })}
         {links.map(([from,to,id],i)=>{
           const a=nodes[from],b=nodes[to];

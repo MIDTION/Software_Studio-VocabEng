@@ -6,11 +6,65 @@
 
 | สถานะ | รายละเอียด |
 |---|---|
-| 19 ธ.ค. 2026 | พักงานบน `dev` ยังไม่เริ่ม Phase 5 รอให้จบ Phase 7 ก่อนรวมเข้า `main` |
+| 19 ธ.ค. 2026 | ส่งต่อบน `dev` ถึง 7.1 พร้อมผลตรวจในเครื่อง รอจบ Phase 7 และ MIDTION สั่งก่อนรวม `main` |
 | ✅ จบ Phase 1–4 | เปิด `/playground/roots` ค้น `replayed` แล้วกดคำเพื่อดูต้นไม้ |
-| ⬜ ยังไม่เริ่ม Phase 5 | เริ่มข้อ 5.1 เพิ่มปุ่มฟังเสียงใน [หน้ารายละเอียดคำ](../frontend/src/app/playground/roots/page.tsx) แล้วเชื่อมท่า Listening |
+| ✅ 6.1 | ค่ากลางค้นหา 2–6 ms ดูตารางหัวข้อ 6 ในแผน V2 |
+| ◐ 6.2 | ผ่าน WebGL fallback ป้ายยาว 4–5 ส่วนและซูมจำลอง เหลือมือถือจริง |
+| ✅ 6.3 | ลดงานสร้างตัวกรอง CEFR ซ้ำ รอผลมือถือภายหลัง |
+| ✅ 7.1 ในเครื่อง | เชื่อม V2 ผ่าน API เดิม ทดสอบเพิ่มข้อมูลถึง 3,000 คำ |
+| ◐ 7.2–7.4 | ต่อการตรวจข้อมูลที่ทีมนำเข้าบน Supabase dev กับบัญชีจริง |
 | เริ่มแชตใหม่ | [เปิดคู่มือส่งต่องาน](root-word-universe-v2.md) อ่านจุดเริ่มงาน ตารางย่อย 1.1–7.6 และแถวล่าสุดในบันทึกจุดหยุดงาน |
-| หลักฐาน | รอบนี้แก้เฉพาะเอกสาร ผลเว็บ 20/20 มาจาก Phase 4 ไม่ได้รันเว็บหรือ Backend ซ้ำ |
+| หลักฐาน | ผล Phase 7 และรอบก่อนด้านล่าง |
+
+### ตรวจซ้ำก่อนส่งต่อ
+
+- [x] 19 ธ.ค. 2026 · dev · [คู่มือส่งต่อ TEE](frontend-to-backend.md) มีขั้นตอนติดตั้ง นำเข้าข้อมูล ตรวจรับ และคำสั่งทดสอบ เพิ่มทางเข้าจาก README และ frontend-handoff ใน docs
+- [x] เทสต์คำยาวพบว่าการค้นหาหยุดเมื่อไม่มีคำอธิบายส่วนคำ แก้ word-notes.ts และ root-explorer.tsx ให้แสดง “ยังไม่มีคำอธิบาย” เพิ่มกรณีตรวจใน scripts/roots-layout.mjs รัน benchmark --layout ผ่าน 5/5 และ benchmark 21, 3,000, 10,000 คำผ่าน 6/6 สองขนาดจอ ค่ากลางค้นหา 3–14 ms รอบนี้มี build ซ้อนช่วง 10,000 คำ จึงไม่ใช้เปรียบเทียบความเร็วโดยตรง
+- [x] Frontend ผ่าน typecheck, build ทั้งค่าทดสอบและค่าปกติ Chrome บัญชีจำลอง 2/2 รวม PGlite 3,000 คำ เดโม 23/23 เปลี่ยน favicon ใน frontend/src/app/layout.tsx เป็น berry-face.svg ตรวจ Edge CPU ช้าลง 4 เท่า 360×800 และ 800×360 เปิด replayed พลิกบัตรและกลับ ไอคอน HTTP 200 ไม่มี console error
+- [x] ชุดรวม npm test 24/24 รวม Backend ในเครื่อง, โครงสร้าง และเดโม Berry Island ไม่ใช่ผล hosted
+- [ ] ต่อ 7.2–7.4 ให้ TEE ตรวจ migration ใน Supabase dev และนำเข้าคำตัวอย่าง แล้วทดสอบสองบัญชีจริงกับ MIDTION ค้างมือถือจริง ไม่ได้แก้ฐานข้อมูลทีม รวม main หรือเผยแพร่
+
+### ผลรอบก่อน · 7.1
+
+- [x] 19 ธ.ค. 2026 · dev · 7.1 เข้าโหมดบัญชี → รากศัพท์ → ต้นไม้คำศัพท์ V2 → โหลดคลังใหม่ เมื่อทีมเพิ่มคำ ไม่ต้อง build ใหม่ ไม่มี realtime ส่วน /playground/roots ยังคง 21 คำ
+- [x] แก้ `frontend/src/app/playground/roots/{page.tsx,root-explorer.tsx,search.ts,tree-layout.ts}` และ `frontend/src/features/learning/live-vocabulary.tsx` แยกเดโมจากบัญชี อ่านชนิดและลำดับส่วนคำจาก API คำร่วมรากใช้ slug ร่วมกัน บัตรคำประเมินแล้วบันทึกในบัญชี นำออกล้างสถานะตาม RPC
+- [x] เว็บบัญชี Chrome ใช้ build endpoint จำลองตามคู่มือ Phase 1 ใน roadmap รัน `node node_modules/@playwright/test/cli.js test -c frontend/playwright.config.mjs live.spec.ts roots-account.spec.ts` ผลแยกรอบ live ผ่าน 1/1 และไฟล์ใหม่ `frontend/tests/roots-account.spec.ts` ผ่าน 1/1 หลังแก้ชื่อ migration ทดสอบ Auth/HTTP จำลองส่งคำขอเข้า SQL จริงใน PGlite (001,002,004,006) จาก 10 → 13 → 3,000 คำ ค้นไทย กรอง C2 ตรวจสองราก ไม่มีราก โหลดและบันทึกพลาดแล้วลองใหม่ พลิกบัตร ตรวจ mastered บัญชี A → B → A และนำออก คลัง 3,000 คำค้น zsample2987 เจอ มี 12 ป้าย
+- [x] เว็บเดโม build กลับค่าปกติแล้ว `npm.cmd run typecheck` และ `npm.cmd run build` ผ่าน Chrome เดโมด้วย --grep-invert "authenticated learning" ผ่าน 23/23
+- [x] Backend ในเครื่อง `node --test backend/tests/vocab-root.test.mjs` ผ่าน 3/3 ไม่เปลี่ยน SQL, RPC หรือข้อมูลบนเซิร์ฟเวอร์
+- [ ] ถัดไป 7.2–7.4 ตรวจคำที่ทีมนำเข้าบน Supabase dev และสองบัญชีจริง ยังไม่ยืนยัน hosted Auth, PostgREST, network timeout, ประสิทธิภาพข้อมูลจริง หรือ FPS มือถือ ไม่มี frontend/.env.local ในรอบนี้ ไม่ merge หรือ deploy
+
+### ผลรอบก่อน · 6.3
+
+- [x] 19 ธ.ค. 2026 · dev · 6.3 ย้ายการรวบรวมระดับ CEFR จาก `frontend/src/app/playground/roots/page.tsx` ไป `search.ts` ทำครั้งเดียวต่อการโหลดโมดูลเดโม คงการค้นหาทันทีตามผล 6.1
+- [x] เว็บเดโม `npm.cmd run build` ผ่าน และ `node node_modules/@playwright/test/cli.js test -c frontend/playwright.config.mjs roots-preview.spec.ts roots-learning.spec.ts roots-fallback.spec.ts` ผ่าน 10/10 รวมตัวกรองและหมุนลูกโลก ไม่ได้วัดความเร็วซ้ำหรือทดสอบบัญชีและ Backend
+- [ ] MIDTION จะวัด FPS บนมือถือภายหลัง ยังไม่ได้ตรวจซูมบนเครื่องจริง เดินหน้า 7.1 แยกส่วนแสดงผล V2 จากข้อมูลเดโม แล้วรับ words และ morphemes จาก getRootUniverse ใน live-vocabulary.tsx ใช้ slug บันทึกด้วย saveVocabCard รักษา mastered แยกจากข้อมูลในเครื่อง ยังไม่ได้แก้ RPC หรือเผยแพร่
+
+### ผลรอบก่อน · Edge
+
+- [x] 19 ธ.ค. 2026 · dev · 6.2 Edge ส่วนขยายโปรแกรมจำลองโทรศัพท์มือถือ เลือก Galaxy S20 360×800 ที่ /playground/roots → transport → import → Flashcards → พลิกเห็น “นำเข้า” → กลับ import ผ่าน แก้ `frontend/src/features/learning/word-globe.tsx` ปัดพิกัดและความทึบดาว SVG เป็นทศนิยม 4 ตำแหน่ง โหลดใหม่แล้วไม่พบคำเตือน hydration เดิม
+- [x] `npm.cmd run build` ผ่าน ทดสอบแยกด้วย Playwright Edge production จำลองสัมผัสและ CPU ช้าลง 4 เท่า (Emulation.setCPUThrottlingRate) ที่ 360×800 และ 800×360 ค้น replayed → เปิดต้นไม้ → พลิกบัตร → กลับ ผ่านทั้งสองขนาด ความกว้างหน้าเท่าจอ พบ /favicon.ico ตอบ 404 ยังไม่ได้แก้
+- [ ] ต่อ 6.2 วัด FPS และซูมสองนิ้วบน Android จริง ยังไม่ได้ตรวจบัญชีจริงหรือรันชุดเดโมทั้งหมดซ้ำ Backend ไม่ได้แก้หรือทดสอบ ไม่มี merge หรือ deploy
+
+### ผลรอบก่อน · ป้ายยาว
+
+- [x] 19 ธ.ค. 2026 · dev · 6.2 แก้ internationalization ล้นป้ายลูกโลกที่ 320 px ปรับตัดบรรทัดและจำกัดความกว้างป้ายรากตามจำนวนส่วนใน `frontend/src/app/playground/roots/{page.tsx,roots.module.css}` และ `frontend/src/features/learning/universe.module.css`
+- [x] `node scripts/roots-benchmark.mjs --layout` ใช้ `scripts/roots-layout.mjs` เพิ่มคำทดสอบในสำเนาชั่วคราวเท่านั้น ก่อนแก้ตรวจพบข้อความล้น หลังแก้ผ่าน 5/5 ที่ 320, 375, 768, 851, 1280 px บน Chrome ลดการเคลื่อนไหว ตรวจซูมเข้าออกสองนิ้วจำลอง ลากต้นไม้ ป้าย 4–5 ส่วนไม่ชนกันหรือออกนอกกรอบ เลือกกิ่งและย้อนกลับ
+- [x] `npm.cmd run build` รวม TypeScript ผ่าน และ `node node_modules/@playwright/test/cli.js test -c frontend/playwright.config.mjs --grep-invert "authenticated learning"` ผ่าน 23/23 ตรวจภาพ `test-results/branches-320.png` ของ replayed
+- [ ] ต่อ 6.2 วัด FPS และตรวจสัมผัสบนมือถือจริงที่ /playground/roots แล้วพิจารณา 6.3 ตามผล ยังไม่ได้ตรวจตำแหน่งปลายกิ่ง 3D เทียบป้ายทุกมุมหรือบัญชีจริง Backend ไม่ได้แก้หรือทดสอบ ไม่มี merge หรือ deploy
+
+### ผลรอบก่อน · 6.1 และ WebGL
+
+- [x] 19 ธ.ค. 2026 · dev · MIDTION ตรวจ Phase 5 ผ่านแล้ว จบ 6.1 บนคอมพิวเตอร์ รัน `node scripts/roots-benchmark.mjs` จาก root ผ่าน production build 3 ขนาดและ Chrome 6 กรณี เปิด /playground/roots จากสำเนาชั่วคราวด้วย `frontend/tests/start-preview.mjs` คงเดโมจริง 21 คำ
+- [x] 6.2 บางส่วน · ปิด WebGL ที่ 320 px พบ SVG 8 เส้นสำหรับ playfulness เลือก player แล้วเหลือ 7 เส้น ไม่มี pageerror รัน `node node_modules/@playwright/test/cli.js test -c frontend/playwright.config.mjs roots-fallback.spec.ts roots-learning.spec.ts` ผ่าน 3/3 รวมไฟล์ใหม่ `frontend/tests/roots-fallback.spec.ts`
+- [ ] ต่อ 6.2 ตรวจป้ายยาว รากเกิน 3 ส่วน หมุนและซูมสองนิ้ว วัด FPS บนมือถือจริง ยังไม่ได้ตรวจบัญชีจริงหรือรันชุดเดโมทั้งหมดซ้ำ Backend ไม่ได้แก้หรือทดสอบ ไม่มีการ merge หรือ deploy
+
+### Phase 5 · ผลรอบก่อน
+
+- [x] 19 ธ.ค. 2026 · dev · 5.1–5.4 ที่ `/playground/roots` ค้น replayed → เปิดต้นไม้ → ฟังเสียง → เลือก player → บันทึก → ฝึกบัตรคำ → พลิกและประเมินตัวเอง → กลับคำเดิม
+- [x] แก้ `frontend/src/app/playground/roots/{page.tsx,roots.module.css,use-pronunciation.ts,word-notes.ts}` และ `frontend/src/features/learning/words.tsx` ใช้ Web Speech en-US และ Flashcards โหมดคำเดียว เก็บผลในเครื่อง ชนิดคำตามประโยคตัวอย่าง ไม่มี IPA ในเดโม
+- [x] 5.5 เว็บเดโม · `npm.cmd run build` รวม TypeScript ผ่าน Playwright Chrome ชุดเดโมเดิม 20/20 ชุดใหม่จับข้อความพลิกบัตรซ้ำ แก้ให้เลือกปุ่มแล้วรัน `node node_modules/@playwright/test/cli.js test -c frontend/playwright.config.mjs roots-learning.spec.ts` ผ่าน 2/2 ที่ 320 (ลดการเคลื่อนไหว) และ 1280 px ใน `frontend/tests/roots-learning.spec.ts` จำลองเสียงเริ่ม หยุด จบ เหตุการณ์เก่า เปลี่ยนคำ ข้อผิดพลาดและ pagehide ตรวจบันทึก นำออก พลิกบัตรและกลับต้นไม้
+- [x] Chrome headless ผ่าน Playwright กดฟัง replayed ด้วย Web Speech จริง ใน sandbox ได้ synthesis-failed นอก sandbox ได้ start → end ยังไม่ได้ฟังจากลำโพงหรือยืนยันสำเนียง
+- [ ] ต่อ 6.1 เก็บค่าตั้งต้น 21 คำแล้วเทียบคลังจำลอง 3,000 และ 10,000 คำ ยังไม่ได้ตรวจมือถือจริง บัญชีจริง หรือรันชุดบัญชีจำลองรอบนี้ Backend และ Supabase ไม่ได้แก้หรือทดสอบ ยังไม่รวม main หรือเผยแพร่
 
 อัปเดตทั้งสองไฟล์ทุกครั้งที่จบงาน ระบุวันที่ งานที่เสร็จ จุดเปิดตรวจ ผลทดสอบ สิ่งที่ยังไม่ได้ตรวจ และจุดทำต่อ
 

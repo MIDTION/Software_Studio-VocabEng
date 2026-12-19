@@ -1,0 +1,136 @@
+import {expect,test} from '@playwright/test';
+import {readFile} from 'node:fs/promises';
+import {PGlite} from '@electric-sql/pglite';
+
+test.use({channel:'chrome',reducedMotion:'reduce'});
+test('authenticated learning: uploaded words reach V2 through local PostgreSQL RPCs',async({page})=>{
+  test.skip(process.env.NEXT_PUBLIC_SUPABASE_URL!=='https://phase-one.supabase.test');
+  test.setTimeout(90000);
+  const db=new PGlite();
+  const ids=['10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002'];
+  const errors:string[]=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  try{
+    await db.exec(`create role anon; create role authenticated; create schema auth;
+      create table auth.users(id uuid primary key);
+      create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;`);
+    for(const id of ids)await db.query('insert into auth.users(id) values ($1)',[id]);
+    for(const migration of ['001_learning','002_campus_content','004_unit01_expansion','006_vocab_root_universe']){
+      await db.exec(await readFile('database/supabase/migrations/202612170'+migration+'.sql','utf8'));
+    }
+    let user={id:ids[0],email:'one@example.test'};
+    let failLoad=false,failSave=false;
+    await page.route('https://phase-one.supabase.test/**',async route=>{
+      const req=route.request();
+      const name=new URL(req.url()).pathname.split('/').pop();
+      const send=(json:unknown)=>route.fulfill({json});
+      if(name==='token'){
+        const email=req.postDataJSON().email;
+        user={email,id:ids[email==='one@example.test'?0:1]};
+        return send({user,access_token:user.id,refresh_token:'test',expires_in:3600,token_type:'bearer'});
+      }
+      if(name==='user')return send(user);
+      if(name==='logout')return route.fulfill({status:204});
+      if(name==='get_learner_hub')return send({displayName:'Learner',equippedItem:'starter-red',coins:0,items:[],quests:[]});
+      if(!['learning_overview','get_root_universe','save_vocab_card'].includes(name??''))return route.abort();
+      if((name==='get_root_universe'&&failLoad)||(name==='save_vocab_card'&&failSave))
+        return route.fulfill({status:500,json:{message:'test error'}});
+      const id=req.headers().authorization?.replace(/^Bearer /,'');
+      if(!id||!ids.includes(id))return route.fulfill({status:401});
+      const result=await db.transaction(async tx=>{
+        await tx.query("select set_config('request.jwt.claim.sub',$1,true)",[id]);
+        await tx.exec('set local role authenticated');
+        const args=req.postDataJSON()??{};
+        const sql=name==='learning_overview'?'select public.learning_overview() as data':
+          name==='get_root_universe'?'select public.get_root_universe($1,$2) as data':
+          'select public.save_vocab_card($1,$2,$3) as data';
+        const values=name==='learning_overview'?[]:name==='get_root_universe'?[args.p_cefr,args.p_query]:
+          [args.p_word_slug,args.p_saved,args.p_mastered];
+        return (await tx.query<{data:unknown}>(sql,values)).rows[0].data;
+      });
+      return send(result);
+    });
+    const click=(name:string)=>page.getByRole('button',{name,exact:true}).click();
+    async function login(email:string){
+      await page.getByLabel('อีเมล').fill(email);
+      await page.getByLabel('รหัสผ่าน').fill('test-local-only');
+      await click('เข้าสู่ระบบ');
+      await click('รากศัพท์');
+      await click('ต้นไม้คำศัพท์ V2');
+    }
+    const input=page.getByRole('searchbox');
+    const tree=page.getByRole('region',{name:'ต้นไม้คำศัพท์'});
+    async function choose(word:string){
+      await input.fill(word);
+      await input.press('Enter');
+      await expect(tree.locator('h3')).toHaveText(word);
+    }
+    await page.goto(process.env.LOGIN_URL!);
+    await login('one@example.test');
+    await expect(page.getByText(/คลังของบัญชี · 10 คำ/)).toBeVisible();
+    await input.fill('biography');
+    await expect(page.getByText(/ไม่พบคำ ลอง/)).toBeVisible();
+    // Simulate a content editor importing rows after the app is already open.
+    await db.exec(`insert into learning_private.vocab_words values
+      ('life-story','biography','C2','noun','ชีวประวัติ','She wrote a biography.'),
+      ('life-science','biology','B2','noun','ชีววิทยา','I study biology.'),
+      ('no-root','orchard','B2','noun','สวนผลไม้','We visited an orchard.');
+      insert into learning_private.morphemes(slug,kind,form,meaning) values
+      ('life','root','bio','ชีวิต'),('writing','root','graph','เขียน'),('ending','suffix','-y','คำนาม');
+      insert into learning_private.vocab_morphemes values
+      ('life-story','ending',3),('life-story','life',1),('life-story','writing',2),('life-science','life',1);`);
+    failLoad=true;
+    await click('โหลดคลังใหม่');
+    await expect(page.getByText(/โหลดข้อมูลไม่ได้/)).toBeVisible();
+    failLoad=false;
+    await click('ลองใหม่');
+    await expect(page.getByText(/คลังของบัญชี · 13 คำ/)).toBeVisible();
+    await choose('orchard');
+    await expect(tree.getByText('ยังไม่มีข้อมูลรากศัพท์')).toBeVisible();
+    await page.getByLabel('กรองระดับ CEFR').selectOption('C2');
+    await input.fill('ชีวประวัติ');
+    await input.press('Enter');
+    await click('สำรวจต้นไม้คำศัพท์ ↓');
+    await expect(tree.locator('h3')).toHaveText('biography');
+    await expect(tree.locator('[data-part]')).toHaveText(['Rootbio','Rootgraph','Suffix-y']);
+    await tree.getByRole('button',{name:'biology',exact:true}).click();
+    await click('← biography');
+    failSave=true;
+    await click('☆ บันทึกไว้ทบทวน');
+    await expect(tree.getByRole('alert')).toBeVisible();
+    failSave=false;
+    await click('☆ บันทึกไว้ทบทวน');
+    await expect(tree.getByText(/บันทึกแล้ว/)).toBeVisible();
+    await click('ฝึกบัตรคำ · Flashcards');
+    await click('พลิกบัตร');
+    await expect(page.getByRole('dialog').getByText('ชีวประวัติ')).toBeVisible();
+    await click('จำได้แล้ว');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    expect((await db.query('select word_slug,mastered,learner from learning_private.saved_vocab')).rows)
+      .toEqual([{word_slug:'life-story',mastered:true,learner:ids[0]}]);
+    await click('ออกจากระบบ');
+    await login('two@example.test');
+    await choose('biography');
+    await expect(tree.getByText(/บันทึกไว้ทบทวน/)).toBeVisible();
+    await click('ออกจากระบบ');
+    await login('one@example.test');
+    await choose('biography');
+    await expect(tree.getByText(/บันทึกแล้ว/)).toBeVisible();
+    await click('★ บันทึกแล้ว · นำออก');
+    await expect(tree.getByText(/บันทึกไว้ทบทวน/)).toBeVisible();
+    expect((await db.query('select * from learning_private.saved_vocab')).rows).toHaveLength(0);
+    // Exercise a bulk upload through the same production RPC and browser view.
+    await db.exec(`insert into learning_private.vocab_words
+      select 'bulk-'||i,'zsample'||i,'C2','noun','คำทดสอบ '||i,'Sample sentence.'
+      from generate_series(1,2987) i;
+      insert into learning_private.vocab_morphemes
+      select 'bulk-'||i,'life',1 from generate_series(1,2987) i;`);
+    await click('โหลดคลังใหม่');
+    await expect(page.getByText(/คลังของบัญชี · 3000 คำ/)).toBeVisible({timeout:20000});
+    await choose('zsample2987');
+    await expect(page.locator('[data-globe=true] button[aria-pressed]')).toHaveCount(12);
+    await expect(tree.locator('[data-part]')).toHaveText(['Rootbio']);
+    await expect(tree.getByText(/คำร่วมรากเพิ่มเติม/)).toBeVisible();
+    expect(errors).toEqual([]);
+  }finally{await db.close()}
+});

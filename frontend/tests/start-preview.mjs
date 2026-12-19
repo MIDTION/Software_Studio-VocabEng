@@ -4,10 +4,14 @@ import { once } from 'node:events';
 
 // Launch Next directly so teardown owns the actual server, including on Windows.
 export default async function setup() {
+  return startPreview('frontend');
+}
+
+export async function startPreview(directory) {
   const root = fileURLToPath(new URL('../../', import.meta.url));
   const url = 'http://127.0.0.1:3197/';
   const server = spawn(process.execPath, [
-    'node_modules/next/dist/bin/next', 'start', 'frontend', '-H', '127.0.0.1', '-p', '3197',
+    'node_modules/next/dist/bin/next', 'start', directory, '-H', '127.0.0.1', '-p', '3197',
   ], { cwd: root, windowsHide: true, stdio: ['ignore', 'pipe', 'inherit'] });
   const stop = async () => {
     if (server.exitCode !== null || server.signalCode !== null) return;

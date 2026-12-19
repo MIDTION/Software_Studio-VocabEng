@@ -1,6 +1,6 @@
 # VocabEng · ศูนย์รวมแผนทีม
 
-[แผน Frontend ของ MIDTION ทั้ง 4 Phase และจุดทำต่อ](frontend-roadmap.md)
+[ส่งต่อ Frontend ให้ TEE บน dev](frontend-to-backend.md) · [แผน Frontend ของ MIDTION และจุดทำต่อ](frontend-roadmap.md)
 
 เริ่มที่ [งานค้างและคนรับผิดชอบ](team-backlog.md) แล้วดู [แผน 6 Sprint](development-plan.md) • [เปิดโค้ด dev](https://github.com/MIDTION/Software_Studio-VocabEng/tree/dev) • [Figma สองเส้นทาง](https://www.figma.com/design/hfe279wzdWK4DYPeFSupbs?node-id=44-2)
 

@@ -40,7 +40,13 @@
 .garden button{background:#fffdea;color:#20583d;box-shadow:0 4px 0 #14523e66}
 .garden button:hover{background:#ffdb73}
 .trunk{left:50%;top:63%;background:#bf1742;color:white;border:2px solid #fff4dd}
-.part{top:88%;background:#ffe3ae;color:#643724;border-radius:14px;text-align:center;min-width:21%}
+.part{top:88%;background:#ffe3ae;color:#643724;border-radius:14px;text-align:center;padding-inline:1.4%;width:21%}
+.garden button,.part,.trunk{white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+.garden button{width:max-content;max-width:40%}
+.trunk{width:max-content;max-width:66%;text-align:center}
+.card,.treeTools button,.glosses dt{overflow-wrap:anywhere}
+.hint>div:last-child,.list strong{min-width:0}
+.history>button,.treeTools button{max-width:100%}
 .part small{display:block;font-size:.72em}
 .family{font-weight:700;color:var(--color-berry-dark)}
 .card h3{font-size:clamp(28px,3vw,40px);font-weight:800;overflow-wrap:anywhere;line-height:1.1}
@@ -61,6 +67,15 @@
 }
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .row button{font-weight:700;color:var(--color-berry-dark);font-size:14px}
+.wordRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.wordRow button,.secondary{color:var(--color-berry-dark);font-weight:700;border:1px solid var(--color-line);padding:9px 14px;border-radius:13px;min-height:44px}
+.wordRow button:hover,.secondary:hover{background:var(--color-blush)}
+.glosses>div{display:grid;grid-template-columns:4rem 1fr;gap:8px;padding:5px 0}
+.glosses dt{font-weight:750;color:var(--color-berry-dark)}
+.practice{margin:auto;width:min(92vw,660px);padding:clamp(14px,3vw,28px);border-radius:24px;color:var(--color-ink);overflow-wrap:anywhere}
+.practice::backdrop{background:#26152ab3}
+.practice>*+*{margin-top:16px}
+.practice button{min-height:44px}
 .filters select{flex:1;min-width:0;border:1px solid var(--color-line);border-radius:12px;background:white;padding:9px;font-size:14px}
 .history,.count{font-size:13px;color:var(--color-muted)}
 .history>button{margin:5px 6px 0 0;padding:4px 9px;border-radius:18px;background:var(--color-blush);color:var(--color-berry-dark)}

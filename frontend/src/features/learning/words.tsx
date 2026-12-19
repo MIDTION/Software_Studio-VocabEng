@@ -170,11 +170,11 @@ export function Universe({ model, update, go }: Props) {
   );
 }
 
-export function Flashcards({ model, update, go }: Props) {
+export function Flashcards({ model, update, go, singleWord }: Props & {singleWord?:string}) {
   const [filter, setFilter] = useState('all');
   const [index, advance] = useState(0);
   const [answer, flip] = useState(false);
-  const cards = deck.filter(
+  const cards = singleWord ? deck.filter(([word])=>word===singleWord) : deck.filter(
     ([w]) => filter === 'all' || (filter === 'saved' ? model.saved.includes(w) : !model.known.includes(w)),
   );
   const current = index % (cards.length || 1);
@@ -188,11 +188,12 @@ export function Flashcards({ model, update, go }: Props) {
       known: known ? unique(model.known, word) : model.known.filter((w) => w !== word),
     });
     flip(false);
+    if (singleWord) return go('roots');
     if (!known || filter !== 'review') advance((current + 1) % cards.length);
   }
   return (
     <>
-      <div className="flex flex-wrap gap-2">
+      {!singleWord && <div className="flex flex-wrap gap-2">
         {[
           ['all', 'ทั้งหมด'],
           ['saved', 'ที่บันทึก'],
@@ -210,7 +211,7 @@ export function Flashcards({ model, update, go }: Props) {
             {label}
           </Button>
         ))}
-      </div>
+      </div>}
       {card ? (
         <>
           <p className="text-muted">
