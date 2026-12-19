@@ -86,7 +86,7 @@ function OverviewSection({
           <Badge>{overview.xp} EXP</Badge>
           <Badge>เลเวล {level} · ไม่ใช่ระดับ CEFR</Badge>
         </div>
-        <h2 className="text-xl font-bold">เส้นทาง Unit 01</h2>
+        <h2 className="text-xl font-bold">ความคืบหน้าทุกหน่วยเรียน</h2>
         <p className="text-sm text-muted break-all">{email || 'ผู้เรียน'}</p>
         <ProgressBar label="บทเรียนที่จบแล้ว" value={overview.completed} max={overview.total} />
         <Button onClick={() => (next ? openLesson(next.slug) : openMistakes())}>
@@ -278,34 +278,42 @@ function HubSection({ initialHub }: { initialHub: LearnerHubResponse }) {
           <h2 className="text-xl font-bold">Berry Closet</h2>
           <span className="text-sm text-muted">เหรียญที่ใช้ได้: {hub.coins}</span>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {hub.items.map(item => (
             <div
               key={item.slug}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-line p-4"
+              className="flex flex-col items-center gap-3 rounded-2xl border border-line bg-paper/40 p-4 text-center"
             >
-              {collection.some(costume=>costume.slug===item.slug) &&
-                <img className="w-20" alt="" loading="lazy" src={'/images/closet/'+outfitToLook(item.slug)+'.png'} />}
+              {collection.some(costume=>costume.slug===item.slug) ? (
+                <img className="h-24 w-24 object-contain" alt="" loading="lazy" src={'/images/closet/'+outfitToLook(item.slug)+'.png'} />
+              ) : (
+                <div className="grid h-24 w-24 place-items-center rounded-2xl bg-blush/60 text-xs font-bold text-berry-dark">
+                  {item.isStarter ? 'Classic' : item.category}
+                </div>
+              )}
               <div>
-                <p className="font-bold">{item.name}</p>
+                <p className="font-bold text-ink">{item.name}</p>
                 <p className="text-sm text-muted">
                   {item.isStarter ? 'ชุดเริ่มต้น' : `${item.price} เหรียญ`}
                 </p>
               </div>
-              {item.equipped ? (
-                <Badge success>กำลังสวม</Badge>
-              ) : item.owned ? (
-                <Button variant="secondary" disabled={!!busy} onClick={() => equipItem(item.slug)}>
-                  สวมชุด
-                </Button>
-              ) : (
-                <Button
-                  disabled={!!busy || hub.coins < item.price}
-                  onClick={() => buyItem(item)}
-                >
-                  {busy === `buy:${item.slug}` ? 'กำลังซื้อ…' : `ซื้อ (${item.price})`}
-                </Button>
-              )}
+              <div className="mt-auto">
+                {item.equipped ? (
+                  <Badge success>กำลังสวม</Badge>
+                ) : item.owned ? (
+                  <Button variant="secondary" className="min-h-10 px-4 py-2 text-sm" disabled={!!busy} onClick={() => equipItem(item.slug)}>
+                    สวมชุด
+                  </Button>
+                ) : (
+                  <Button
+                    className="min-h-10 px-4 py-2 text-sm"
+                    disabled={!!busy || hub.coins < item.price}
+                    onClick={() => buyItem(item)}
+                  >
+                    {busy === `buy:${item.slug}` ? 'กำลังซื้อ…' : `ซื้อ (${item.price})`}
+                  </Button>
+                )}
+              </div>
             </div>
           ))}
         </div>

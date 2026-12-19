@@ -1,18 +1,208 @@
-﻿.field,.expanded{background:radial-gradient(ellipse at 45% 44%,#602944 0%,#321932 50%,#1e172c 100%);border-radius:20px;margin:12px 0;box-shadow:inset 0 0 0 1px #ffffff18;color:#fff}
-.expanded{position:fixed;inset:0;margin:0;z-index:100;display:flex;flex-direction:column;border-radius:0}
-.space{position:relative;isolation:isolate;user-select:none;height:clamp(420px,52vw,535px)}
-.expanded .space{flex:1}
-.bar,.legend{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;font-size:13px;color:#ffdfec}
-.bar button{white-space:nowrap;border:1px solid #ffefef45;border-radius:18px;padding:6px 12px}
-.legend{justify-content:center;flex-wrap:wrap;gap:6px 16px;font-weight:600}
-.node{position:absolute;transform:translate(-50%,-50%);font-weight:700;overflow-wrap:anywhere;line-height:1.1;border:1.4px solid;border-radius:50%;background:radial-gradient(circle at 33% 21%,#ffffff32,transparent 25%),radial-gradient(circle at 46% 40%,#281932 26%,color-mix(in srgb,currentColor 29%,#271328) 80%);box-shadow:inset 0 -5px 14px #0003,0 5px 12px #10071966;transition:box-shadow .18s}
-.node[data-kind=root]{background:radial-gradient(circle at 33% 20%,#ffadc0,#ba1846 53%,#71143a);color:white!important}
-.node[aria-pressed=true],.node:hover,.node:focus-visible{box-shadow:0 0 0 3px #fff4,0 0 22px color-mix(in srgb,currentColor 44%,transparent);opacity:1!important}
-.node[data-kind=word][aria-pressed=true]{background:#fff4e8;color:#921b44!important;border-color:white!important}
-@media(max-width:480px){.legend{font-size:11px;gap:8px;padding:10px 4px}.bar{font-size:12px;padding:10px}.space{height:456px}}
-@media(max-width:600px){.field .space[data-dense=true]{height:590px}}
-.space[data-globe=true]{overflow:hidden;height:clamp(280px,76vw,535px)}
-.pin{position:absolute;border-radius:999px;background:#351730ed;color:white;border:1px solid #f3aec7;font-size:clamp(12px,2vw,14px);font-weight:700;min-height:40px;box-shadow:0 4px 12px #18081b44}
-.pin{overflow-wrap:anywhere;line-height:1.15;padding:4px}
-.pin:hover,.pin:focus-visible{border-color:white;box-shadow:0 0 14px #ffc1dc}
-.pin[aria-pressed=true]{background:#fff3dc;color:#862042;border:2px solid #ffcc79}
+﻿.field,
+.expanded {
+  position: relative;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(217, 33, 70, 0.22), transparent 46%),
+    radial-gradient(circle at 80% 82%, rgba(124, 58, 237, 0.16), transparent 48%),
+    radial-gradient(ellipse at 50% 48%, #471d3e 0%, #241229 58%, #150c1d 100%);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 198, 224, 0.14);
+  box-shadow: 0 20px 50px rgba(24, 8, 29, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #fff;
+  overflow: hidden;
+}
+
+.expanded {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+  border: 0;
+}
+
+.space {
+  position: relative;
+  isolation: isolate;
+  user-select: none;
+  height: clamp(380px, 46vw, 500px);
+}
+
+.expanded .space {
+  flex: 1;
+  height: auto;
+}
+
+.bar,
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 18px;
+  font-size: 13px;
+  color: #f9d8e7;
+}
+
+.bar {
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bar button {
+  white-space: nowrap;
+  border: 1px solid rgba(255, 220, 236, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 600;
+  color: #fff;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.bar button:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.legend {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.16);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.space[data-globe='true'] {
+  overflow: hidden;
+  height: clamp(300px, 58vw, 490px);
+}
+
+/* 3D Globe word pins */
+.pin {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(34, 15, 36, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff5f9;
+  border: 1px solid rgba(255, 179, 209, 0.52);
+  font-size: clamp(12px, 1.4vw, 13.5px);
+  font-weight: 700;
+  min-height: 36px;
+  padding: 5px 12px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  box-shadow: 0 6px 18px rgba(10, 3, 14, 0.45);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, opacity 0.12s linear;
+}
+
+.pin:hover,
+.pin:focus-visible {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 204, 224, 0.25), 0 0 18px rgba(255, 158, 198, 0.55);
+}
+
+.pin[aria-pressed='true'] {
+  background: linear-gradient(135deg, #fff6e5, #ffe2b3);
+  color: #6d1434;
+  border: 2px solid #ffd166;
+  box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.22), 0 8px 24px rgba(12, 3, 16, 0.5);
+}
+
+/* Modern Mind Map pill nodes */
+.mapNode {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: clamp(104px, 22vw, 176px);
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid;
+  background: rgba(29, 16, 36, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: clamp(11.5px, 1.15vw, 13px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(10, 4, 15, 0.42);
+  transition: transform 0.16s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.mapNode small {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+  margin-bottom: 1px;
+}
+
+.mapNode[data-kind='root'] {
+  background: linear-gradient(135deg, #c9184a, #7d1538);
+  color: #fff !important;
+  border-color: #ff9ebc !important;
+  box-shadow: 0 0 0 5px rgba(255, 117, 151, 0.18), 0 12px 28px rgba(16, 4, 18, 0.55);
+}
+
+.mapNode[data-hub='true'] {
+  min-height: 54px;
+  min-width: 82px;
+  padding: 10px 18px;
+  font-size: clamp(14px, 1.7vw, 17px);
+}
+
+.mapNode[data-kind='prefix'],
+.mapNode[data-kind='suffix'] {
+  border-radius: 14px;
+  padding: 6px 12px;
+}
+
+.mapNode:hover,
+.mapNode:focus-visible {
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2), 0 10px 24px rgba(12, 3, 18, 0.55);
+}
+
+.mapNode[aria-pressed='true'] {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35), 0 0 22px rgba(255, 209, 102, 0.45);
+}
+
+.mapNode[data-kind='word'][aria-pressed='true'] {
+  background: linear-gradient(135deg, #fff6e5, #ffe2b3);
+  color: #6d1434 !important;
+  border-color: #ffd166 !important;
+}
+
+@media (max-width: 560px) {
+  .bar {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+  .legend {
+    font-size: 11px;
+    gap: 6px 12px;
+    padding: 10px 8px;
+  }
+  .space {
+    height: 410px;
+  }
+  .space[data-dense='true'] {
+    height: 460px;
+  }
+  .mapNode {
+    padding: 5px 9px;
+    min-height: 30px;
+    font-size: 11px;
+    max-width: 118px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
