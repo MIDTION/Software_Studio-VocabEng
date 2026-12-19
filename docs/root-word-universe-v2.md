@@ -4,6 +4,26 @@
 
 อัปเดต 19 ธันวาคม 2026 · สาขา `dev` · งาน Frontend
 
+### 19 ธันวาคม 2026 · ต้นไม้บัญชีและ Mind Map
+
+- [x] root-explorer.tsx และ roots.module.css เริ่มด้วย perspective เมื่อมีคำร่วมราก เพิ่มตัวกรองและทางไปต้นไม้ตัวอย่าง เว้นระยะเมนูบน ส่วน word-globe.tsx และ universe.module.css วางคำหลักกลางภาพ เชื่อมกิ่งละเส้น แยกส่วนคำไว้ด้านล่าง
+- [x] ข้อมูลในเครื่อง โหลด migration 006 และ 010 กับชุดตั้งต้นใน PGlite พบ 3,010 คำ 1,876 คำไม่มีส่วนคำ 274 คำมีคำร่วมราก คำแรก about ไม่มีส่วนคำ ไม่เปลี่ยน Backend
+- [x] เว็บ Chrome รันสี่ไฟล์ตามคำสั่งด้านล่าง ผ่าน 12/12 เพิ่ม roots-account.spec.ts ตรวจข้อมูลจาก SQL ทีมและ roots-preview.spec.ts ตรวจตำแหน่ง 320/768/1280 px หลังแก้ระยะเลื่อนทดสอบบัญชีซ้ำผ่าน ดู test-results/account-tree.png และ map-320.png จากนั้น npm.cmd run build ด้วย .env.local ผ่าน
+- [ ] ต่อ 7.2 ตรวจจำนวนคำและต้นไม้ perspective กับ about บนบัญชี Supabase dev รวมถึงมือถือจริง
+
+### 19 ธันวาคม 2026 · คำแนะนำขณะพิมพ์และการหมุนอัตโนมัติ
+
+- [x] search.ts, root-explorer.tsx และ roots.module.css แสดงเฉพาะคำเต็มในผลค้นหา ซ่อนตัวเดี่ยวและให้คำขึ้นต้นตรงกันมาก่อน use-globe-motion.ts หมุนรอบละ 120 วินาที พักหลังแตะ 4 วินาที มีปุ่มหยุดและรองรับ reduced motion
+- [x] เพิ่มเคสใน roots-preview.spec.ts รัน Playwright สี่ไฟล์ตามคำสั่งด้านล่าง ผ่าน Chrome 12/12 รวมพิมพ์ pla กดค้างและปล่อยให้หมุนต่อ จากนั้น npm.cmd run build ด้วย .env.local ผ่าน
+- [ ] Backend ใช้ PGlite จำลองเท่านั้น ถัดไป 7.2 ตรวจคำแนะนำกับบัญชี Supabase dev และลองแตะบนมือถือจริง
+
+### 19 ธันวาคม 2026 · รวม 3D Globe และ Mind Map ใน Root Word Universe V2 บน dev
+
+- [x] เปิดรากศัพท์เข้าหน้า V2 ก่อน สลับลูกโลกกับแผนผังโดยคงคำที่เลือก คำค้นและตัวกรอง ใช้คำร่วมรากชุดเดียวกับต้นไม้ ยังมีรายการและโหมดฝึก เปลี่ยน live-vocabulary.tsx, root-explorer.tsx, roots.module.css, word-globe.tsx และเพิ่ม use-globe-motion.ts
+- [x] เว็บในเครื่อง ใช้ build จำลองตาม frontend-to-backend.md แล้วรัน `node node_modules/@playwright/test/cli.js test -c frontend/playwright.config.mjs roots-account.spec.ts live.spec.ts roots-preview.spec.ts roots-learning.spec.ts` ผ่าน 11/11 ใน Chrome แก้สามไฟล์ทดสอบแรก ตรวจเลือกคำจาก 3,000 คำจำลอง หมุน ลาก สลับมุมมอง เลือกคำร่วมราก และเดโมที่ 320/768/1280 px จากนั้น `npm.cmd run build` ด้วย .env.local ผ่าน
+- [ ] Backend ใช้ PGlite ในชุดบัญชี ไม่เปลี่ยน RPC หรือฐานข้อมูลจริง Supabase dev ตอบ Auth settings 200 ยังไม่ตรวจ RPC จริงหรือมือถือจริง ถัดไป 7.2 เข้าบัญชี dev ตรวจจำนวนคำและเลือกคำที่ทีมนำเข้าผ่านรากศัพท์ → Root Word Universe V2 → Mind Map → 3D Globe
+
+
 ## เปิดเครื่องหรือเริ่มแชตใหม่ ให้อ่านส่วนนี้ก่อน
 
 **เป้าหมายของ MIDTION** ผู้เรียนค้นคำได้จากคลังหลักพันคำ แม้ลูกโลกจะแสดงเพียงไม่กี่ป้าย เลือกคำแล้วลูกโลกหมุนมาหา แตะคำเพื่อเลื่อนลงไปดูที่มาบนต้นไม้ จากนั้นฟังเสียง สำรวจคำร่วมราก และฝึกกับ Berry ได้โดยไม่เสียตำแหน่งเดิม

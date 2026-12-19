@@ -1,5 +1,29 @@
 ﻿import {test,expect} from '@playwright/test';
 test.use({channel:'chrome',reducedMotion:'reduce'});
+test('word-only completions and idle rotation',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto(process.env.LOGIN_URL+'playground/roots');
+  const input=page.getByRole('searchbox');
+  await input.fill('pla');
+  const labels=page.locator('#suggestions button[aria-pressed]');
+  await expect(labels.first()).toHaveText(/^pla/i);
+  expect((await labels.allTextContents()).every(text=>/^pla[a-z]*$/i.test(text))).toBe(true);
+  const pin=page.locator('[data-globe=true] button[aria-pressed=true]');
+  const x=()=>pin.evaluate(el=>el.getBoundingClientRect().x);
+  const start=await x();
+  await expect.poll(async()=>Math.abs(await x()-start)).toBeGreaterThan(3);
+  await page.mouse.move(0,0);
+  await page.locator('[data-globe=true]').hover({position:{x:12,y:12}});
+  await page.mouse.down();
+  await page.waitForTimeout(100);
+  const held=await x();
+  await page.waitForTimeout(450);
+  expect(await x()).toBe(held);
+  await page.mouse.up();
+  await expect.poll(async()=>Math.abs(await x()-held),{timeout:7500}).toBeGreaterThan(3);
+  await page.getByRole('button',{name:'หยุดหมุน',exact:true}).click();
+  await expect(page.getByRole('button',{name:'หมุนต่อ',exact:true})).toBeVisible();
+});
 for(const width of [320,768,1280]){
   test('root tree journey '+width,async({page})=>{
     await page.setViewportSize({width,height:850});
@@ -12,6 +36,24 @@ for(const width of [320,768,1280]){
     const globe=page.getByRole('region',{name:'ลูกโลกคำศัพท์'});
     const word=globe.getByRole('button',{name:'transport',exact:true});
     await expect(word).toHaveAttribute('aria-pressed','true');
+    await globe.getByRole('button',{name:'Mind Map'}).click();
+    const map=page.locator('[data-globe=false]');
+    await expect(map.getByRole('button',{name:'transport',exact:true})).toHaveAttribute('aria-pressed','true');
+    await expect(map.getByRole('button',{name:'import',exact:true})).toBeVisible();
+    await expect(map.locator('line')).toHaveCount(5);
+    await expect.poll(()=>map.evaluate(el=>{
+      const box=el.getBoundingClientRect();
+      const nodes=Array.from(el.querySelectorAll('button'),b=>b.getBoundingClientRect());
+      const center=nodes[0];
+      return Math.abs(center.x+center.width/2-box.x-box.width/2)<2 &&
+        Math.abs(center.y+center.height/2-box.y-box.height/2)<2 &&
+        nodes.every((a,i)=>a.left>=box.left && a.right<=box.right &&
+          nodes.slice(i+1).every(b=>a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top));
+    })).toBe(true);
+    await map.screenshot({path:'test-results/map-'+width+'.png'});
+    await expect(page.locator('body')).toHaveJSProperty('scrollWidth',width);
+    await page.getByRole('button',{name:'3D Globe'}).click();
+    await expect(lookup).toHaveValue('ขนส่ง');
     await word.click();
     const tree=page.getByRole('region',{name:'ต้นไม้คำศัพท์'});
     await expect(tree).toBeFocused();

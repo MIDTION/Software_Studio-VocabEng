@@ -8,10 +8,15 @@
 .title button,.header a{color:var(--color-berry-dark);font-weight:700}
 .pair{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(340px,1fr);gap:22px}
 .globe,.tree{scroll-margin-top:12px;outline:none}
+div.page .globe,div.page .tree{scroll-margin-top:88px}
 .globe{background:#26152a;border-radius:28px;padding:1px 12px 14px;display:flex;flex-direction:column}
-.globe>div:first-child:not([class*=expanded]){flex:1;display:flex;flex-direction:column}
-.globe [data-globe=true]{flex:1;min-height:clamp(258px,40vw,484px)}
-.controls{justify-content:center;gap:7px}
+.modes{display:flex;align-self:center;margin:12px 0 4px;padding:4px;background:#ffffff18;border-radius:24px}
+.modes button{padding:8px 16px;border-radius:20px;color:white;font-weight:700;font-size:14px}
+.modes button[aria-pressed=true]{background:var(--color-blush);color:var(--color-berry-dark)}
+.globe>div:nth-child(2):not([class*=expanded]){flex:1;display:flex;flex-direction:column}
+.globe [data-globe]{flex:1;min-height:clamp(258px,40vw,484px)}
+.globe [data-globe=false]{min-height:clamp(360px,40vw,484px)}
+.controls{justify-content:center;gap:7px;flex-wrap:wrap;overflow-wrap:anywhere}
 .controls button{min-width:42px;min-height:40px;border:1px solid #ffffff33;border-radius:24px;color:white;padding:6px 13px}
 .controls button:hover{background:#ffffff20}
 .card{display:flex;flex-direction:column;border:1px solid var(--color-line);background:white;border-radius:26px;padding:clamp(15px,2.2vw,28px);gap:14px;min-width:0}
@@ -25,8 +30,9 @@
 .filters button{font-size:14px;padding:7px 16px;border:1px solid var(--color-line);border-radius:20px;font-weight:650}
 .filters button[aria-pressed=true],.parts{background:var(--color-blush);color:var(--color-berry-dark);border-color:transparent}
 .list{overflow:auto;height:234px;flex:auto}
-.list button{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;width:100%;padding:13px 8px;text-align:left;border-bottom:1px solid #f4e7ed}
-.list span,.tip{color:var(--color-muted);font-size:14px}
+.list button{display:block;width:100%;padding:11px 12px;text-align:left;border-bottom:1px solid #f4e7ed;overflow-wrap:break-word}
+@media(prefers-reduced-motion:reduce){.controls .spin{display:none}}
+.tip{color:var(--color-muted);font-size:14px}
 .list button:hover,.list button[aria-pressed=true]{color:var(--color-berry-dark);background:var(--color-paper)}
 .hint{background:#fff2db;border-radius:18px;padding:5px 12px;gap:8px;overflow:hidden}
 .guide{width:84px;margin-bottom:-12px}

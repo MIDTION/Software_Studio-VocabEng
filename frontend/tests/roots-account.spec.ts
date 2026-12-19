@@ -56,7 +56,7 @@ test('authenticated learning: uploaded words reach V2 through local PostgreSQL R
       await page.getByLabel('รหัสผ่าน').fill('test-local-only');
       await click('เข้าสู่ระบบ');
       await click('รากศัพท์');
-      await click('ต้นไม้คำศัพท์ V2');
+      await expect(page.getByRole('button',{name:'Root Word Universe V2'})).toHaveAttribute('aria-pressed','true');
     }
     const input=page.getByRole('searchbox');
     const tree=page.getByRole('region',{name:'ต้นไม้คำศัพท์'});
@@ -131,6 +131,62 @@ test('authenticated learning: uploaded words reach V2 through local PostgreSQL R
     await expect(page.locator('[data-globe=true] button[aria-pressed]')).toHaveCount(12);
     await expect(tree.locator('[data-part]')).toHaveText(['Rootbio']);
     await expect(tree.getByText(/คำร่วมรากเพิ่มเติม/)).toBeVisible();
+    await click('3D Globe');
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    const globe=page.locator('[data-globe=true]');
+    const pin=globe.locator('button[aria-pressed=true]');
+    const centered=async(word:string)=>{
+      await expect(pin).toHaveText(word);
+      await expect.poll(()=>pin.evaluate(el=>{
+        const box=el.parentElement!.getBoundingClientRect(), p=el.getBoundingClientRect();
+        return Math.hypot(p.x+p.width/2-box.x-box.width/2,p.y+p.height/2-box.y-box.height/2);
+      })).toBeLessThan(2);
+    };
+    await input.fill('zsample2987');
+    await page.locator('#suggestions').getByText('zsample2987',{exact:true}).click();
+    await centered('zsample2987');
+    await expect(globe.locator('button[aria-pressed]')).toHaveCount(12);
+    await input.fill('zsample2986');
+    await input.press('Enter');
+    await centered('zsample2986');
+    await globe.scrollIntoViewIfNeeded();
+    const box=(await globe.boundingBox())!;
+    const x=box.x+box.width/2, y=box.y+box.height/2;
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(x+100,y+55,{steps:8});
+    await page.mouse.up();
+    await expect.poll(async()=>Math.abs((await pin.boundingBox())!.y+((await pin.boundingBox())!.height/2)-y)).toBeGreaterThan(5);
+    await click('Mind Map');
+    const map=page.locator('[data-globe=false]');
+    await expect(map.getByRole('button',{name:'zsample2986',exact:true})).toHaveAttribute('aria-pressed','true');
+    await expect(input).toHaveValue('zsample2986');
+    const neighbor=map.locator('button[aria-pressed=false]').first();
+    const nextWord=await neighbor.getAttribute('aria-label');
+    await neighbor.click();
+    await expect(tree.locator('h3')).toHaveText(nextWord!);
+    await click('3D Globe');
+    await centered(nextWord!);
+    // Restore the original seed in this in-memory DB. The mock biology slug differs from the team's.
+    await db.exec(`delete from learning_private.vocab_morphemes where word_slug in ('life-story','life-science') or word_slug like 'bulk-%';
+      delete from learning_private.vocab_words where slug in ('life-story','life-science','no-root') or slug like 'bulk-%';
+      delete from learning_private.morphemes where slug in ('life','writing','ending');`);
+    await db.exec(await readFile('database/supabase/migrations/202612190010_vocab_3000.sql','utf8'));
+    await click('โหลดคลังใหม่');
+    await expect(page.getByText(/คลังของบัญชี · 3010 คำ/)).toBeVisible({timeout:20000});
+    await expect(tree.locator('h3')).toHaveText('perspective',{timeout:20000});
+    await expect(tree.locator('[data-part]')).toHaveCount(3);
+    await expect(tree.getByRole('button',{name:'inspect',exact:true})).toBeVisible();
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await click('สำรวจต้นไม้คำศัพท์ ↓');
+    await expect(tree).toBeFocused();
+    await expect.poll(()=>tree.evaluate(el=>el.getBoundingClientRect().top)).toBeGreaterThan(68);
+    await expect(tree.locator('canvas[data-tree="3d"]')).toHaveAttribute('data-growing','false');
+    await tree.screenshot({path:'test-results/account-tree.png'});
+    await choose('about');
+    await expect(tree.getByText('ยังไม่มีข้อมูลรากศัพท์')).toBeVisible();
+    await page.getByLabel(/เฉพาะคำที่มีคำร่วมราก/).check();
+    await expect(page.locator('#suggestions strong').getByText('about',{exact:true})).toHaveCount(0);
     expect(errors).toEqual([]);
   }finally{await db.close()}
 });

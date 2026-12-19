@@ -6,6 +6,7 @@ import {usePronunciation} from './use-pronunciation';
 import {Berry} from '@/features/learning/berry';
 import type {Pose} from '@/features/learning/berry-scene';
 import {WordGlobe} from '@/features/learning/word-globe';
+import {useGlobeMotion} from '@/features/learning/use-globe-motion';
 import {position} from '@/features/learning/sphere';
 import css from './roots.module.css';
 
@@ -34,12 +35,22 @@ export function RootExplorer({entries,demo=false,ready,failed,isSaved,save,card}
   const availableLevels=useMemo(()=>[...new Set(entries.map(row=>row.level).filter(Boolean))],[entries]);
   const Wrapper=demo?'main':'div';
   const failure=demo?'บันทึกในเครื่องไม่ได้':'บันทึกคำไม่ได้ กรุณาลองอีกครั้ง';
-  const [selected,select]=useState(0);
+  const familyIds=useMemo(()=>{
+    const counts=new Map<string,number>();
+    for(const entry of entries){
+      for(const slug of new Set(entry.roots.map(root=>root.slug))){
+        counts.set(slug,(counts.get(slug)??0)+1);
+      }
+    }
+    return entries.flatMap((entry,id)=>entry.roots.some(root=>counts.get(root.slug)!>1)?[id]:[]);
+  },[entries]);
+  const [familyOnly,showFamilies]=useState(false);
+  const [selected,select]=useState(()=>demo?0:
+    familyIds.find(id=>entries[id].word==='perspective')??
+    familyIds.find(id=>entries[id].parts.length>=3)??familyIds[0]??0);
   const [query,search]=useState('');
   const [filter,setFilter]=useState('');
-  const [angle,rotate]=useState(0);
-  const [tilt,pitch]=useState(0);
-  const [zoom,scale]=useState(1);
+  const familyOptions=useMemo(()=>families.map(f=><option key={f.slug} value={f.slug}>{f.form}</option>),[families]);
   const top=useRef<HTMLElement>(null), tree=useRef<HTMLElement>(null);
 
   const current=entries[selected];
@@ -55,13 +66,23 @@ export function RootExplorer({entries,demo=false,ready,failed,isSaved,save,card}
   const branches=related.slice(activePage*perPage,(activePage+1)*perPage);
   const limbs=useMemo(()=>treeLayout(branches.length,current.parts),[branches.length,current,activePage]);
   const saved=isSaved(current);
-  const [pins,setPins]=useState(()=>entries.slice(0,12).map((_,i)=>i));
+  const [pins,setPins]=useState(()=>Array.from(new Set([
+    selected,...(demo?[]:familyIds.slice(0,12)),...entries.slice(0,12).map((_,i)=>i),
+  ])).slice(0,12));
+  const [flat,setFlat]=useState(false);
+  const [paused,setPaused]=useState(false);
+  const {angle,rotate,tilt,pitch,zoom,scale,stop,center}=useGlobeMotion(top,!flat&&!practice&&!paused);
+  const mapEntries=[current,...branches];
   const [level,setLevel]=useState('');
   const [recent,setRecent]=useState<string[]>([]);
   const [cursor,highlight]=useState(0);
   const [limit,show]=useState(8);
   const list=useRef<HTMLDivElement>(null);
-  const {ids,suggested}=useMemo(()=>lookup(entries,query,filter,level),[entries,query,filter,level]);
+  const {ids,suggested}=useMemo(()=>{
+    if(!familyOnly)return lookup(entries,query,filter,level);
+    const result=lookup(familyIds.map(id=>entries[id]),query,filter,level);
+    return {...result,ids:result.ids.map(i=>familyIds[i])};
+  },[entries,query,filter,level,familyOnly,familyIds]);
   useEffect(()=>{
     if(!demo)return;
     try{
@@ -80,9 +101,6 @@ export function RootExplorer({entries,demo=false,ready,failed,isSaved,save,card}
   }
   const [reaction,react]=useState<{pose:Pose;id:number}>({pose:'Idle',id:0});
   const [searchCount,signalSearch]=useState(0);
-  const animation=useRef(0);
-  function stop(){cancelAnimationFrame(animation.current);}
-  useEffect(()=>()=>cancelAnimationFrame(animation.current),[]);
   function respond(pose:Pose){react(old=>({pose,id:old.id+1}));}
   const activeSlug=useRef(current.slug);
   useEffect(()=>{activeSlug.current=current.slug},[current.slug]);
@@ -104,29 +122,12 @@ export function RootExplorer({entries,demo=false,ready,failed,isSaved,save,card}
       });
       setPins(pins.map((id,i)=>i===slot?index:id));
     }
-    const [x,y,z]=position(slot,pins.length);
-    const diff=-Math.atan2(x,z)-angle;
-    const yaw=Math.atan2(Math.sin(diff),Math.cos(diff));
-    const latitude=Math.asin(Math.max(-1,Math.min(1,y)));
-    const distance=Math.hypot(yaw,latitude-tilt,zoom-1);
-    const duration=1050+Math.min(1,distance/Math.PI)*1000;
-    const start=performance.now();
-    function tick(now:number){
-      const t=Math.min(1,Math.max(0,(now-start)/duration));
-      const progress=t*t*t*(10+t*(-15+6*t));
-      rotate(angle+yaw*progress);
-      pitch(tilt+(latitude-tilt)*progress);
-      scale(zoom+(1-zoom)*progress);
-      if(t<1)animation.current=requestAnimationFrame(tick);
-    }
-    if(distance<.001||matchMedia('(prefers-reduced-motion: reduce)').matches){
-      rotate(angle+yaw);pitch(latitude);scale(1);
-    }else animation.current=requestAnimationFrame(tick);
+    if(!flat)center(slot,pins.length);
   }
   function choose(index:number){
     const word=entries[index].word;
     remember([word,...recent.filter(w=>w!==word)].slice(0,4));
-    signalSearch(n=>n+1);locate(index);
+    setPage(0);setTrail([]);signalSearch(n=>n+1);locate(index);
     if(matchMedia('(max-width: 850px)').matches)reveal(top.current);
   }
   function openTree(){stop();setPage(0);setTrail([]);growAgain(n=>n+1);respond('HappyJump');reveal(tree.current);}
@@ -140,13 +141,24 @@ export function RootExplorer({entries,demo=false,ready,failed,isSaved,save,card}
       <span>{demo?'ข้อมูลตัวอย่าง':'คลังของบัญชี'} · {entries.length} คำ · {families.length} รากศัพท์</span>
     </div>
     <div className={css.pair}>
-      <section className={css.globe} ref={top} onPointerDownCapture={stop} onWheelCapture={stop} onKeyDownCapture={stop} tabIndex={-1} aria-label="ลูกโลกคำศัพท์">
-        <WordGlobe words={pins.map(id=>entries[id].word)} parts={[]} flat={false} selected={pins.indexOf(selected)} select={i=>select(pins[i])}
+      <section className={css.globe} ref={top} onPointerDownCapture={stop} onWheelCapture={stop} onKeyDownCapture={stop} tabIndex={-1} aria-label={flat?'แผนผังคำศัพท์':'ลูกโลกคำศัพท์'}>
+        <div className={css.modes} role="group" aria-label="มุมมองคำศัพท์">
+          <button aria-pressed={!flat} onClick={()=>{setFlat(false);center(pins.indexOf(selected),pins.length)}}>3D Globe</button>
+          <button aria-pressed={flat} onClick={()=>setFlat(true)}>Mind Map</button>
+        </div>
+        <WordGlobe words={flat?mapEntries.map(e=>e.word):pins.map(id=>entries[id].word)}
+          parts={flat?mapEntries.map(e=>e.parts):[]} flat={flat} selected={flat?0:pins.indexOf(selected)}
+          select={i=>flat?choose(entries.indexOf(mapEntries[i])):select(pins[i])}
           openMap={openTree} destination="ต้นไม้คำศัพท์" angle={angle} rotate={rotate} zoom={zoom} scale={scale} tilt={tilt} pitch={pitch}/>
         <div className={css.controls}>
+          {flat?<><button onClick={openTree}>ดูต้นไม้ของ {current.word}</button>
+            {pageCount>1&&<button onClick={()=>setPage((activePage+1)%pageCount)}>ชุดถัดไป · {activePage+1}/{pageCount}</button>}
+          </>:<>
           <button aria-label="ย่อ" onClick={()=>scale(Math.max(.68,zoom-.15))}>−</button>
           <button onClick={()=>locate(selected)}>จัดคำไว้กลางโลก</button>
           <button aria-label="ขยาย" onClick={()=>scale(Math.min(1.52,zoom+.15))}>+</button>
+          <button className={css.spin} onClick={()=>setPaused(!paused)}>{paused?'หมุนต่อ':'หยุดหมุน'}</button>
+          </>}
         </div>
       </section>
       <aside className={css.card}>
@@ -176,24 +188,27 @@ export function RootExplorer({entries,demo=false,ready,failed,isSaved,save,card}
         <div className={css.filters}>
           <select aria-label="กรองรากศัพท์" value={filter} onChange={e=>{setFilter(e.target.value);resetResults();}}>
             <option value="">ทุกรากศัพท์</option>
-            {families.map(f=><option key={f.slug} value={f.slug}>{f.form}</option>)}
+            {familyOptions}
           </select>
           <select aria-label="กรองระดับ CEFR" value={level} onChange={e=>{setLevel(e.target.value);resetResults();}}>
             <option value="">ทุกระดับ</option>
             {availableLevels.map(l=><option key={l}>{l}</option>)}
           </select>
         </div>
-        {!query && !filter && !level && recent.length>0 && <div className={css.history}>
+        {!demo && familyIds.length>0 && <label className={css.count}>
+          <input type="checkbox" checked={familyOnly} onChange={e=>{showFamilies(e.target.checked);resetResults();}}/> เฉพาะคำที่มีคำร่วมราก ({familyIds.length})
+        </label>}
+        {!query && !filter && !level && !familyOnly && recent.length>0 && <div className={css.history}>
           <div className={css.row}>ล่าสุด<button onClick={()=>remember([])}>ล้างประวัติ</button></div>
           {recent.map(w=><button key={w} onClick={()=>choose(entries.findIndex(e=>e.word===w))}>{w}</button>)}
         </div>}
-        <div className={css.count} aria-live="polite">{suggested?'หมายถึงคำนี้หรือเปล่า':ids.length+' คำ'}{level?' · เฉพาะคำที่มีข้อมูล CEFR':''}</div>
+        <div className={css.count} aria-live="polite">{suggested?'หมายถึงคำนี้หรือเปล่า':(query.trim()?'คำแนะนำ · ':'')+ids.length+' คำ'}{level?' · เฉพาะคำที่มีข้อมูล CEFR':''}</div>
         <div ref={list} id="suggestions" className={css.list} aria-label="ผลการค้นหา">
           {!ids.length && <p role="status">ไม่พบคำ ลองเปลี่ยนรากศัพท์หรือค้นหา “ขนส่ง”</p>}
           {ids.slice(0,limit).map((index,i)=>{
             const row=entries[index];
             return <button key={row.slug} aria-pressed={current===row} data-cursor={!!query&&cursor===i} onClick={()=>choose(index)}>
-              <strong>{row.word}</strong><span>{row.definition}</span><span aria-hidden="true">{row.level??'↗'}</span>
+              <strong>{row.word.trim()}</strong>
             </button>;
           })}
           {limit<ids.length && <button onClick={()=>show(limit+8)}>ดูเพิ่มเติม</button>}
@@ -207,7 +222,7 @@ export function RootExplorer({entries,demo=false,ready,failed,isSaved,save,card}
     </div>
 
     <section ref={tree} tabIndex={-1} className={css.tree} aria-label="ต้นไม้คำศัพท์">
-      <div className={css.title}><h2>ต้นไม้คำศัพท์</h2><button onClick={()=>reveal(top.current)}>↑ กลับไปที่ลูกโลก</button></div>
+      <div className={css.title}><h2>ต้นไม้คำศัพท์</h2><button onClick={()=>reveal(top.current)}>↑ กลับไปที่{flat?' Mind Map':'ลูกโลก'}</button></div>
       <div className={css.pair}>
         <div className={css.treeColumn}>
         <div className={css.garden}>
@@ -231,6 +246,9 @@ export function RootExplorer({entries,demo=false,ready,failed,isSaved,save,card}
           <div className={css.explorer}><Berry look={3} action={audio.state==='playing'?'Listening':reaction.pose} replay={reaction.id}/></div>
         </div>
         <div className={css.treeTools}>
+          {!related.length && familyIds.length>0 && <button onClick={()=>{
+            setTrail(old=>[...old,selected]);setPage(0);locate(familyIds[0]);
+          }}>ดูต้นไม้ที่มีคำร่วมราก · {entries[familyIds[0]].word}</button>}
           {trail.length>0 && <button onClick={()=>{
             locate(trail[trail.length-1]);setTrail(trail.slice(0,-1));setPage(0);respond('Encourage');
           }}>← {entries[trail[trail.length-1]].word}</button>}

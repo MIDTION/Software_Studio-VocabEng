@@ -131,9 +131,10 @@ test('authenticated learning, retry, saved words, globe/mindmap, dashboard, clos
   // TC-09: Root Word list + 3D Globe + Mind Map switching
   await click('รากศัพท์');
   await click('3D Globe');
-  await expect(page.getByText('3D Root Word Globe · 1 คำ')).toBeVisible();
+  await expect(page.locator('[data-globe=true]')).toBeVisible();
   await click('Mind Map');
-  await expect(page.getByText('Mind Map · 1 คำ')).toBeVisible();
+  await expect(page.locator('[data-globe=false]')).toBeVisible();
+  await click('รายการ');
   await click('บันทึกคำ');
   await expect(page.getByText('เลิกบันทึก')).toBeVisible();
 

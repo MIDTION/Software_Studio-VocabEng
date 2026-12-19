@@ -1,6 +1,5 @@
 'use client';
 
-import { WordGlobe } from './word-globe';
 import { useMemo, useState } from 'react';
 import { RootExplorer } from '@/app/playground/roots/root-explorer';
 import { accountEntry, type Entry } from '@/app/playground/roots/search';
@@ -9,10 +8,9 @@ import { Badge, Button, Card } from '@/components/ui';
 import { learningApi as api } from './rpc';
 import { Resource } from './resource';
 
-type ViewMode = 'list' | 'globe' | 'mindmap' | 'tree';
+type ViewMode = 'list' | 'tree';
 
 const LIST_PAGE_SIZE = 24;
-const VISUAL_BATCH_SIZE = 12;
 const INITIAL_ROOT_CHIPS = 12;
 
 function speakWord(word: string) {
@@ -33,7 +31,7 @@ export function Vocabulary() {
   const [level, filter] = useState('');
   const [saved, showSaved] = useState(false);
   const [morphemeFilter, setMorphemeFilter] = useState('');
-  const [view, setView] = useState<ViewMode>('list');
+  const [view, setView] = useState<ViewMode>('tree');
   const [quiz, showQuiz] = useState(false);
   const [revision, refresh] = useState(0);
 
@@ -43,10 +41,8 @@ export function Vocabulary() {
         {!quiz ? (
           <div className="flex flex-wrap gap-2" role="group" aria-label="มุมมองคลังศัพท์">
             {([
+              ['tree', 'Root Word Universe V2'],
               ['list', 'รายการ'],
-              ['globe', '3D Globe'],
-              ['mindmap', 'Mind Map'],
-              ['tree', 'ต้นไม้คำศัพท์ V2'],
             ] as const).map(([id, label]) => (
               <Button
                 key={id}
@@ -142,8 +138,6 @@ export function Vocabulary() {
                 saved={saved}
                 morphemeFilter={morphemeFilter}
                 onPickMorpheme={setMorphemeFilter}
-                view={view}
-                openMap={() => setView('mindmap')}
               />
             )}
           </Resource>
@@ -244,8 +238,6 @@ function Words({
   saved,
   morphemeFilter,
   onPickMorpheme,
-  view,
-  openMap,
 }: {
   initial: RootUniverseResponse;
   query: string;
@@ -253,34 +245,31 @@ function Words({
   saved: boolean;
   morphemeFilter: string;
   onPickMorpheme: (slug: string) => void;
-  view: ViewMode;
-  openMap: () => void;
 }) {
   const [words, update] = useState<VocabWordItem[]>(initial.words);
-  const [selectedSlug, setSelectedSlug] = useState<string>(initial.words[0]?.slug ?? '');
-  const [tilt, pitch] = useState(0);
-  const [angle, rotate] = useState(0);
-  const [zoom, scale] = useState(1);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState(false);
   const [showAllRoots, setShowAllRoots] = useState(false);
   const [listLimit, setListLimit] = useState(LIST_PAGE_SIZE);
-  const [batchPage, setBatchPage] = useState(0);
 
   const term = query.trim().toLowerCase();
-  const visible = useMemo(
+  const pool = useMemo(
     () =>
       words.filter(
         w =>
           (!saved || w.saved) &&
           (!level || w.cefr === level) &&
-          (!morphemeFilter || w.morphemes.some(m => m.slug === morphemeFilter)) &&
-          (!term ||
-            [w.word, w.meaning, ...w.morphemes.flatMap(m => [m.form, m.meaning])].some(value =>
-              value.toLowerCase().includes(term),
-            )),
+          (!morphemeFilter || w.morphemes.some(m => m.slug === morphemeFilter)),
       ),
-    [words, saved, level, morphemeFilter, term],
+    [words, saved, level, morphemeFilter],
+  );
+  const visible = useMemo(
+    () => !term ? pool : pool.filter(w =>
+      [w.word, w.meaning, ...w.morphemes.flatMap(m => [m.form, m.meaning])].some(value =>
+        value.toLowerCase().includes(term),
+      ),
+    ),
+    [pool, term],
   );
 
   // Rank root morphemes by how many words use them so the best roots show first.
@@ -299,24 +288,8 @@ function Words({
 
   const displayedRoots = showAllRoots ? rootOptions : rootOptions.slice(0, INITIAL_ROOT_CHIPS);
 
-  // Keep 3D Globe & Mind Map silky-smooth & uncluttered by slicing to a legible window of 12 words.
-  const totalBatches = Math.max(1, Math.ceil(visible.length / VISUAL_BATCH_SIZE));
-  const safeBatch = Math.min(batchPage, totalBatches - 1);
-  const batchStart = safeBatch * VISUAL_BATCH_SIZE;
-  const stageWords = useMemo(
-    () => visible.slice(batchStart, batchStart + VISUAL_BATCH_SIZE),
-    [visible, batchStart],
-  );
-
-  const activeStageWord = stageWords.find(w => w.slug === selectedSlug) ?? stageWords[0] ?? visible[0];
-  const selectedStageIndex = Math.max(
-    0,
-    stageWords.findIndex(w => w.slug === activeStageWord?.slug),
-  );
-
   function pickMorpheme(slug: string) {
     onPickMorpheme(slug);
-    setBatchPage(0);
     setListLimit(LIST_PAGE_SIZE);
   }
 
@@ -333,13 +306,13 @@ function Words({
     }
   }
 
-  function WordCard({ w, featured = false }: { w: VocabWordItem; featured?: boolean }) {
+  function WordCard({ w }: { w: VocabWordItem }) {
     return (
-      <Card className={`grid gap-3 ${featured ? 'p-5 sm:p-6 lg:sticky lg:top-6' : 'p-5'}`}>
+      <Card className="grid gap-3 p-5">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className={`${featured ? 'text-3xl' : 'text-xl'} font-bold text-ink`}>{w.word}</h2>
+              <h2 className="text-xl font-bold text-ink">{w.word}</h2>
               <button
                 type="button"
                 aria-label={`ฟังเสียง ${w.word}`}
@@ -454,7 +427,7 @@ function Words({
       {!visible.length && <Card className="text-center text-muted">ไม่พบคำศัพท์ที่ตรงกับเงื่อนไข</Card>}
 
       {/* Paginated List View */}
-      {visible.length > 0 && view === 'list' && (
+      {visible.length > 0 && (
         <div className="grid gap-4">
           <p className="text-sm font-medium text-muted">
             แสดง {Math.min(listLimit, visible.length)} จาก {visible.length} คำ
@@ -474,121 +447,6 @@ function Words({
               </Button>
             </div>
           )}
-        </div>
-      )}
-
-      {/* Clean 2-Column 3D Globe / Mind Map Stage */}
-      {visible.length > 0 && view !== 'list' && (
-        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(300px,360px)]">
-          <div className="grid min-w-0 gap-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-sm">
-              <span className="font-bold text-ink">
-                {view === 'globe' ? '3D Root Word Globe' : 'Mind Map'} · {visible.length} คำ
-              </span>
-              {totalBatches > 1 && (
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs text-muted">
-                    ชุด {safeBatch + 1}/{totalBatches} ({batchStart + 1}–{Math.min(batchStart + VISUAL_BATCH_SIZE, visible.length)})
-                  </span>
-                  <button
-                    type="button"
-                    className="rounded-full border border-line bg-white px-3 py-1 text-xs font-bold text-ink hover:border-berry"
-                    onClick={() => {
-                      const prev = (safeBatch - 1 + totalBatches) % totalBatches;
-                      setBatchPage(prev);
-                      setSelectedSlug(visible[prev * VISUAL_BATCH_SIZE]?.slug ?? '');
-                    }}
-                  >
-                    ‹ ก่อนหน้า
-                  </button>
-                  <button
-                    type="button"
-                    className="rounded-full border border-line bg-white px-3 py-1 text-xs font-bold text-ink hover:border-berry"
-                    onClick={() => {
-                      const next = (safeBatch + 1) % totalBatches;
-                      setBatchPage(next);
-                      setSelectedSlug(visible[next * VISUAL_BATCH_SIZE]?.slug ?? '');
-                    }}
-                  >
-                    ถัดไป ›
-                  </button>
-                  <button
-                    type="button"
-                    className="rounded-full border border-line bg-blush px-3 py-1 text-xs font-bold text-berry-dark hover:border-berry"
-                    onClick={() => {
-                      const rand = Math.floor(Math.random() * totalBatches);
-                      setBatchPage(rand);
-                      setSelectedSlug(visible[rand * VISUAL_BATCH_SIZE]?.slug ?? '');
-                    }}
-                  >
-                    สุ่มชุด
-                  </button>
-                </div>
-              )}
-            </div>
-
-            <WordGlobe
-              angle={angle}
-              rotate={rotate}
-              tilt={tilt}
-              pitch={pitch}
-              zoom={zoom}
-              scale={scale}
-              flat={view === 'mindmap'}
-              parts={stageWords.map(w => w.morphemes)}
-              openMap={openMap}
-              words={stageWords.map(w => w.word)}
-              selected={selectedStageIndex}
-              select={i => setSelectedSlug(stageWords[i].slug)}
-            />
-
-            <div className="flex flex-wrap items-center justify-center gap-3 rounded-panel border border-line bg-white px-4 py-2.5 text-sm">
-              {view === 'globe' && (
-                <label className="flex items-center gap-2 text-xs font-semibold text-muted">
-                  หมุนโลก
-                  <input
-                    aria-label="หมุนโลก"
-                    type="range"
-                    min="-6.29"
-                    max="6.29"
-                    step="0.01"
-                    value={angle % 6.29}
-                    onChange={e => rotate(+e.target.value)}
-                    className="accent-berry"
-                  />
-                </label>
-              )}
-              <button
-                type="button"
-                className="inline-flex size-9 items-center justify-center rounded-full border border-line font-bold hover:border-berry"
-                aria-label="ย่อ"
-                onClick={() => scale(Math.max(0.68, zoom - 0.1))}
-              >
-                −
-              </button>
-              <button
-                type="button"
-                className="inline-flex size-9 items-center justify-center rounded-full border border-line font-bold hover:border-berry"
-                aria-label="ขยาย"
-                onClick={() => scale(Math.min(1.52, zoom + 0.1))}
-              >
-                +
-              </button>
-              <button
-                type="button"
-                className="rounded-full border border-line px-3.5 py-1.5 text-xs font-bold text-berry-dark hover:bg-blush"
-                onClick={() => {
-                  pitch(0);
-                  rotate(0);
-                  scale(1);
-                }}
-              >
-                Reset
-              </button>
-            </div>
-          </div>
-
-          {activeStageWord && <WordCard w={activeStageWord} featured />}
         </div>
       )}
     </div>

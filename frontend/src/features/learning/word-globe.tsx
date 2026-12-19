@@ -29,25 +29,6 @@ type Props = {
   scale: Change;
 };
 
-type MapNode = {
-  id: string;
-  form: string;
-  sublabel?: string;
-  kind: Part['kind'] | 'word';
-  x: number;
-  y: number;
-  wordIds: number[];
-  isFocus?: boolean;
-};
-
-type MapLink = {
-  from: MapNode;
-  to: MapNode;
-  kind: Part['kind'] | 'word';
-  active: boolean;
-  d: string;
-};
-
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(n, max));
 
 const palette = {
@@ -57,196 +38,22 @@ const palette = {
   word: '#7dd3c8',
 } as const;
 
-const MAX_MAP_WORDS = 12;
-
-// Clean deterministic hub-and-spoke Mind Map with ZERO O(N^2) freezes and ZERO overlapping bubbles.
-function buildMindMap(
-  words: string[],
-  parts: Part[][],
-  selected: number,
-  width: number,
-  height: number,
-) {
-  const safeSelected = selected >= 0 && selected < words.length ? selected : 0;
-  const count = words.length;
-  if (!count) return { nodes: [] as MapNode[], links: [] as MapLink[], hiddenCount: 0 };
-
-  // Limit displayed word nodes to keep the diagram legible and instant.
-  const indices: number[] = [];
-  if (count <= MAX_MAP_WORDS) {
-    for (let i = 0; i < count; i++) indices.push(i);
-  } else {
-    indices.push(safeSelected);
-    for (let i = 0; i < count && indices.length < MAX_MAP_WORDS; i++) {
-      if (i !== safeSelected) indices.push(i);
-    }
-  }
-  const hiddenCount = Math.max(0, count - indices.length);
-
-  const cx = width / 2;
-  const cy = height / 2;
-  const isCompact = width < 520;
-
-  // Center node: focus word's primary root if shared across multiple words, otherwise focus word itself.
-  const focusParts = parts[safeSelected] ?? [];
-  const primaryRoot = focusParts.find(p => p.kind === 'root');
-
-  const uniqueParts = new Map<string, { form: string; kind: Part['kind']; wordIds: number[] }>();
-  for (const idx of indices) {
-    for (const part of parts[idx] ?? []) {
-      const key = `${part.kind}:${part.form}`;
-      const existing = uniqueParts.get(key);
-      if (existing) {
-        if (!existing.wordIds.includes(idx)) existing.wordIds.push(idx);
-      } else {
-        uniqueParts.set(key, { form: part.form, kind: part.kind, wordIds: [idx] });
-      }
-    }
-  }
-
-  // Group morphemes cleanly: roots in inner hub ring, prefixes/suffixes alongside focus word.
-  const rootEntries = [...uniqueParts.values()].filter(p => p.kind === 'root');
-  const affixEntries = [...uniqueParts.values()].filter(p => p.kind !== 'root');
-
-  const nodes: MapNode[] = [];
-  const nodeByPartKey = new Map<string, MapNode>();
-  const wordNodes = new Map<number, MapNode>();
-
-  const hasSharedRootHub = !!primaryRoot && rootEntries.length > 0 && indices.length > 1;
-  let hubNode: MapNode | null = null;
-
-  if (hasSharedRootHub && primaryRoot) {
-    const key = `root:${primaryRoot.form}`;
-    const entry = uniqueParts.get(key)!;
-    hubNode = {
-      id: `hub-${key}`,
-      form: primaryRoot.form,
-      sublabel: 'ROOT',
-      kind: 'root',
-      x: cx,
-      y: cy,
-      wordIds: entry.wordIds,
-      isFocus: true,
-    };
-    nodes.push(hubNode);
-    nodeByPartKey.set(key, hubNode);
-  }
-
-  // Place word pills around a spacious horizontal ellipse so text NEVER stacks on top of neighbors.
-  const rx = isCompact ? width * 0.34 : width * 0.37;
-  const ry = isCompact ? height * 0.36 : height * 0.36;
-  const padX = isCompact ? 54 : 68;
-  const padY = 30;
-
-  indices.forEach((wordIndex, slot) => {
-    // Keep selected word prominent at bottom-center or top-right cleanly when only 1–2 words exist.
-    const angle =
-      indices.length === 1
-        ? -Math.PI / 2
-        : indices.length === 2
-          ? slot === 0 ? Math.PI : 0
-          : -Math.PI / 2 + (slot * Math.PI * 2) / indices.length;
-
-    const wx = indices.length === 1 ? cx : clamp(cx + Math.cos(angle) * rx, padX, width - padX);
-    const wy =
-      indices.length === 1
-        ? clamp(cy - ry * 0.35, padY, height - padY)
-        : clamp(cy + Math.sin(angle) * ry, padY, height - padY);
-
-    const wNode: MapNode = {
-      id: `word-${wordIndex}`,
-      form: words[wordIndex],
-      kind: 'word',
-      x: wx,
-      y: wy,
-      wordIds: [wordIndex],
-      isFocus: wordIndex === safeSelected,
-    };
-    nodes.push(wNode);
-    wordNodes.set(wordIndex, wNode);
+// V2 sends the selected word and one page of its relatives.
+function buildMindMap(words: string[], selected: number, width: number, height: number) {
+  const cx = width / 2, cy = height / 2;
+  const focus = selected >= 0 && selected < words.length ? selected : 0;
+  const neighbors = words.map((_, i) => i).filter(i => i !== focus);
+  const nodes = [{ index: focus, x: cx, y: cy }];
+  neighbors.forEach((index, slot) => {
+    // Stagger the outer labels on narrow screens, keeping the middle row clear.
+    const start = neighbors.length === 4 ? -Math.PI / 4 : -Math.PI / 2;
+    const angle = start + 2 * Math.PI * slot / neighbors.length;
+    const x = cx + Math.cos(angle) * width * .30;
+    const y = neighbors.length === 5 && (slot === 1 || slot === 4)
+      ? height * .29 : cy + Math.sin(angle) * height * .38;
+    nodes.push({ index, x, y });
   });
-
-  // Secondary roots & affixes placed on an inner neat ring so links flow cleanly center -> morpheme -> word.
-  const secondaryMorphemes = [
-    ...rootEntries.filter(r => !(hasSharedRootHub && primaryRoot && r.form === primaryRoot.form)),
-    ...affixEntries,
-  ].slice(0, isCompact ? 6 : 8);
-
-  const innerRx = isCompact ? width * 0.19 : width * 0.18;
-  const innerRy = isCompact ? height * 0.20 : height * 0.19;
-
-  secondaryMorphemes.forEach((m, idx) => {
-    const key = `${m.kind}:${m.form}`;
-    if (nodeByPartKey.has(key)) return;
-    const total = secondaryMorphemes.length;
-    const a = total === 1
-      ? Math.PI / 2
-      : (idx * Math.PI * 2) / total - Math.PI / 4;
-    const mx = clamp(cx + Math.cos(a) * innerRx, 48, width - 48);
-    const my = clamp(
-      indices.length === 1 ? cy + Math.max(54, height * 0.18) : cy + Math.sin(a) * innerRy,
-      40,
-      height - 36,
-    );
-    const mNode: MapNode = {
-      id: `morph-${key}`,
-      form: m.form,
-      sublabel: m.kind.toUpperCase(),
-      kind: m.kind,
-      x: mx,
-      y: my,
-      wordIds: m.wordIds,
-    };
-    nodes.push(mNode);
-    nodeByPartKey.set(key, mNode);
-  });
-
-  // Build smooth curved cubic Bézier links.
-  const links: MapLink[] = [];
-  const curve = (a: MapNode, b: MapNode) => {
-    const midX = (a.x + b.x) / 2;
-    const midY = (a.y + b.y) / 2;
-    const dx = b.x - a.x;
-    const dy = b.y - a.y;
-    const c1x = a.x + dx * 0.35 - dy * 0.06;
-    const c1y = a.y + dy * 0.35 + dx * 0.06;
-    const c2x = midX + (b.x - midX) * 0.55;
-    const c2y = midY + (b.y - midY) * 0.55;
-    return `M${a.x.toFixed(1)},${a.y.toFixed(1)} C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}`;
-  };
-
-  for (const idx of indices) {
-    const wNode = wordNodes.get(idx);
-    if (!wNode) continue;
-    const isWordActive = idx === safeSelected;
-    const wParts = parts[idx] ?? [];
-    let connected = false;
-
-    for (const part of wParts) {
-      const mNode = nodeByPartKey.get(`${part.kind}:${part.form}`);
-      if (!mNode) continue;
-      connected = true;
-      links.push({
-        from: mNode,
-        to: wNode,
-        kind: part.kind,
-        active: isWordActive,
-        d: curve(mNode, wNode),
-      });
-    }
-
-    if (!connected && hubNode) {
-      links.push({
-        from: hubNode,
-        to: wNode,
-        kind: 'root',
-        active: isWordActive,
-        d: curve(hubNode, wNode),
-      });
-    }
-  }
-
-  return { nodes, links, hiddenCount };
+  return nodes;
 }
 
 // Stable starfield generated once to keep SSR/CSR identical and avoid re-allocating on drags.
@@ -283,7 +90,7 @@ export function WordGlobe(props: Props) {
     observer.observe(el);
 
     const wheel = (e: WheelEvent) => {
-      if (!e.deltaY) return;
+      if (flat || !e.deltaY) return;
       const next = clamp(zoom * Math.exp(-e.deltaY * 0.001), 0.68, 1.52);
       if (next !== zoom) {
         e.preventDefault();
@@ -302,8 +109,9 @@ export function WordGlobe(props: Props) {
       el.removeEventListener('wheel', wheel);
       window.removeEventListener('keydown', escape);
       cancelAnimationFrame(dragRaf.current);
+      pendingDrag.current = null;
     };
-  }, [zoom, scale]);
+  }, [zoom, scale, flat]);
 
   function move(e: PointerEvent<HTMLDivElement>) {
     const points = pointers.current;
@@ -314,7 +122,7 @@ export function WordGlobe(props: Props) {
     if (!other && !dragged.current && Math.hypot(next.x - prev.x, next.y - prev.y) < 5) return;
     dragged.current = true;
 
-    if (other) {
+    if (other && !flat) {
       const distance = (p: Point) => Math.hypot(p.x - other.x, p.y - other.y);
       const ratio = distance(next) / Math.max(1, distance(prev));
       scale(current => clamp(current * ratio, 0.68, 1.52));
@@ -341,13 +149,7 @@ export function WordGlobe(props: Props) {
 
   const release = (e: PointerEvent<HTMLDivElement>) => pointers.current.delete(e.pointerId);
 
-  const mapData = useMemo(
-    () =>
-      flat
-        ? buildMindMap(props.words, props.parts, selected, bounds.width, bounds.height)
-        : { nodes: [], links: [], hiddenCount: 0 },
-    [flat, props.words, props.parts, selected, bounds.width, bounds.height],
-  );
+  const nodes = flat ? buildMindMap(props.words, selected, bounds.width, bounds.height) : [];
 
   // Guard globe against accidentally passing hundreds/thousands of pins directly.
   const maxSafeGlobe = props.words.length > 24;
@@ -362,7 +164,7 @@ export function WordGlobe(props: Props) {
       <div className={styles.bar}>
         <span>
           {flat
-            ? `แตะคำหรือรากเพื่อดูความเชื่อมโยง${mapData.hiddenCount ? ` · แสดง ${MAX_MAP_WORDS}/${props.words.length} คำ` : ''}`
+            ? (nodes.length > 1 ? 'แตะคำรอบนอกเพื่อเปลี่ยนคำหลัก' : 'ยังไม่มีคำร่วมรากในคลัง')
             : `ลากเพื่อหมุน · แตะคำเพื่อเปิด ${props.destination ?? 'Mind Map'}`}
         </span>
         <button type="button" onClick={() => expand(!expanded)} aria-pressed={expanded}>
@@ -373,7 +175,6 @@ export function WordGlobe(props: Props) {
       <div
         ref={box}
         data-globe={!flat}
-        data-dense={mapData.nodes.length > 14}
         className={`${styles.space} ${flat ? 'touch-pan-y' : 'touch-none cursor-grab active:cursor-grabbing'}`}
         onPointerDown={e => {
           if (!pointers.current.size) dragged.current = false;
@@ -390,49 +191,10 @@ export function WordGlobe(props: Props) {
             stars.map((s, i) => (
               <circle key={i} cx={s.cx} cy={s.cy} r={s.r} fill="#ffd8e9" opacity={s.o} />
             ))}
-          {flat && (
-            <>
-              <defs>
-                <filter id="mindmap-glow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feGaussianBlur stdDeviation="2.5" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
-              {/* Concentric subtle radar guides */}
-              <circle
-                cx={bounds.width / 2}
-                cy={bounds.height / 2}
-                r={Math.min(bounds.width, bounds.height) * 0.21}
-                fill="none"
-                stroke="#ffffff"
-                strokeOpacity="0.06"
-                strokeDasharray="4 6"
-              />
-              <circle
-                cx={bounds.width / 2}
-                cy={bounds.height / 2}
-                r={Math.min(bounds.width, bounds.height) * 0.39}
-                fill="none"
-                stroke="#ffffff"
-                strokeOpacity="0.05"
-              />
-              {mapData.links.map((link, i) => (
-                <path
-                  key={i}
-                  d={link.d}
-                  fill="none"
-                  stroke={palette[link.kind]}
-                  strokeWidth={link.active ? 2.8 : 1.5}
-                  strokeLinecap="round"
-                  opacity={link.active ? 0.95 : 0.36}
-                  filter={link.active ? 'url(#mindmap-glow)' : undefined}
-                />
-              ))}
-            </>
-          )}
+          {nodes.slice(1).map(node => (
+            <line key={node.index} x1={nodes[0].x} y1={nodes[0].y}
+              x2={node.x} y2={node.y} stroke="#e9a5cc" strokeWidth="1.6" opacity=".65" />
+          ))}
         </svg>
 
         {!flat && (
@@ -458,40 +220,18 @@ export function WordGlobe(props: Props) {
           />
         )}
 
-        {flat &&
-          mapData.nodes.map(node => {
-            const active = node.wordIds.includes(selected);
-            return (
-              <button
-                key={node.id}
-                type="button"
-                aria-pressed={active}
-                aria-label={node.kind === 'word' ? node.form : `${node.kind} ${node.form}`}
-                className={styles.mapNode}
-                data-kind={node.kind}
-                data-hub={node.isFocus && node.kind === 'root' ? 'true' : undefined}
-                style={{
-                  left: node.x,
-                  top: node.y,
-                  borderColor: palette[node.kind],
-                  color: palette[node.kind],
-                  zIndex: active ? 30 : node.kind === 'word' ? 18 : 22,
-                }}
-                onClick={e => {
-                  if (e.detail && dragged.current) return;
-                  select(
-                    active && node.wordIds.length > 1
-                      ? node.wordIds[(node.wordIds.indexOf(selected) + 1) % node.wordIds.length]
-                      : node.wordIds[0],
-                  );
-                  expand(false);
-                }}
-              >
-                {node.sublabel && <small>{node.sublabel}</small>}
-                <span>{node.form}</span>
-              </button>
-            );
-          })}
+        {nodes.map(({index,x,y}) => (
+          <button key={index} type="button" aria-label={props.words[index]} aria-pressed={index === selected}
+            className={styles.mapNode} data-kind="word"
+            style={{left:x, top:y}}
+            onClick={e => {
+              if (e.detail && dragged.current) return;
+              select(index);
+              expand(false);
+            }}>
+            {props.words[index]}
+          </button>
+        ))}
       </div>
 
       <div className={styles.legend}>
@@ -501,11 +241,11 @@ export function WordGlobe(props: Props) {
             {maxSafeGlobe ? ' (แสดง 14 คำต่อรอบ)' : ''}
           </span>
         ) : (
-          (['prefix', 'root', 'suffix', 'word'] as const).map(k => (
-            <span key={k} style={{ color: palette[k] }}>
-              ● {k[0].toUpperCase() + k.slice(1)}
+          props.parts[selected]?.length ? props.parts[selected].map((part,i) => (
+            <span key={i} style={{color: palette[part.kind]}}>
+              {part.kind} · <b>{part.form}</b>
             </span>
-          ))
+          )) : <span>ยังไม่มีข้อมูลส่วนคำ</span>
         )}
       </div>
     </div>
