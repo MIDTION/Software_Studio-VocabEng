@@ -60,7 +60,7 @@ npm test
 
 ### Supabase dev และเสียง Listening
 
-โปรเจกต์ทดสอบ `dlzanvomievdgbtlsman` ลง migration ครบทั้ง **001–011** และอัปโหลดเสียงทั้งสองไฟล์แล้ว (ไม่ต้องรันซ้ำ):
+โปรเจกต์ทดสอบ `dlzanvomievdgbtlsman` ลง migration ครบทั้ง **001–012** และอัปโหลดเสียงทั้งสองไฟล์แล้ว (ไม่ต้องรันซ้ำ):
 
 | ไฟล์ Git | เวอร์ชันใน Supabase dev |
 |---|---|
@@ -75,6 +75,7 @@ npm test
 | `202612180009_berry_costumes.sql` | `20261219102500` |
 | `202612190010_vocab_3000.sql` | `20261219102510` |
 | `202612190011_advanced_exam_expansion.sql` | `20261219102520` |
+| `202612190012_advanced_exam_80.sql` | `20261219105400` |
 
 Supabase Management Tool ตั้งหมายเลขคนละชุดกับ git ต้องเทียบ migration history ก่อนเปิด deploy อัตโนมัติ อย่ารันซ้ำเพียงเพราะเลขต่างกัน
 

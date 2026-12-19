@@ -184,3 +184,35 @@ test('advanced exam expansion adds 3 C1-C2 sets (24 items) and grades them accur
     await db.close();
   }
 });
+
+test('80-question exam expansion adds 4 sets (44 items -> 80 total) and grades accurately', async () => {
+  const db = await setupDb();
+  try {
+    await db.exec(await readFile(file('202612190011_advanced_exam_expansion'), 'utf8'));
+    await db.exec(await readFile(file('202612190012_advanced_exam_80'), 'utf8'));
+    await login(db, seedIds[0]);
+    const list = (await db.query('select public.list_advanced_exams() as data')).rows[0].data;
+    assert.equal(list.length, 9);
+    assert.equal(list.reduce((n, e) => n + e.questionCount, 0), 80);
+
+    const g2 = (await db.query("select public.get_advanced_exam('c1-advanced-grammar-2') as data")).rows[0].data;
+    assert.equal(g2.questions.length, 11);
+    assert.doesNotMatch(JSON.stringify(g2), /correctIndices|explanation|distractorRationales/i);
+    const g2Receipt = (await db.query(
+      'select public.submit_advanced_exam($1, $2, $3::jsonb, $4) as data',
+      ['c1-advanced-grammar-2', randomUUID(), JSON.stringify(Array.from({ length: 11 }, () => [0])), 410],
+    )).rows[0].data;
+    assert.equal(g2Receipt.score, 11);
+    assert.equal(g2Receipt.accuracyPercent, 100);
+
+    const gre2Answers = [[0,2],[0,2],[0,2],[0],[0,2],[0,2],[0],[0,2],[0,2],[0],[0,2]];
+    const gre2Receipt = (await db.query(
+      'select public.submit_advanced_exam($1, $2, $3::jsonb, $4) as data',
+      ['c2-gre-equivalence-2', randomUUID(), JSON.stringify(gre2Answers), 480],
+    )).rows[0].data;
+    assert.equal(gre2Receipt.score, 11);
+    assert.equal(gre2Receipt.total, 11);
+  } finally {
+    await db.close();
+  }
+});

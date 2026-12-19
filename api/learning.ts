@@ -8,7 +8,11 @@ export type ExamSlug =
   | 'advanced-c1-c2-drill'
   | 'academic-grammar-c1'
   | 'reading-inference-c1-c2'
-  | 'gre-ielts-collocation-c2';
+  | 'gre-ielts-collocation-c2'
+  | 'c1-advanced-grammar-2'
+  | 'c2-reading-logic'
+  | 'c2-gre-equivalence-2'
+  | 'exit-comprehensive-b2-c1';
 export type ExamSkill = 'grammar' | 'vocabulary' | 'reading';
 export type ExamFormat = 'single_choice' | 'sentence_equivalence' | 'cloze_academic';
 

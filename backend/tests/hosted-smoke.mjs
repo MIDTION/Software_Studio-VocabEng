@@ -110,7 +110,8 @@ try {
   // Verify 007: Advanced Proficiency Exams (B2-C2) & isolation from Unit 01
   assert.ok((await guest.rpc('list_advanced_exams')).error, 'Guests must not list advanced exams');
   const examList = checked(await a.rpc('list_advanced_exams'), 'list advanced exams');
-  assert.deepEqual(examList.map(e => e.slug), ['academic-grammar-c1', 'advanced-c1-c2-drill', 'exit-b2-c1-mock', 'gre-ielts-collocation-c2', 'reading-inference-c1-c2']);
+  assert.equal(examList.length, 9);
+  assert.equal(examList.reduce((n, e) => n + e.questionCount, 0), 80);
   const examDetail = checked(await a.rpc('get_advanced_exam', { p_exam_slug: 'advanced-c1-c2-drill' }), 'get advanced exam');
   assert.doesNotMatch(JSON.stringify(examDetail), /correctIndices|explanation|distractorRationales/i);
   const examKey = randomUUID();
