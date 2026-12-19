@@ -103,13 +103,17 @@ test('3000-word expansion keeps existing words, adds A1-C2 corpus, and queries q
   const db = await setupDb();
   try {
     await db.exec(await readFile(file('202612190010_vocab_3000'), 'utf8'));
+    await db.exec(await readFile(file('202612200014_morpheme_enrichment'), 'utf8'));
+    await db.exec(await readFile(file('202612200014_morpheme_enrichment'), 'utf8'));
     await login(db, seedIds[0]);
     const t0 = performance.now();
     const full = (await db.query('select public.get_root_universe() as data')).rows[0].data;
     const elapsedMs = Math.round(performance.now() - t0);
     assert.equal(full.words.length, 3010);
-    assert.ok(full.morphemes.length >= 75);
-    assert.ok(full.words.some(w => w.slug === 'credible' && w.morphemes.length === 2));
+    assert.ok(full.morphemes.length >= 400);
+    const withRoot = full.words.filter(w => w.morphemes.some(m => m.kind === 'root')).length;
+    assert.ok(withRoot >= 1200, `Expected >= 1200 words with roots, got ${withRoot}`);
+    assert.ok(full.words.some(w => w.slug === 'credible' && w.morphemes.length >= 2));
     assert.ok(full.words.some(w => w.cefr === 'C2'));
     assert.ok(elapsedMs < 3000, `Expected fast query, got ${elapsedMs}ms`);
   } finally {
