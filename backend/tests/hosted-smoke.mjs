@@ -91,6 +91,12 @@ try {
 
   // Verify 006: Root Word Universe, saved_vocab isolation, and quiz
   assert.ok((await guest.rpc('get_root_universe')).error, 'Guests must not read root universe');
+  const tVocab0 = performance.now();
+  const fullUniverse = checked(await a.rpc('get_root_universe', { p_cefr: null, p_query: null }), 'read full root universe');
+  const vocabMs = Math.round(performance.now() - tVocab0);
+  const vocabKiB = Math.round(Buffer.byteLength(JSON.stringify(fullUniverse), 'utf8') / 1024);
+  assert.ok(fullUniverse.words.length >= 3000, `Expected >= 3000 words, got ${fullUniverse.words.length}`);
+  console.log(`Hosted get_root_universe(): ${fullUniverse.words.length} words, ${fullUniverse.morphemes.length} morphemes, ${vocabKiB} KiB JSON in ${vocabMs} ms`);
   const universeA = checked(await a.rpc('get_root_universe', { p_cefr: 'C1', p_query: null }), 'read C1 root universe');
   assert.ok(universeA.words.length >= 2 && universeA.words.every(w => w.cefr === 'C1'));
   const savedCard = checked(await a.rpc('save_vocab_card', { p_word_slug: 'credible', p_saved: true, p_mastered: true }), 'save vocab card');
@@ -104,7 +110,7 @@ try {
   // Verify 007: Advanced Proficiency Exams (B2-C2) & isolation from Unit 01
   assert.ok((await guest.rpc('list_advanced_exams')).error, 'Guests must not list advanced exams');
   const examList = checked(await a.rpc('list_advanced_exams'), 'list advanced exams');
-  assert.deepEqual(examList.map(e => e.slug), ['advanced-c1-c2-drill', 'exit-b2-c1-mock']);
+  assert.deepEqual(examList.map(e => e.slug), ['academic-grammar-c1', 'advanced-c1-c2-drill', 'exit-b2-c1-mock', 'gre-ielts-collocation-c2', 'reading-inference-c1-c2']);
   const examDetail = checked(await a.rpc('get_advanced_exam', { p_exam_slug: 'advanced-c1-c2-drill' }), 'get advanced exam');
   assert.doesNotMatch(JSON.stringify(examDetail), /correctIndices|explanation|distractorRationales/i);
   const examKey = randomUUID();
@@ -124,6 +130,7 @@ try {
   const hubA0 = checked(await a.rpc('get_learner_hub'), 'read learner A hub');
   assert.equal(hubA0.coins, 0);
   assert.equal(hubA0.quests[0].canClaim, true);
+  assert.ok(hubA0.items.some(i => i.slug === 'peach-bunny') && hubA0.items.some(i => i.slug === 'rose-princess'), '009 Berry costumes missing');
   const questKey = randomUUID();
   const claimedA = checked(await a.rpc('claim_daily_quest', { p_quest_slug: 'finish-lesson-today', p_request_key: questKey }), 'claim daily quest');
   assert.equal(claimedA.coins, 20);

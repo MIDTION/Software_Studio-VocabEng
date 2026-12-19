@@ -3,7 +3,12 @@ export type LessonSlug = 'present-simple' | 'campus-calls' | 'past-simple' | 'sh
 export type LessonSkill = 'grammar' | 'listening';
 export type Choice = 'a' | 'b' | 'c' | 'd';
 export type CEFRLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
-export type ExamSlug = 'exit-b2-c1-mock' | 'advanced-c1-c2-drill';
+export type ExamSlug =
+  | 'exit-b2-c1-mock'
+  | 'advanced-c1-c2-drill'
+  | 'academic-grammar-c1'
+  | 'reading-inference-c1-c2'
+  | 'gre-ielts-collocation-c2';
 export type ExamSkill = 'grammar' | 'vocabulary' | 'reading';
 export type ExamFormat = 'single_choice' | 'sentence_equivalence' | 'cloze_academic';
 

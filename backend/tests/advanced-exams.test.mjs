@@ -152,3 +152,35 @@ test('submit_advanced_exam grades Exit B2-C1 and C1-C2 drills idempotently with 
     await db.close();
   }
 });
+
+test('advanced exam expansion adds 3 C1-C2 sets (24 items) and grades them accurately', async () => {
+  const db = await setupDb();
+  try {
+    await db.exec(await readFile(file('202612190011_advanced_exam_expansion'), 'utf8'));
+    await login(db, seedIds[0]);
+    const list = (await db.query('select public.list_advanced_exams() as data')).rows[0].data;
+    assert.deepEqual(list.map(e => e.slug), [
+      'academic-grammar-c1',
+      'advanced-c1-c2-drill',
+      'exit-b2-c1-mock',
+      'gre-ielts-collocation-c2',
+      'reading-inference-c1-c2',
+    ]);
+    const totalQuestions = list.reduce((n, e) => n + e.questionCount, 0);
+    assert.equal(totalQuestions, 36);
+
+    const gExam = (await db.query("select public.get_advanced_exam('academic-grammar-c1') as data")).rows[0].data;
+    assert.equal(gExam.questions.length, 8);
+    assert.doesNotMatch(JSON.stringify(gExam), /correctIndices|explanation|distractorRationales/i);
+
+    const receipt = (await db.query(
+      'select public.submit_advanced_exam($1, $2, $3::jsonb, $4) as data',
+      ['academic-grammar-c1', randomUUID(), '[[0],[0],[0],[0],[0],[0],[0],[0]]', 320],
+    )).rows[0].data;
+    assert.equal(receipt.score, 8);
+    assert.equal(receipt.accuracyPercent, 100);
+    assert.equal(receipt.estimatedCefr, 'C1');
+  } finally {
+    await db.close();
+  }
+});
