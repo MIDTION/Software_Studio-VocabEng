@@ -48,10 +48,12 @@ try {
   assert.ok((await guest.rpc('learning_overview')).error,'Guests must not read the overview');
   const a=await createLearner(), b=await createLearner();
   const expectedLessons=['present-simple','campus-calls','past-simple','short-talks'];
+  const expectedUnit2=['tenses-in-action','past-and-future','modals-conditionals','clauses-voice','thai-common-errors'];
   for (const c of [a,b]) {
     const home=await overview(c);
     assert.equal(home.completed,0);
-    assert.deepEqual(home.lessons.map(l=>l.slug),expectedLessons);
+    assert.deepEqual(home.lessons.filter(l=>(l.unit??1)===1).map(l=>l.slug),expectedLessons);
+    assert.deepEqual(home.lessons.filter(l=>l.unit===2).map(l=>l.slug),expectedUnit2);
   }
   for(const [lesson,path] of [['campus-calls','campus-calls.wav'],['short-talks','short-talks.wav']]) {
     const intro=checked(await a.rpc('get_lesson',{p_lesson:lesson}),'read listening lesson');
@@ -84,9 +86,13 @@ try {
   assert.match(talks.transcript,/Science Building/i);
   const finished=await overview(a);
   assert.equal(finished.completed,4);
-  assert.equal(finished.nextLesson,null);
+  assert.equal(finished.nextLesson,'tenses-in-action');
   assert.equal(finished.xp,250);
   assert.deepEqual(finished.skills,{grammar:{correct:6,total:10},listening:{correct:10,total:10}});
+  assert.deepEqual(finished.units.map(u=>[u.unit,u.completed,u.total]),[[1,4,4],[2,0,5]]);
+  const unit2Lesson=checked(await a.rpc('get_lesson',{p_lesson:'tenses-in-action'}),'read unit 02 lesson');
+  assert.equal(unit2Lesson.questions.length,10);
+  assert.doesNotMatch(JSON.stringify(unit2Lesson),/correctChoice|transcript|explanation/i);
   assert.equal((await overview(b)).completed,1);
 
   // Verify 006: Root Word Universe, saved_vocab isolation, and quiz

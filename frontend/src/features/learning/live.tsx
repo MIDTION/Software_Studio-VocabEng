@@ -3,32 +3,102 @@
 import Image from 'next/image';
 import { Berry } from './berry';
 import { useEffect, useState } from 'react';
-import type { ExamSlug, LessonSlug, LearningOverviewResponse } from '@api/learning';
+import type { ExamSlug, LessonSlug, LearningOverviewResponse, UnitSummary } from '@api/learning';
 import { Brand } from '@/components/brand';
 import { Badge, Button, Card, ProgressBar } from '@/components/ui';
 import { learningApi as api } from './rpc';
 import { LiveDashboard } from './live-dashboard';
 import { Exercise } from './live-exercise';
+import { StudyGuide } from './study-guide';
 import { Vocabulary } from './live-vocabulary';
 import { Resource } from './resource';
 import styles from './map.module.css';
 
-const sections = ['Berry Island', 'ทบทวนข้อผิดพลาด', 'รากศัพท์', 'Advanced Exam'] as const;
+const sections = ['Berry Island', 'คู่มือไวยากรณ์', 'ทบทวนข้อผิดพลาด', 'รากศัพท์', 'Advanced Exam'] as const;
 type Page = typeof sections[number] | 'Dashboard' | { lesson: LessonSlug } | { exam: ExamSlug };
 
+function getUnits(data: LearningOverviewResponse): UnitSummary[] {
+  if (data.units?.length) return data.units;
+  const counts = new Map<number, { completed: number; total: number }>();
+  for (const lesson of data.lessons) {
+    const unitNum = lesson.unit ?? 1;
+    const prev = counts.get(unitNum) ?? { completed: 0, total: 0 };
+    counts.set(unitNum, {
+      completed: prev.completed + (lesson.completed ? 1 : 0),
+      total: prev.total + 1,
+    });
+  }
+  return Array.from(counts.entries())
+    .sort(([a], [b]) => a - b)
+    .map(([unit, stat]) => ({
+      unit,
+      title: unit === 1 ? 'Berry Island' : `Unit ${String(unit).padStart(2, '0')}`,
+      subtitle: unit === 1 ? 'Campus life' : 'Grammar & practice',
+      completed: stat.completed,
+      total: stat.total,
+    }));
+}
+
 function Overview({ data, open }: { data: LearningOverviewResponse; open: (page: Page) => void }) {
+  const units = getUnits(data);
   const next = data.lessons.find(item => item.slug === data.nextLesson);
+  const initialUnit = next?.unit ?? units[0]?.unit ?? 1;
+  const [selectedUnit, setSelectedUnit] = useState<number>(initialUnit);
+  const activeUnit = units.find(u => u.unit === selectedUnit) ?? units[0];
+  const unitLessons = data.lessons.filter(item => (item.unit ?? 1) === (activeUnit?.unit ?? 1));
+  const useIslandMap = (activeUnit?.unit ?? 1) === 1 && unitLessons.length <= 4;
+
   return <div className={styles.main}>
-    <div className={styles.heading}><h1>Berry Island</h1><p>UNIT 01 / Campus life</p></div>
-    <section className={data.lessons.length <= 4 ? styles.map : 'grid gap-3'} aria-label="แผนที่บทเรียน">
-      {data.lessons.length <= 4 && <div className={styles.bear}><Berry look={3} /></div>}
-      {data.lessons.map((item, index) => (
-        <button key={item.slug} className={data.lessons.length <= 4 ? styles.node : 'rounded-panel bg-white p-4'}
+    <div className={styles.heading}>
+      <h1>{activeUnit?.title ?? 'Berry Island'}</h1>
+      <p>UNIT {String(activeUnit?.unit ?? 1).padStart(2, '0')} / {activeUnit?.subtitle ?? 'Campus life'}</p>
+    </div>
+    {units.length > 1 && (
+      <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="เลือกหน่วยเรียน" style={{ gridColumn: '1 / -1' }}>
+        {units.map(u => {
+          const isCurrent = u.unit === activeUnit?.unit;
+          return (
+            <button
+              key={u.unit}
+              type="button"
+              role="tab"
+              aria-selected={isCurrent}
+              onClick={() => setSelectedUnit(u.unit)}
+              className={`rounded-full border px-4 py-2 text-sm font-bold transition ${
+                isCurrent
+                  ? 'border-berry bg-berry text-white'
+                  : 'border-line bg-white text-ink hover:border-berry'
+              }`}
+            >
+              UNIT {String(u.unit).padStart(2, '0')}: {u.title} ({u.completed}/{u.total})
+            </button>
+          );
+        })}
+      </div>
+    )}
+    <section
+      className={useIslandMap ? styles.map : 'grid gap-3 sm:grid-cols-2'}
+      aria-label={`แผนที่บทเรียน Unit ${activeUnit?.unit ?? 1}`}
+    >
+      {useIslandMap && <div className={styles.bear}><Berry look={3} /></div>}
+      {unitLessons.map((item, index) => (
+        <button
+          key={item.slug}
+          className={
+            useIslandMap
+              ? styles.node
+              : 'flex flex-col items-start gap-2 rounded-panel border border-line bg-white p-5 text-left transition hover:border-berry'
+          }
           data-state={item.completed ? 'done' : item === next ? 'next' : 'new'}
-          onClick={() => open({ lesson: item.slug })}>
-          <span>{item.completed ? '✓' : index + 1}</span>
+          onClick={() => open({ lesson: item.slug })}
+        >
+          <span className={useIslandMap ? undefined : 'inline-flex h-8 w-8 items-center justify-center rounded-full bg-berry/10 text-sm font-bold text-berry'}>
+            {item.completed ? '✓' : index + 1}
+          </span>
           <b>{item.title}</b>
-          <small>{item.completed ? 'จบแล้ว' : item.skill}</small>
+          <small className={useIslandMap ? undefined : 'text-xs text-muted'}>
+            {item.completed ? 'จบแล้ว' : item === next ? 'ถัดไป · ' + item.skill : item.skill}
+          </small>
         </button>
       ))}
     </section>
@@ -36,10 +106,11 @@ function Overview({ data, open }: { data: LearningOverviewResponse; open: (page:
       <section>
         <strong className="text-berry">{data.xp} EXP</strong>
         <h2>{next?.title ?? 'เรียนครบแล้ว'}</h2>
-        <ProgressBar label="บทเรียน" value={data.completed} max={data.total} />
-        <button className={styles.cta} onClick={() => open(next ? {lesson: next.slug} : sections[1])}>
-          {next ? 'เริ่มเรียน' : sections[1]}
+        <ProgressBar label="บทเรียนทั้งหมด" value={data.completed} max={data.total} />
+        <button className={styles.cta} onClick={() => open(next ? {lesson: next.slug} : sections[2])}>
+          {next ? 'เริ่มเรียน' : sections[2]}
         </button>
+        <Button variant="plain" onClick={() => open(sections[1])}>เปิดคู่มือไวยากรณ์</Button>
       </section>
       <section className="gap-4">
         <h2>ผลการเรียน</h2>
@@ -97,12 +168,13 @@ export function LiveLearning({ email, logout }: { email: string; logout: () => v
             <LiveDashboard
               email={email}
               openLesson={lesson => open({ lesson })}
-              openMistakes={() => open(sections[1])}
-              openExam={() => open(sections[3])}
+              openMistakes={() => open(sections[2])}
+              openExam={() => open(sections[4])}
               back={back}
             />
           )}
-          {page === sections[1] && <Resource load={api.getMistakeReview}>{items =>
+          {page === sections[1] && <StudyGuide />}
+          {page === sections[2] && <Resource load={api.getMistakeReview}>{items =>
             items.length ? items.map(item => <Card key={item.lesson + item.position}>
               <Badge>{item.lesson}</Badge>
               <h2 className="my-3 text-xl font-bold">{item.prompt}</h2>
@@ -111,8 +183,8 @@ export function LiveLearning({ email, logout }: { email: string; logout: () => v
               <Button onClick={() => open({lesson: item.lesson})}>ฝึกอีกครั้ง</Button>
             </Card>) : <Card>ยังไม่มีข้อผิดพลาดให้ทบทวน</Card>}
           </Resource>}
-          {page === sections[2] && <Vocabulary />}
-          {page === sections[3] && <Resource load={exams}>{({list, history}) => <>
+          {page === sections[3] && <Vocabulary />}
+          {page === sections[4] && <Resource load={exams}>{({list, history}) => <>
             {list.map(exam => <Card key={exam.slug}>
               <Badge>{exam.targetLevel} · {exam.minutes} นาที · {exam.questionCount} ข้อ</Badge>
               <h2 className="mt-4 text-xl font-bold">{exam.title}</h2>

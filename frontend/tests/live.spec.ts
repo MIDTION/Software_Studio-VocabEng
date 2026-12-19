@@ -13,7 +13,8 @@ test('authenticated learning, retry, saved words, globe/mindmap, dashboard, clos
   let ownedGlasses = false;
   let displayName = 'ผู้เรียน';
   const submissions: unknown[] = [];
-  const lesson = {slug:'campus-calls', title:'Campus calls', skill:'listening'};
+  const lesson = {slug:'campus-calls', title:'Campus calls', skill:'listening', unit:1};
+  const unit2Lesson = {slug:'tenses-in-action', title:'Tenses in Action', skill:'grammar', unit:2};
   const exam = {slug:'exit-b2-c1-mock', title:'Exit Exam', minutes:10, questionCount:1};
   const user = { id:'learner-one', email:'one@example.test' };
 
@@ -39,8 +40,13 @@ test('authenticated learning, retry, saved words, globe/mindmap, dashboard, clos
     if (name === 'user') return send(user);
     if (name === 'logout') return route.fulfill({status:204});
     if (name === 'learning_overview') return send({
-      completed:Number(completed), total:1, xp:completed ? 25 : 0,
-      nextLesson:completed ? null : lesson.slug, lessons:[{...lesson, completed}],
+      completed:Number(completed), total:2, xp:completed ? 25 : 0,
+      nextLesson:completed ? unit2Lesson.slug : lesson.slug,
+      lessons:[{...lesson, completed}, {...unit2Lesson, completed:false}],
+      units:[
+        { unit:1, title:'Berry Island', subtitle:'Campus life', completed:Number(completed), total:1 },
+        { unit:2, title:'Grammar & Errors', subtitle:'Tenses, Modals, Clauses & Common Mistakes', completed:0, total:1 },
+      ],
       skills:{ grammar:{correct:0, total:0}, listening:{correct:Number(completed), total:Number(completed)} },
     });
     if (name === 'campus-calls.wav') {
@@ -113,6 +119,12 @@ test('authenticated learning, retry, saved words, globe/mindmap, dashboard, clos
   expect(submissions[0]).toMatchObject({p_answers:['a'],p_lesson:lesson.slug});
   await page.reload();
   await expect(page.getByText('25 EXP')).toBeVisible();
+  await expect(page.getByRole('tab', { name: /UNIT 02: Grammar & Errors/ })).toBeVisible();
+  await page.getByRole('tab', { name: /UNIT 02: Grammar & Errors/ }).click();
+  await expect(page.getByRole('button', { name: /Tenses in Action/ })).toBeVisible();
+  await page.getByRole('navigation').getByText('คู่มือไวยากรณ์').click();
+  await expect(page.getByText('8 Tense ที่ใช้จริง')).toBeVisible();
+  await expect(page.getByText('10 จุดที่คนไทยพลาดบ่อย')).toBeVisible();
   await page.getByRole('navigation').getByText('ทบทวนข้อผิดพลาด').click();
   await expect(page.getByText('ยังไม่มีข้อผิดพลาดให้ทบทวน')).toBeVisible();
 

@@ -1,5 +1,14 @@
-/** Supabase RPC contracts for Unit 01, Root Word Universe, and Advanced Proficiency Exams. */
-export type LessonSlug = 'present-simple' | 'campus-calls' | 'past-simple' | 'short-talks';
+/** Supabase RPC contracts for Learning Units, Root Word Universe, and Advanced Proficiency Exams. */
+export type LessonSlug =
+  | 'present-simple'
+  | 'campus-calls'
+  | 'past-simple'
+  | 'short-talks'
+  | 'tenses-in-action'
+  | 'past-and-future'
+  | 'modals-conditionals'
+  | 'clauses-voice'
+  | 'thai-common-errors';
 export type LessonSkill = 'grammar' | 'listening';
 export type Choice = 'a' | 'b' | 'c' | 'd';
 export type CEFRLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
@@ -21,6 +30,14 @@ export interface SkillScore {
   total: number;
 }
 
+export interface UnitSummary {
+  unit: number;
+  title: string;
+  subtitle: string;
+  completed: number;
+  total: number;
+}
+
 export interface LearningOverviewResponse {
   completed: number;
   total: number;
@@ -30,8 +47,10 @@ export interface LearningOverviewResponse {
     slug: LessonSlug;
     title: string;
     skill: LessonSkill;
+    unit?: number;
     completed: boolean;
   }>;
+  units?: UnitSummary[];
   skills: Record<LessonSkill, SkillScore>;
 }
 
