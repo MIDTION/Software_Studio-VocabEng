@@ -22,3 +22,11 @@ test('preview opens the sample map without credentials', async ({page}) => {
   await page.getByText('กลับหน้าเข้าสู่ระบบ').click();
   await expect(page.getByLabel('อีเมล')).toBeVisible();
 });
+
+test('only the public login page opts into indexing', async ({page}) => {
+  await page.goto(url);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Exit Exam/);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /^index,/);
+  await page.goto(new URL('/playground', url).href);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+});

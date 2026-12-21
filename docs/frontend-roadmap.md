@@ -2,11 +2,18 @@
 
 ## จุดทำต่อ ณ 21 ธันวาคม 2026
 
+### 21 ธันวาคม 2026 · Phase 2.1
+
+- [x] ตรวจ Demo Login บน Production แล้วเข้าถึง Berry Island ได้
+- [x] frontend/src/app/page.tsx แยก metadata ของหน้าสาธารณะออกจาก home.tsx ซึ่งคงการยืนยันตัวตนเดิม เพิ่ม noindex เมื่อมี session และเปลี่ยนสี EXIT EXAM ให้เข้มขึ้น ใช้ robots.ts กำหนดกฎ crawler โดยคง noindex ของหน้าอื่น
+- [x] npm run typecheck, npm test (31/31), npm run build และ frontend/tests/login.spec.ts (3/3) ผ่าน ตรวจภาพ 320/768/1280 px พบความต่างเฉพาะสีหัวข้อ
+- [ ] ตรวจ metadata และ Lighthouse หลัง deploy โดยไม่ใช้ข้อมูลบัญชีจริง
+
 ### 21 ธันวาคม 2026 · Demo Login
 
 - [x] frontend/src/app/page.tsx เพิ่ม Demo Login คู่กับข้อความไทยบนปุ่มเข้าบัญชีตัวอย่าง และ frontend/tests/login.spec.ts ตรวจชื่อปุ่มสองภาษา
 - [x] npm.cmd run build ผ่าน ตั้ง LOGIN_URL เป็น http://127.0.0.1:3197/ แล้วรัน npx playwright test -c frontend/playwright.config.mjs login.spec.ts ผ่าน 2/2 ใน Chrome ตรวจความกว้าง 320, 768 และ 1280 px และเปิด Berry Island โดยไม่ใช้รหัสผ่าน
-- [ ] หลัง deploy ตรวจปุ่มบนเว็บจริงอีกครั้ง งานนี้ใช้ข้อมูลตัวอย่าง ไม่เปลี่ยน Backend
+- [x] หลัง deploy ตรวจปุ่มบนเว็บจริงอีกครั้ง งานนี้ใช้ข้อมูลตัวอย่าง ไม่เปลี่ยน Backend
 
 ## บันทึก ณ 19 ธันวาคม 2026
 
