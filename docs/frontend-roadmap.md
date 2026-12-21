@@ -1,6 +1,14 @@
 # แผน Frontend ของ MIDTION
 
-## จุดทำต่อ ณ 19 ธันวาคม 2026
+## จุดทำต่อ ณ 21 ธันวาคม 2026
+
+### 21 ธันวาคม 2026 · Demo Login
+
+- [x] frontend/src/app/page.tsx เพิ่ม Demo Login คู่กับข้อความไทยบนปุ่มเข้าบัญชีตัวอย่าง และ frontend/tests/login.spec.ts ตรวจชื่อปุ่มสองภาษา
+- [x] npm.cmd run build ผ่าน ตั้ง LOGIN_URL เป็น http://127.0.0.1:3197/ แล้วรัน npx playwright test -c frontend/playwright.config.mjs login.spec.ts ผ่าน 2/2 ใน Chrome ตรวจความกว้าง 320, 768 และ 1280 px และเปิด Berry Island โดยไม่ใช้รหัสผ่าน
+- [ ] หลัง deploy ตรวจปุ่มบนเว็บจริงอีกครั้ง งานนี้ใช้ข้อมูลตัวอย่าง ไม่เปลี่ยน Backend
+
+## บันทึก ณ 19 ธันวาคม 2026
 
 ### 19 ธันวาคม 2026 · ต้นไม้บัญชีและ Mind Map
 
