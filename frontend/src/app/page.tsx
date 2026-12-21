@@ -184,7 +184,7 @@ export default function Home() {
           </button>
           )}
           <Button variant={configured ? 'secondary' : 'primary'} className="mt-6 h-[58px] w-full" onClick={() => (location.hash = 'unit01')}>
-            เข้าสู่ระบบตัวอย่าง
+            เข้าสู่ระบบตัวอย่าง · Demo Login
           </Button>
           {configured ? (
             <button

@@ -17,7 +17,7 @@ test('login adapts to mobile and desktop', async ({page}) => {
 test('preview opens the sample map without credentials', async ({page}) => {
   await page.goto(url);
   await expect(page.getByLabel('อีเมล')).toHaveValue('');
-  await page.getByText('เข้าสู่ระบบตัวอย่าง').click();
+  await page.getByRole('button', {name: /เข้าสู่ระบบตัวอย่าง · Demo Login/}).click();
   await expect(page.getByRole('heading', {name:'Berry Island'})).toBeVisible();
   await page.getByText('กลับหน้าเข้าสู่ระบบ').click();
   await expect(page.getByLabel('อีเมล')).toBeVisible();
