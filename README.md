@@ -6,7 +6,7 @@
 
 โปรเจกต์ Software Studio สำหรับนักศึกษาที่เตรียมสอบภาษาอังกฤษก่อนจบการศึกษา เน้น **Grammar** และ **Listening** ผู้เรียนเลือกบทจากแผนที่ ฝึกโจทย์สั้น ๆ อ่านเหตุผลที่ตอบผิด แล้วกลับมาฝึกจุดอ่อนก่อนลองสอบแบบจับเวลา มี **Berry** หมีแดง 3D เป็นเพื่อนร่วมเรียน
 
-**สถานะปัจจุบัน** อยู่ระหว่างออกแบบและวางแผนพัฒนา มีต้นแบบ Desktop ใน Figma 23 เฟรมและตัวอย่างแอนิเมชัน Berry ใน Blender ฟีเจอร์ด้านล่างเป็นขอบเขตที่วางแผนไว้ ตัวเลขในต้นแบบเป็นข้อมูลตัวอย่าง
+**[Live demo](https://vocabeng-eight.vercel.app/)** · เลือก Demo Login เพื่อทดลองใช้งาน แผนด้านล่างรวมฟีเจอร์ที่ยังอยู่ระหว่างพัฒนา
 
 [เปิด Figma](https://www.figma.com/design/hfe279wzdWK4DYPeFSupbs) · [ลองคลิก Prototype](https://www.figma.com/proto/hfe279wzdWK4DYPeFSupbs/VocabEng?node-id=2-2) · [เว็บรากศัพท์เดิม](https://vocab-eng-swart.vercel.app/) · [ซอร์สโปรเจกต์เดิม](https://github.com/Newtee0bit/VocabEng)
 
@@ -78,10 +78,10 @@
 
 ## โครงสร้างโปรเจกต์
 
-- [frontend](frontend/src) — MIDTION ดูแล Next.js, UI และ Supabase client
+- [frontend](frontend/src) — Next.js, UI และ Supabase client
 - [backend](backend/README.md) — TEE ดูแลกติกาและชุดทดสอบ RPC
-- [api](api/learning.ts) — ทั้งคู่ใช้ TypeScript กำหนดข้อมูลที่ส่งเข้า RPC ตาม [คู่มือ API](docs/backend-handoff.md)
-- [database](database/supabase/migrations) — TEE ดูแล SQL, RLS และฟังก์ชัน PostgreSQL
+- [api](api/learning.ts) — ใช้ TypeScript กำหนดข้อมูลที่ส่งเข้า RPC ตาม [คู่มือ API](docs/backend-handoff.md)
+- [database](database/supabase/migrations) — SQL, RLS และฟังก์ชัน PostgreSQL
 
 ## แผนพัฒนา
 
@@ -135,3 +135,12 @@ npm run dev
 เปิด http://localhost:3000 เพื่อดูหน้าโครงบทเรียน Next.js ที่ยังไม่ได้เชื่อมบัญชีจริง สำหรับการเชื่อม Supabase ให้คัดลอก `frontend/.env.example` เป็น `frontend/.env.local` บนเครื่อง แล้วใช้ URL และ publishable key เท่านั้น ห้าม commit ไฟล์จริง
 
 ก่อนส่ง PR ให้รัน `npm test`, `npm run typecheck` และ `npm run build` ดู [ข้อตกลง RPC และการทดสอบ PostgreSQL](docs/backend-handoff.md) และ [วิธีส่งงานเข้า dev](docs/workflow.md) โปรเจกต์ Supabase ทดสอบลง migration สำหรับ Unit 01 และ Storage แล้ว ห้ามรันซ้ำ ดูหมายเลขที่จับคู่ไว้ในคู่มือ Backend
+
+## Contributors
+
+<table>
+  <tr>
+    <td align="center" width="145"><a href="https://github.com/MIDTION"><img src="https://github.com/MIDTION.png?size=128" width="64" height="64" alt="" /><br />@MIDTION</a></td>
+    <td align="center" width="145"><a href="https://github.com/Newtee0bit"><img src="https://github.com/Newtee0bit.png?size=128" width="64" height="64" alt="" /><br />@Newtee0bit</a></td>
+  </tr>
+</table>
