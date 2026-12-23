@@ -1,5 +1,6 @@
 'use client';
 
+import { FlipCard } from './flip-card';
 import { useMemo, useState } from 'react';
 import { RootExplorer } from '@/app/playground/roots/root-explorer';
 import { accountEntry, type Entry } from '@/app/playground/roots/search';
@@ -209,9 +210,8 @@ function AccountCard({ entry, busy, mark }: { entry: Entry; busy: boolean; mark:
   const [answer, flip] = useState(false);
   return (
     <div className="grid gap-4">
-      <h2 className="text-3xl font-bold">{entry.word}</h2>
-      <p>{answer ? entry.definition : 'ลองนึกความหมายก่อนพลิกบัตร'}</p>
-      <p className="italic text-muted">{entry.example}</p>
+      <FlipCard key={entry.word} word={entry.word} meaning={entry.definition} example={entry.example}
+        label="Vocabulary" flipped={answer} flip={flip} />
       {answer ? (
         <>
           <p className="text-sm text-muted">ประเมินแล้วจะบันทึกคำนี้ในบัญชี</p>
@@ -224,9 +224,7 @@ function AccountCard({ entry, busy, mark }: { entry: Entry; busy: boolean; mark:
             </Button>
           </div>
         </>
-      ) : (
-        <Button onClick={() => flip(true)}>พลิกบัตร</Button>
-      )}
+      ) : null}
     </div>
   );
 }

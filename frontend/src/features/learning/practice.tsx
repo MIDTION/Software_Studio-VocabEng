@@ -1,4 +1,5 @@
 
+import { useDraft } from './learning-session';
 import { useRef, useState } from 'react';
 import { Badge, Button, Card, ProgressBar } from '@/components/ui';
 import { catalog } from './catalog';
@@ -72,8 +73,12 @@ export function Practice({
 }) {
   const [playing, setPlaying] = useState(false);
   const list = questions[lesson];
-  const [step, setStep] = useState(0);
-  const [answers, choose] = useState<number[]>([]);
+  const [{ step, answers }, save, clear] = useDraft(
+    'practice:' + lesson, { step: 0, answers: [] as number[] },
+    d => Number.isInteger(d.step) && d.step >= 0 && d.step < list.length &&
+      Array.isArray(d.answers) && d.answers.length >= d.step && d.answers.length <= list.length &&
+      d.answers.every((a, i) => Number.isInteger(a) && a >= 0 && a < list[i][1].length)
+  );
   const [prompt, choices] = list[step];
   const last = step === list.length - 1;
   return (
@@ -106,7 +111,7 @@ export function Practice({
               onClick={() => {
                 const next = [...answers];
                 next[step] = i;
-                choose(next);
+                save({ step, answers: next });
               }}
             >
               <b className="text-berry">{'ABCD'[i]}</b>
@@ -115,13 +120,17 @@ export function Practice({
           ))}
         </div>
         <div className="mt-6 flex flex-wrap justify-between gap-3">
-          <Button variant="plain" onClick={() => (step ? setStep(step - 1) : back())}>
+          <Button variant="plain" onClick={() => (step ? save({ step: step - 1, answers }) : back())}>
             {step ? 'ข้อก่อนหน้า' : 'กลับแผนที่'}
           </Button>
           <Button
             className="sm:w-56"
             disabled={answers[step] === undefined}
-            onClick={() => (last ? submit(answers) : setStep(step + 1))}
+            onClick={() => {
+              if (!last) return save({ step: step + 1, answers });
+              submit(answers);
+              clear();
+            }}
           >
             {last ? 'ตรวจคำตอบ' : 'ข้อถัดไป'}
           </Button>
@@ -138,18 +147,16 @@ export function Report({
   back,
 }: {
   results: Results;
-  lesson: number | null;
+  lesson: number;
   start: (i: number) => void;
   back: () => void;
 }) {
-  const mistakes = lesson === null;
   const [active, select] = useState(0);
   const rows = results.flatMap((attempt, i) => {
-    if (!attempt || (lesson !== null && i !== lesson)) return [];
+    if (!attempt || i !== lesson) return [];
     return questions[i].flatMap(([prompt, choices, answer, reason], j) => {
       const selected = attempt.answers[j];
       const correct = selected === answer;
-      if (mistakes && correct) return [];
       return (
         <div key={prompt} className="rounded-control bg-paper p-5">
           <Badge success={correct}>
@@ -165,8 +172,6 @@ export function Report({
   });
   return (
     <>
-      {lesson !== null ? (
-        <>
           <h2 className="text-2xl font-bold">
             {catalog[lesson].title} · {score(lesson, results[lesson]!.answers)} / 5
           </h2>
@@ -190,12 +195,6 @@ export function Report({
               <Berry replay={active} look={lesson} action={results[lesson]!.answers[active] === questions[lesson][active][2] ? 'HappyJump' : 'Encourage'} />
             </div>
           </div>
-        </>
-      ) : rows.length ? (
-        rows
-      ) : (
-        <Card>ยังไม่มีข้อผิดให้ทบทวน</Card>
-      )}
       {lesson === 1 && (
         <section>
           <h2 className="text-xl font-bold">บทสนทนา</h2>
@@ -208,17 +207,7 @@ export function Report({
         <Button variant="secondary" onClick={back}>
           กลับแผนที่
         </Button>
-        {lesson !== null && <Button onClick={() => start(lesson)}>ฝึกอีกครั้ง</Button>}
-        {mistakes &&
-          catalog.map(
-            (item, i) =>
-              results[i] &&
-              score(i, results[i]!.answers) < 5 && (
-                <Button key={i} onClick={() => start(i)}>
-                  ทบทวน {item.skill}
-                </Button>
-              ),
-          )}
+        <Button onClick={() => start(lesson)}>ฝึกอีกครั้ง</Button>
       </div>
     </>
   );

@@ -8,6 +8,14 @@
   z-index: 30;
 }
 
+.top ~ main :is(button, input, select, textarea, summary, a) {
+  scroll-margin-top: 100px;
+}
+
+.top ~ main dialog :is(button, input, select, textarea, summary, a) {
+  scroll-margin-top: 12px;
+}
+
 .bar,
 .main {
   width: min(1160px, 92%);
@@ -47,8 +55,12 @@
 }
 
 .bar nav button {
-  min-height: 40px;
-  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
   border: 1px solid transparent;
   border-radius: 12px;
   color: var(--color-muted);
@@ -84,7 +96,9 @@
   margin-bottom: 24px;
 }
 
-.heading h1 {
+.heading h1,
+.heading h2 {
+  scroll-margin-top: 210px;
   font: 700 clamp(28px, 3.2vw, 36px)/1.2 var(--font-sans);
   letter-spacing: -0.02em;
 }
@@ -119,17 +133,6 @@
   container-type: inline-size;
   width: 100%;
   overflow: hidden;
-}
-
-.bear {
-  position: absolute;
-  left: 65%;
-  top: 5%;
-  width: 19%;
-}
-
-.bear > span {
-  background: transparent;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -288,7 +291,10 @@
   background: var(--color-berry-dark);
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1220px) {
+  .top ~ main :is(button, input, select, textarea, summary, a) {
+    scroll-margin-top: 165px;
+  }
   .bar {
     flex-wrap: wrap;
     padding: 10px 0;
@@ -296,6 +302,7 @@
   }
   .bar nav {
     order: 2;
+    flex-wrap: wrap;
     width: 100%;
     padding-top: 4px;
     border-top: 1px solid var(--color-line);
@@ -312,7 +319,22 @@
   }
 }
 
+@media (max-width: 680px) {
+  .bar nav button {
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    padding: 4px 0;
+  }
+}
 @media (max-width: 560px) {
+  .bar > div {
+    gap: 2px;
+  }
+  .bar > div button {
+    padding-inline: 6px;
+    min-height: 44px;
+  }
   .bar {
     gap: 8px;
     padding: 8px 0;
@@ -324,10 +346,14 @@
   .bar > span img {
     width: 30px;
   }
+  .bar nav {
+    gap: 2px;
+    justify-content: space-between;
+  }
   .bar nav button {
     font-size: 12.5px;
-    padding: 0 11px;
-    min-height: 36px;
+    padding: 4px 0;
+    min-height: 44px;
   }
   .side section {
     padding: 20px;

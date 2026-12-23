@@ -1,3 +1,4 @@
+import { useDraft } from './learning-session';
 ﻿import { useEffect, useState } from 'react';
 import { Button, ProgressBar } from '@/components/ui';
 import { Player } from './practice';
@@ -45,8 +46,13 @@ export function Assessment({
 }) {
   const exam = sets[kind];
   const record = model.exams[kind];
-  const [step, setStep] = useState(Math.min(record?.answers.length ?? 0, exam.length - 1));
-  const [selection, choose] = useState<number | undefined>(record?.answers[step]);
+  const first = Math.min(record?.answers.length ?? 0, exam.length - 1);
+  const [{ step, selection }, pending, clear] = useDraft('assessment:' + kind,
+    { step: first, selection: record?.answers[first] as number | undefined },
+    d => !record?.submitted && Number.isInteger(d.step) && d.step >= 0 && d.step <= first &&
+      (d.selection === undefined || (Number.isInteger(d.selection) && d.selection >= 0 &&
+        d.selection < exam[d.step][1].length))
+  );
   const [review, show] = useState(false);
   const [elapsed, tick] = useState(0);
   const mock = kind === 'mock';
@@ -97,8 +103,7 @@ export function Assessment({
             variant="secondary"
             onClick={() => {
               save([], false);
-              setStep(0);
-              choose(undefined);
+              pending({ step: 0, selection: undefined });
               show(false);
               tick(0);
             }}
@@ -145,7 +150,7 @@ export function Assessment({
           <button
             key={i}
             aria-pressed={selection === i}
-            onClick={() => choose(i)}
+            onClick={() => pending({ step, selection: i })}
             className="min-h-16 rounded-control border border-line p-3 font-bold aria-pressed:border-berry aria-pressed:bg-blush aria-pressed:text-berry-dark"
           >
             {'ABCD'[i]}　{text}
@@ -157,8 +162,7 @@ export function Assessment({
           <Button
             variant="secondary"
             onClick={() => {
-              setStep(step - 1);
-              choose(record?.answers[step - 1]);
+              pending({ step: step - 1, selection: record?.answers[step - 1] });
             }}
           >
             ข้อก่อนหน้า
@@ -171,9 +175,9 @@ export function Assessment({
             const answers = [...(record?.answers ?? [])];
             answers[step] = selection;
             save(answers, last);
-            if (!last) {
-              setStep(step + 1);
-              choose(answers[step + 1]);
+            if (last) clear();
+            else {
+              pending({ step: step + 1, selection: answers[step + 1] });
             }
           }}
         >

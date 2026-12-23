@@ -39,6 +39,16 @@ export function readDemo(): Results {
 export function score(i: number, answers: number[]) {
   return questions[i].filter((q, j) => answers[j] === q[2]).length;
 }
+
+export function demoSkills(results: Results) {
+  function latest(i: number) {
+    const attempt = results[i];
+    return attempt
+      ? { correct: score(i, attempt.answers), total: questions[i].length }
+      : { correct: 0, total: 0 };
+  }
+  return { grammar: latest(0), listening: latest(1) };
+}
 export function submitDemo(results: Results, lesson: number, answers: number[]) {
   const correct = score(lesson, answers);
   const award = results[lesson]?.award ?? (20 + 5 * correct + (correct === 5 ? 30 : 0));

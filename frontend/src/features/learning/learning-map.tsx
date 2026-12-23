@@ -1,11 +1,17 @@
 ﻿'use client';
 
-import { Berry } from './berry';
+import { clearDraft, useLearningHistory } from './learning-session';
+import { ActivityPage, type Destination } from './activity-page';
+import { DemoExams, ExamCenter } from './exam-center';
+import { LearningNav } from './learning-nav';
+import { IslandHome } from './island-home';
+import { useStudyPlan } from './study-plan';
 import { Practice } from './practice';
+import type { Filter } from './smart-review';
 import { Hub } from './hub';
 import { Universe } from './words';
 import { initial, useWorkspace, unique, today, type Screen } from './workspace';
-import { empty, readDemo, storageKey, submitDemo, type Results } from './demo';
+import { demoSkills, empty, readDemo, storageKey, submitDemo, type Results } from './demo';
 import { useEffect, useState } from 'react';
 import { Brand } from '@/components/brand';
 import { Avatar, Modal } from '@/components/ui';
@@ -17,13 +23,34 @@ const nodes = [
   { title: 'Past simple', skill: 'Grammar' },
   { title: 'Short talks', skill: 'Listening' },
 ];
-const sections = ['แผนที่บทเรียน', 'แบบฝึกหัด', 'รากศัพท์ 3D', 'Dashboard'];
+
 
 export function LearningMap({ demo = false, entry = 'map' }: { demo?: boolean; entry?: Screen }) {
   const [results, setResults] = useState<Results>(empty);
+  const plan = useStudyPlan();
+
+  function review(skill: Filter = 'all') {
+    setView('mistakes', selected, skill);
+  }
+  function go(page: Screen) {
+    if (page === 'mistakes') review();
+    else setView(page === 'map' ? 'lessons' : page);
+  }
   const [saved, setSaved] = useState(true);
   const [preview, setPreview] = useState(1);
-  const [view, setView] = useState<Screen>(entry);
+  type View = Screen | Destination | 'examCenter';
+  const [route, navigate] = useLearningHistory<{ view: View; lesson: number; filter: Filter }>(
+    demo ? 'demo:' + entry : 'playground', { view: entry, lesson: 1, filter: 'all' });
+  const { filter } = route;
+  const view = route.view === 'result' && !results[route.lesson] ? 'map' : route.view;
+  function setView(view: View, lesson = selected, filter: Filter = 'all') {
+    navigate({ view, lesson, filter });
+  }
+  useEffect(() => {
+    const dismiss = () => setPanel('');
+    window.addEventListener('popstate', dismiss);
+    return () => window.removeEventListener('popstate', dismiss);
+  }, []);
   const { model, update, failed, ready } = useWorkspace();
   useEffect(() => {
     if (demo) setResults(readDemo());
@@ -48,18 +75,22 @@ export function LearningMap({ demo = false, entry = 'map' }: { demo?: boolean; e
       setSaved(false);
     }
   }
-  const back = () => setView('map');
+  const back = () => {
+    setView('map');
+    window.scrollTo(0, 0);
+  };
   function practice(i: number) {
     setSelected(i);
     setPanel('');
-    setView('practice');
+    setView('practice', i);
   }
 
   const [panel, setPanel] = useState('');
-  const [selected, setSelected] = useState(1);
+  const [previewLesson, setSelected] = useState(1);
+  const selected = panel ? previewLesson : route.lesson;
   const current = catalog[next];
   const start = (i: number) => {
-    if (view !== 'map') back();
+    if (view !== 'map' && view !== 'lessons') setView('lessons');
     setSelected(i);
     setPanel(nodes[i].title);
   };
@@ -78,37 +109,16 @@ export function LearningMap({ demo = false, entry = 'map' }: { demo?: boolean; e
       <header className={styles.top}>
         <div className={styles.bar}>
           <Brand />
-          <nav aria-label="เมนูหลัก">
-            {sections.map((name, i) => (
-              <button
-                key={name}
-                aria-label={demo && i === 3 && view !== 'map' ? 'เปิด Dashboard' : undefined}
-                aria-current={
-                  i === (view === 'map' ? 0 : view === 'roots' ? 2 : view === 'practice' ? 1 : 3)
-                    ? 'page'
-                    : undefined
-                }
-                onClick={() =>
-                  !i
-                    ? back()
-                    : i === 1
-                      ? start(next)
-                      : demo
-                        ? setView(i === 2 ? 'roots' : 'dashboard')
-                        : setPanel(name)
-                }
-              >
-                {name}
-              </button>
-            ))}
-          </nav>
-          {demo ? (
-            <button className="hidden text-berry xl:block" onClick={() => setView('freeze')}>
-              7 day streak
-            </button>
-          ) : (
-            <strong className="text-berry">{completed ? 7 : 0} day streak</strong>
-          )}
+          <LearningNav
+            active={view === 'map' ? 'home' : ['roots', 'classroom', 'lessons'].includes(view) ? 'learn'
+              : ['placement', 'mock', 'examCenter'].includes(view) ? 'exam'
+              : ['training', 'practice', 'result', 'cards', 'mistakes'].includes(view) ? 'practice' : 'progress'}
+            home={back}
+            learn={() => setView('classroom')}
+            practice={() => setView('training')}
+            exam={() => setView('examCenter')}
+            progress={() => setView('dashboard')}
+          />
           <strong>{demo ? xp : completed ? '1,240' : '0'} EXP</strong>
           <button aria-label="ตัวอย่างผู้เรียน" onClick={() => setPanel('ตัวอย่างผู้เรียน')}>
             <Avatar name={model.name} />
@@ -116,24 +126,38 @@ export function LearningMap({ demo = false, entry = 'map' }: { demo?: boolean; e
         </div>
       </header>
       {(!saved || failed) && <p role="alert">บันทึกลงเครื่องไม่ได้ ผลจะแสดงถึงก่อนรีเฟรชเท่านั้น</p>}
-      {view === 'practice' ? (
+      {view === 'examCenter' ? (
+        <main><ExamCenter><DemoExams records={model.exams} open={setView} /></ExamCenter></main>
+      ) : view === 'classroom' || view === 'training' ? (
+        <main>
+          <ActivityPage key={view} page={view} map={() => setView('lessons')}
+            grammar={() => start(0)} review={review}
+            roots={() => demo ? setView('roots') : setPanel('รากศัพท์ 3D')}
+            demo={{ listen: () => start(1), cards: () => setView('cards'), lesson: () => start(next), title: current.title }}
+          />
+        </main>
+      ) : view === 'practice' ? (
         <Practice
           key={selected}
           lesson={selected}
-          back={back}
+          back={() => go('map')}
           submit={(answers) => {
             save(submitDemo(results, selected, answers));
             const daily = today(model);
             update({ ...daily, lessons: unique(daily.lessons, selected) });
-            setView('result');
+            // Show feedback now, resume on the island after a refresh.
+            navigate({ ...route, view: 'result' }, { ...route, view: 'map' });
           }}
         />
       ) : view === 'roots' ? (
-        <Universe model={model} update={update} go={setView} />
-      ) : view !== 'map' ? (
+        <Universe model={model} update={update} go={go} />
+      ) : view !== 'map' && view !== 'lessons' ? (
         <Hub
+          filter={filter}
+          review={review}
+          openExam={() => setView('examCenter')}
           page={view}
-          go={setView}
+          go={go}
           model={model}
           update={update}
           xp={xp}
@@ -143,14 +167,27 @@ export function LearningMap({ demo = false, entry = 'map' }: { demo?: boolean; e
         />
       ) : (
         <main className={styles.main}>
+          {view === 'map' && <IslandHome
+            skills={demoSkills(results)}
+            review={review}
+            lesson={current.title}
+            completed={completed}
+            total={catalog.length}
+            look={model.style}
+            start={() => completed === catalog.length ? setView('examCenter') : practice(next)}
+            links={[
+              ['ไวยากรณ์', 'ฝึกเลือกคำกริยาให้ตรงกับประธาน', () => start(0)],
+              ['ฝึกฟัง', 'ฟังบทสนทนาแล้วจับเวลานัดหมาย', () => start(1)],
+              ...(demo ? [['สำรวจคำศัพท์', 'สำรวจคำที่มีรากเดียวกัน', () => setView('roots')] as [string, string, () => void]] : []),
+            ]}
+          />}
           <div className={styles.heading}>
-            <h1>Berry Island</h1>
+            {view === 'map' ? <h2 id="lessons" tabIndex={-1}>แผนที่บทเรียน</h2> : <h1>แผนที่บทเรียน</h1>}
             <p>
               UNIT 01 <span>/</span> Campus life
             </p>
           </div>
           <section className={styles.map} aria-label="แผนที่บทเรียน">
-            <div className={styles.bear}><Berry look={model.style} /></div>
             {nodes.map((node, i) => {
               const done = demo ? !!results[i] : i < completed;
               const status = done
@@ -207,7 +244,7 @@ export function LearningMap({ demo = false, entry = 'map' }: { demo?: boolean; e
               {demo && (
                 <button
                   className="mt-4 min-h-12 rounded-control bg-blush font-bold text-berry-dark"
-                  onClick={() => setView('mistakes')}
+                  onClick={() => review()}
                 >
                   ทบทวนข้อผิด
                 </button>
@@ -232,6 +269,12 @@ export function LearningMap({ demo = false, entry = 'map' }: { demo?: boolean; e
             <button
               className={styles.cta}
               onClick={() => {
+                plan?.clear();
+                try { localStorage.removeItem('berry:reviews:v1:demo'); } catch { /* Storage disabled. */ }
+                for (const mode of ['order', 'translate', 'listen', 'write', 'TOEIC', 'Exit Exam', 'daily-TOEIC', 'daily-Exit Exam'])
+                  clearDraft('round:demo:' + mode);
+                for (const kind of ['placement', 'mock']) clearDraft('assessment:' + kind);
+                catalog.forEach((_, i) => clearDraft('practice:' + i));
                 save(empty());
                 update(initial());
                 back();
