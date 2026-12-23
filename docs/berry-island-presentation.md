@@ -24,7 +24,7 @@
 
 ## 2. เตรียมเครื่องก่อนพรีเซนต์
 
-1. เปิด PowerShell ในโฟลเดอร์โครงการที่ติดตั้ง dependencies แล้ว ลองเปิด [เว็บในเครื่อง](http://127.0.0.1:3000/) ก่อน ถ้าเปิดได้อยู่แล้วไม่ต้องเปิดเซิร์ฟเวอร์ซ้ำ
+1. เปิด PowerShell ในโฟลเดอร์โครงการที่ติดตั้ง dependencies แล้ว ลองเปิด เว็บในเครื่อง <http://127.0.0.1:3000/> ก่อน ถ้าเปิดได้อยู่แล้วไม่ต้องเปิดเซิร์ฟเวอร์ซ้ำ
 2. ถ้าเว็บยังไม่ทำงาน ให้รันคำสั่งด้านล่างจากรากโครงการ แล้วใช้ URL ที่ Next.js แสดงในเทอร์มินัล เปิดหน้าต่างคำสั่งค้างไว้ตลอดเดโม
 
 ```powershell
@@ -32,7 +32,7 @@ npm.cmd run dev -- --hostname 127.0.0.1
 ```
 
 3. ใช้หน้าต่าง Chrome ไม่ระบุตัวตนใหม่สำหรับรอบนำเสนอ เพื่อเริ่มด้วยข้อมูลว่างโดยไม่ลบงานเดิม ถ้าใช้รอบซ้อมอยู่ให้ปิดหน้าต่างไม่ระบุตัวตนทั้งหมดก่อนเริ่มรอบใหม่
-4. เตรียมทางลัด [Demo Unit 01](http://127.0.0.1:3000/#unit01) และ [วัดระดับ](http://127.0.0.1:3000/#placement) ถ้าพอร์ตเปลี่ยนให้แก้เฉพาะพอร์ต หลีกเลี่ยงการเปิดไฟล์ค่าลับหรือบัญชีส่วนตัวบนจอโปรเจกเตอร์
+4. เตรียมทางลัด Demo Unit 01 <http://127.0.0.1:3000/#unit01> และ วัดระดับ <http://127.0.0.1:3000/#placement> ถ้าพอร์ตเปลี่ยนให้แก้เฉพาะพอร์ต หลีกเลี่ยงการเปิดไฟล์ค่าลับหรือบัญชีส่วนตัวบนจอโปรเจกเตอร์
 5. ลองลำโพง เสียงอ่าน และไมโครโฟนก่อนเรียน ถ้าเสียงไม่พร้อมให้เดโมการพลิกบัตรหรือเรียงประโยคแทน ถ้าไม่เห็นแถบทวนบนหน้าแรกในวันแรกเป็นเรื่องปกติ เพราะยังไม่มีคำถึงกำหนด
 6. ตัวเลข 7/8 ในโพยสมมติว่าใช้ชุดใหม่และกดตามลำดับ ถ้าใช้ข้อมูลเดิมให้พูดตามผลที่เห็นจริง ปุ่ม **ฝึกต่อ** จะปรากฏเมื่อเปิดแบบฝึกเดิมที่มีร่างค้างอยู่ในแท็บนั้น
 
@@ -91,9 +91,9 @@ npm.cmd run dev -- --hostname 127.0.0.1
 
 ### หน้าทดลองสำหรับทีมพัฒนา
 
-- [/playground](http://127.0.0.1:3000/playground) เปิดตัวอย่างแผนที่จาก [playground/page.tsx](../frontend/src/app/playground/page.tsx) สำหรับพรีเซนต์ให้ใช้ Demo Login เพื่อได้เส้นทางแบบฝึกครบกว่า
-- [/playground/components](http://127.0.0.1:3000/playground/components) ทดสอบปุ่ม ฟอร์ม หน้าต่าง และสถานะ UI จาก [components/page.tsx](../frontend/src/app/playground/components/page.tsx) และ [ชุด UI กลาง](../frontend/src/components/ui/index.tsx)
-- [/playground/roots](http://127.0.0.1:3000/playground/roots) ทดลองค้นคำและสำรวจต้นไม้รากศัพท์จาก [roots/page.tsx](../frontend/src/app/playground/roots/page.tsx) ใช้ข้อมูลตัวอย่าง อ่านรายละเอียดใน [แผน Root Word Universe V2](root-word-universe-v2.md)
+- /playground <http://127.0.0.1:3000/playground> เปิดตัวอย่างแผนที่จาก [playground/page.tsx](../frontend/src/app/playground/page.tsx) สำหรับพรีเซนต์ให้ใช้ Demo Login เพื่อได้เส้นทางแบบฝึกครบกว่า
+- /playground/components <http://127.0.0.1:3000/playground/components> ทดสอบปุ่ม ฟอร์ม หน้าต่าง และสถานะ UI จาก [components/page.tsx](../frontend/src/app/playground/components/page.tsx) และ [ชุด UI กลาง](../frontend/src/components/ui/index.tsx)
+- /playground/roots <http://127.0.0.1:3000/playground/roots> ทดลองค้นคำและสำรวจต้นไม้รากศัพท์จาก [roots/page.tsx](../frontend/src/app/playground/roots/page.tsx) ใช้ข้อมูลตัวอย่าง อ่านรายละเอียดใน [แผน Root Word Universe V2](root-word-universe-v2.md)
 
 ## 4. ถ้าอาจารย์ขอให้เปิดโค้ด
 
