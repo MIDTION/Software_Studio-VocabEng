@@ -5,6 +5,8 @@ import { ActivityPage, type Destination } from './activity-page';
 import { DemoExams, ExamCenter } from './exam-center';
 import { LearningNav } from './learning-nav';
 import { IslandHome } from './island-home';
+import { UnitDaily } from './unit-daily-panel';
+import { storageKey as dailyKey } from './unit-daily';
 import { useStudyPlan } from './study-plan';
 import { Practice } from './practice';
 import type { Filter } from './smart-review';
@@ -27,6 +29,7 @@ const nodes = [
 
 export function LearningMap({ demo = false, entry = 'map' }: { demo?: boolean; entry?: Screen }) {
   const [results, setResults] = useState<Results>(empty);
+  const [resetCount, resetHome] = useState(0);
   const plan = useStudyPlan();
 
   function review(skill: Filter = 'all') {
@@ -167,7 +170,7 @@ export function LearningMap({ demo = false, entry = 'map' }: { demo?: boolean; e
         />
       ) : (
         <main className={styles.main}>
-          {view === 'map' && <IslandHome
+          {view === 'map' && <IslandHome key={resetCount}
             skills={demoSkills(results)}
             review={review}
             lesson={current.title}
@@ -187,6 +190,7 @@ export function LearningMap({ demo = false, entry = 'map' }: { demo?: boolean; e
               UNIT 01 <span>/</span> Campus life
             </p>
           </div>
+          <UnitDaily key={'daily-'+resetCount} />
           <section className={styles.map} aria-label="แผนที่บทเรียน">
             {nodes.map((node, i) => {
               const done = demo ? !!results[i] : i < completed;
@@ -270,6 +274,9 @@ export function LearningMap({ demo = false, entry = 'map' }: { demo?: boolean; e
               className={styles.cta}
               onClick={() => {
                 plan?.clear();
+                try { localStorage.removeItem(dailyKey('demo')); } catch { /* Storage disabled. */ }
+                try { localStorage.removeItem('berry:trail:v1:demo'); } catch { /* Storage disabled. */ }
+                resetHome(count => count + 1);
                 try { localStorage.removeItem('berry:reviews:v1:demo'); } catch { /* Storage disabled. */ }
                 for (const mode of ['order', 'translate', 'listen', 'write', 'TOEIC', 'Exit Exam', 'daily-TOEIC', 'daily-Exit Exam'])
                   clearDraft('round:demo:' + mode);
