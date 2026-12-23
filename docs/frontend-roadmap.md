@@ -2,6 +2,13 @@
 
 ## Berry Island · แผน 7 ช่วง
 
+### 24 ธันวาคม 2026 · แก้เสียง Flashcards และหน้าหลักบัญชี
+
+- [x] dev · live.tsx เอาแถบสรุปบัญชีออก คงผลเดิมในแท็บและหน้าผลเรียน ปรับคู่มือ berry-island-presentation.md ให้ตรงกับหน้าจอ
+- [x] exam-flashcards.tsx ใช้ไฟล์ WAV ภาษาอังกฤษ 100 คำใน public/pronunciation จากเสียง Microsoft Zira และใช้ Speech Synthesis เมื่อโหลดไฟล์ไม่สำเร็จ กดซ้ำเริ่มใหม่และหยุดเมื่อเปลี่ยนบัตร
+- [x] Build แยกและ Playwright Chrome 15/15 ผ่าน รวม flashcard-audio.spec.ts ตรวจสัญญาณครบ 100 ไฟล์ เล่นและฟังซ้ำทั้งสองชุดที่ 320/1280px โดยปิด Speech Synthesis, round.spec.ts ตรวจกรณีไฟล์เสีย และ sql-learning.spec.ts ตรวจว่าไม่มีแถบหลังล็อกอินจำลองด้วย SQL ในเครื่อง
+- [ ] ตรวจ Vercel หลังรวมและลองฟังบนมือถือจริง ยังไม่ได้ทดสอบ Safari หรือบัญชีจริง ไม่ได้แก้ Backend หรือฐานข้อมูล
+
 ### 24 ธันวาคม 2026 · เตรียมรวมรุ่นสาธิตผ่าน dev เข้า main
 
 - [x] อัปเดต [ขอบเขตการรวมงาน](berry-island-7-phases.md) และ [คู่มือพรีเซนต์](berry-island-presentation.md) เพิ่มลิงก์ออนไลน์และวิธีสำรองในเครื่อง ใช้ผลทดสอบ Chrome 12/12 ด้านล่าง

@@ -54,8 +54,8 @@ test('Chrome submits Unit 01 to the team SQL and reloads both units',async ({pag
     await expect(page.getByRole('region',{name:'เส้นทางฝึกภาษา'})).toBeVisible();
     unavailable=false;
     await click('ลองใหม่');
-    await expect(page.getByText('โหลดผลจากบัญชีแล้ว')).toBeVisible();
     await expect(page.getByRole('tab',{name:/UNIT 02.*0\/5/})).toBeVisible();
+    await expect(page.getByText(/โหลดผลจากบัญชีแล้ว|ด่านฝึกและหัวใจเก็บแยก|^บทเรียน \d+\/\d+$/)).toHaveCount(0);
     if(sync){
       const first=page.getByRole('region',{name:'เส้นทางฝึกภาษา'});
       await expect(first).toContainText('ด่านในบัญชี');
