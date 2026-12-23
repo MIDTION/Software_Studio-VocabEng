@@ -81,6 +81,7 @@ test('pronunciation and spaced reviews by local calendar day', async ({page}) =>
   await page.clock.setFixedTime(new Date(2026, 11, 23, 12));
   await open();
   await expect(deck).toContainText('ใหม่ 50 คำ');
+  await page.route('**/pronunciation/deadline.wav',route=>route.abort());
   await deck.click();
   await page.evaluate(() => {
     window.speechSynthesis.speak = u => { document.title = u.lang + ' ' + u.text; };

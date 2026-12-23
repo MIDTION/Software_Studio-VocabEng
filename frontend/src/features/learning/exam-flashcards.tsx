@@ -1,5 +1,5 @@
 import { FlipCard } from './flip-card';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui';
 import { useRound } from './round';
 
@@ -11,25 +11,49 @@ import { useCardReview } from './card-review';
 
 function Pronounce({ word }: { word: string }) {
   const [error, warn] = useState(false);
-  useEffect(() => () => window.speechSynthesis?.cancel(), []);
-  function play() {
+  const player = useRef<HTMLAudioElement>(null);
+  const request = useRef(0);
+  const speech = useRef<SpeechSynthesisUtterance | null>(null);
+  useEffect(() => {
+    const audio = player.current;
+    return () => {
+      request.current++;
+      audio?.pause();
+      if (speech.current) window.speechSynthesis?.cancel();
+    };
+  }, []);
+  async function play() {
+    const audio = player.current;
+    if (!audio) return;
+    const id = ++request.current;
+    warn(false);
+    if (speech.current) window.speechSynthesis?.cancel();
+    try {
+      audio.currentTime = 0;
+      await audio.play();
+      return;
+    } catch {
+      if (id !== request.current) return;
+    }
+    // A missing clip should not prevent practice on devices with an English voice.
     try {
       const voice = new SpeechSynthesisUtterance(word);
+      speech.current = voice;
       voice.lang = 'en-US';
       voice.rate = 0.85;
+      voice.onend = () => { if (id === request.current) speech.current = null; };
       voice.onerror = e => {
-        if (!['canceled', 'interrupted'].includes(e.error)) warn(true);
+        if (id === request.current && !['canceled', 'interrupted'].includes(e.error)) warn(true);
       };
-      warn(false);
-      window.speechSynthesis.cancel();
       window.speechSynthesis.speak(voice);
     } catch { warn(true); }
   }
   return <div>
+    <audio ref={player} preload="auto" src={'/pronunciation/' + word + '.wav'} />
     <button type="button" onClick={play} className="inline-flex min-h-11 items-center gap-1 rounded-full bg-blush px-2 font-bold text-berry-dark">
       <Volume2 size={18} aria-hidden />ฟังเสียงอ่าน
     </button>
-    {error && <p role="status">เล่นเสียงไม่ได้ ลองเปิดเสียงภาษาอังกฤษในอุปกรณ์</p>}
+    {error && <p role="status">เล่นเสียงไม่ได้ ตรวจการเชื่อมต่อและเสียงภาษาอังกฤษในอุปกรณ์</p>}
   </div>;
 }
 

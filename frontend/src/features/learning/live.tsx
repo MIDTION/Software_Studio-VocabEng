@@ -57,11 +57,6 @@ function Overview({ data, open, showHome }: { showHome: boolean; data: LearningO
 
   return (
     <div className={styles.main}>
-      {showHome && <p className="my-3 flex flex-wrap items-center gap-x-3 rounded-2xl bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
-        <b>โหลดผลจากบัญชีแล้ว</b>
-        <span>บทเรียน {data.completed}/{data.total}</span>
-        <span>{process.env.NEXT_PUBLIC_TRAIL_SYNC === 'true' ? 'แต้มด่านแยกจากคะแนนบทเรียน' : 'ด่านฝึกและหัวใจเก็บแยกในเครื่องนี้'}</span>
-      </p>}
       {showHome && <IslandHome
         skills={data.skills}
         review={skill => open(sections[2], skill)}
