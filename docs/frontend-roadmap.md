@@ -4,7 +4,8 @@
 
 - [x] MIDTION อนุมัติให้นำรุ่นสาธิตจาก dev เข้า main ก่อนเริ่มแผน 7 ช่วง แก้ URL ในเครื่อง 6 จุดใน berry-island-presentation.md เป็น Markdown autolink เพื่อให้ตัวตรวจลิงก์แยกออกจากไฟล์ในโครงการ
 - [x] ตรวจในเครื่อง npm test ผ่าน 31/31 รวมชุดทดสอบ Backend และโครงสร้างเอกสาร typecheck และ build ผ่าน ไม่มีการเปลี่ยนฐานข้อมูลหรือ RPC
-- [ ] ตรวจ CI และ Vercel หลังรวมงาน แล้วเปิด Demo Login และลองพลิกบัตรชุดสอบบนเว็บจริง บัญชีจริงและมือถือจริงยังต้องตรวจแยก
+- [x] รวม [PR #9](https://github.com/MIDTION/Software_Studio-VocabEng/pull/9) เข้า main ที่ 84fc4f4 แล้ว GitHub Actions ผ่านทั้ง dev, PR และ main และ Vercel รายงาน success ตรวจ Chrome ผ่าน [เว็บจริง](https://vocabeng-eight.vercel.app/) ทั้งปุ่ม Demo Login และ [เดโมตรง](https://vocabeng-eight.vercel.app/#unit01) พลิกบัตร TOEIC จาก deadline ไป reschedule และผลเรียน 1/100 ผ่าน ตรวจเส้นทางเดียวกันในเครื่องผ่าน พบการโหลดเว็บจริงหมดเวลาบางรอบ รอบที่ผ่านใช้ Chrome ปิด QUIC ยังไม่ยืนยันสาเหตุ
+- [ ] ก่อนนำเสนอเปิดเดโมล่วงหน้า เตรียม localhost เป็นทางสำรอง ยังไม่ได้ทดสอบบัญชีจริง Backend ที่เผยแพร่หรือมือถือจริง งานพัฒนาถัดไปยังพักก่อน Phase 1
 
 ## พักงาน 23 ธันวาคม 2026 · ก่อนเริ่ม Phase 1 ของแผนทั้งเว็บ
 
