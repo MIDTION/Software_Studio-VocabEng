@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Brand } from '@/components/brand';
 import { Button, Input, Modal } from '@/components/ui';
 import { LearningMap } from '@/features/learning/learning-map';
+import { StudyPlanProvider } from '@/features/learning/study-plan';
 import { LiveLearning } from '@/features/learning/live';
 import { getBrowserClient } from '@/lib/supabase/client';
 import type { User } from '@supabase/supabase-js';
@@ -101,7 +102,9 @@ export default function Home() {
   if (user) return <>
     <meta name="robots" content="noindex, nofollow, nosnippet" />
     {error && <p role="alert">{error}</p>}
-    <LiveLearning key={user.id} email={user.email ?? ''} logout={() => authenticate()} />
+    <StudyPlanProvider key={user.id} scope={user.id}>
+      <LiveLearning userId={user.id} email={user.email ?? ''} logout={() => authenticate()} />
+    </StudyPlanProvider>
   </>;
   if (preview)
     return (
@@ -112,7 +115,9 @@ export default function Home() {
             กลับหน้าเข้าสู่ระบบ
           </Button>
         </div>
-        <LearningMap key={preview} demo entry={preview} />
+        <StudyPlanProvider scope="demo">
+          <LearningMap key={preview} demo entry={preview} />
+        </StudyPlanProvider>
       </>
     );
   return (
@@ -122,11 +127,11 @@ export default function Home() {
       </header>
       <main className="mx-auto grid max-w-[1280px] px-4 pb-8 md:grid-cols-2 md:px-8">
         <section className="flex flex-col items-center rounded-[36px] bg-blush px-3 py-5 text-center md:min-h-[760px] md:pt-[84px]">
-          <p className="font-bold text-berry-dark">EXIT EXAM　/　ENGLISH</p>
+          <p className="font-bold text-berry-dark">EXIT EXAM　/　TOEIC</p>
           <h2 className="mt-2 text-xl font-bold md:mt-5 md:text-3xl lg:text-[38px] lg:leading-14">
-            วันละนิด พิชิต Exit Exam
+            ฝึกภาษาอังกฤษกับ Berry
           </h2>
-          <p className="mt-3 text-muted md:text-xl">ฝึกไวยากรณ์และการฟังกับเบอร์รี</p>
+          <p className="mt-3 text-muted md:text-xl">เลือกเป้าหมายสอบ แล้วเริ่มฝึกวันละ 5 นาที</p>
           <div className="relative mt-4 flex aspect-square w-24 max-w-full flex-col items-center justify-center gap-6 rounded-full bg-[#ffd1dd] md:mt-[53px] md:w-[422px]">
             <span aria-hidden className="absolute top-[5%] -left-3 text-3xl text-berry md:text-6xl">
               ✦

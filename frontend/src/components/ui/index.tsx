@@ -81,8 +81,8 @@ export function Modal({ title, open, onClose, children }: { title: string; open:
     if (open) dialog.showModal();
     else dialog.close();
   }, [open]);
-  return <dialog ref={ref} onCancel={onClose} aria-labelledby={uid} className="m-auto w-[min(90vw,26rem)] rounded-panel bg-surface p-6 text-ink shadow-floating backdrop:bg-ink/40">
-    <div className="mb-4 flex items-center justify-between">
+  return <dialog ref={ref} onCancel={onClose} aria-labelledby={uid} className="m-auto max-h-[92dvh] w-[min(92vw,26rem)] overflow-y-auto overscroll-contain rounded-panel bg-surface px-4 pb-5 text-ink shadow-floating backdrop:bg-ink/40 sm:px-6 sm:pb-6">
+    <div className="sticky top-0 z-10 mb-3 flex items-center justify-between gap-2 bg-surface pt-3 pb-1">
       <h2 id={uid} className="text-xl font-bold">{title}</h2>
       <button aria-label="ปิด" onClick={onClose} className="grid size-11 place-items-center"><X /></button>
     </div>

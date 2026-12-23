@@ -9,7 +9,9 @@ import type {
   LearningOverviewResponse,
   LessonSlug,
 } from '@api/learning';
-import { Badge, Button, Card, ProgressBar } from '@/components/ui';
+import { Badge, Button, Card } from '@/components/ui';
+import type { Filter } from './smart-review';
+import { ProgressSummary } from './progress-summary';
 import { Berry } from './berry';
 import { collection, firstCostume } from './costumes';
 import { learningApi as api } from './rpc';
@@ -32,7 +34,7 @@ export function LiveDashboard({
 }: {
   email: string;
   openLesson: (slug: LessonSlug) => void;
-  openMistakes: () => void;
+  openMistakes: (filter: Filter) => void;
   openExam: () => void;
   back: () => void;
 }) {
@@ -50,6 +52,7 @@ export function LiveDashboard({
             overview={overview}
             openLesson={openLesson}
             openMistakes={openMistakes}
+            openExam={openExam}
           />
         )}
       </Resource>
@@ -70,45 +73,34 @@ function OverviewSection({
   overview,
   openLesson,
   openMistakes,
+  openExam,
 }: {
   email: string;
   overview: LearningOverviewResponse;
   openLesson: (slug: LessonSlug) => void;
-  openMistakes: () => void;
+  openMistakes: (filter: Filter) => void;
+  openExam: () => void;
 }) {
   const level = 1 + Math.floor(overview.xp / 100);
   const next = overview.lessons.find(l => l.slug === overview.nextLesson);
-  const skillList = Object.entries(overview.skills);
   return (
-    <div className="grid gap-6 md:grid-cols-2">
-      <Card className="grid gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <Badge>{overview.xp} EXP</Badge>
-          <Badge>เลเวล {level} · ไม่ใช่ระดับ CEFR</Badge>
-        </div>
-        <h2 className="text-xl font-bold">ความคืบหน้าทุกหน่วยเรียน</h2>
+    <Card className="grid gap-5">
+      <div className="flex flex-wrap items-center gap-2">
+        <Badge>{overview.xp} EXP</Badge>
+        <Badge>เลเวล {level} · ไม่ใช่ระดับ CEFR</Badge>
         <p className="text-sm text-muted break-all">{email || 'ผู้เรียน'}</p>
-        <ProgressBar label="บทเรียนที่จบแล้ว" value={overview.completed} max={overview.total} />
-        <Button onClick={() => (next ? openLesson(next.slug) : openMistakes())}>
-          {next ? `เรียนต่อ: ${next.title}` : 'ทบทวนข้อผิดพลาด'}
-        </Button>
-      </Card>
-
-      <Card className="grid gap-4">
-        <h2 className="text-xl font-bold">ความแม่นยำรายทักษะ (FR-07)</h2>
-        {!skillList.length && <p className="text-muted">ยังไม่ได้ฝึก</p>}
-        {skillList.map(([skill, score]) =>
-          score.total === 0 ? (
-            <div key={skill} className="flex items-center justify-between rounded-control border border-line px-4 py-3">
-              <span className="font-bold capitalize">{skill}</span>
-              <span className="text-sm text-muted">ยังไม่ได้ฝึก</span>
-            </div>
-          ) : (
-            <ProgressBar key={skill} label={skill} value={score.correct} max={score.total} />
-          ),
-        )}
-      </Card>
-    </div>
+      </div>
+      <ProgressSummary
+        completed={overview.completed}
+        total={overview.total}
+        skills={Object.entries(overview.skills).map(([name, score]) => ({
+          name: name[0].toUpperCase() + name.slice(1), ...score,
+        }))}
+        next={next && { title: next.title, start: () => openLesson(next.slug) }}
+        review={openMistakes}
+        exam={openExam}
+      />
+    </Card>
   );
 }
 

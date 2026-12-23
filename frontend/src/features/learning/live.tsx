@@ -1,12 +1,17 @@
 'use client';
 
+import { useLearningHistory } from './learning-session';
 import Image from 'next/image';
-import { Berry } from './berry';
+import { ActivityPage, type Destination } from './activity-page';
+import { ExamCenter } from './exam-center';
+import { LearningNav } from './learning-nav';
+import { IslandHome } from './island-home';
 import { useEffect, useState } from 'react';
 import type { ExamSlug, LessonSlug, LearningOverviewResponse, UnitSummary } from '@api/learning';
 import { Brand } from '@/components/brand';
 import { Badge, Button, Card, ProgressBar } from '@/components/ui';
 import { learningApi as api } from './rpc';
+import { SmartReview, loadReview, type Filter } from './smart-review';
 import { LiveDashboard } from './live-dashboard';
 import { Exercise } from './live-exercise';
 import { StudyGuide } from './study-guide';
@@ -15,7 +20,7 @@ import { Resource } from './resource';
 import styles from './map.module.css';
 
 const sections = ['Berry Island', 'คู่มือไวยากรณ์', 'ทบทวนข้อผิดพลาด', 'รากศัพท์', 'Advanced Exam'] as const;
-type Page = typeof sections[number] | 'Dashboard' | { lesson: LessonSlug } | { exam: ExamSlug };
+type Page = Destination | typeof sections[number] | 'Dashboard' | { lesson: LessonSlug } | { exam: ExamSlug };
 
 function getUnits(data: LearningOverviewResponse): UnitSummary[] {
   if (data.units?.length) return data.units;
@@ -39,7 +44,7 @@ function getUnits(data: LearningOverviewResponse): UnitSummary[] {
     }));
 }
 
-function Overview({ data, open }: { data: LearningOverviewResponse; open: (page: Page) => void }) {
+function Overview({ data, open, showHome }: { showHome: boolean; data: LearningOverviewResponse; open: (page: Page, skill?: Filter) => void }) {
   const units = getUnits(data);
   const next = data.lessons.find(item => item.slug === data.nextLesson);
   const initialUnit = next?.unit ?? units[0]?.unit ?? 1;
@@ -50,9 +55,22 @@ function Overview({ data, open }: { data: LearningOverviewResponse; open: (page:
 
   return (
     <div className={styles.main}>
+      {showHome && <IslandHome
+        skills={data.skills}
+        review={skill => open(sections[2], skill)}
+        lesson={next?.title ?? ''}
+        completed={data.completed}
+        total={data.total}
+        start={() => open(next ? { lesson: next.slug } : sections[4])}
+        links={[
+          ['ไวยากรณ์', 'เปิดกฎและตัวอย่างก่อนทำโจทย์', () => open(sections[1])],
+          ['รากศัพท์', 'สำรวจคำที่มีรากเดียวกัน', () => open(sections[3])],
+          ['เลือกชุดสอบ', 'เปิดห้องสอบและดูผลสอบที่ผ่านมา', () => open(sections[4])],
+        ]}
+      />}
       <div className={styles.mainTop}>
         <div className={styles.heading}>
-          <h1>{activeUnit?.title ?? 'Berry Island'}</h1>
+          {showHome ? <h2 id="lessons" tabIndex={-1}>แผนที่บทเรียน</h2> : <h1>แผนที่บทเรียน</h1>}
           <p>
             UNIT {String(activeUnit?.unit ?? 1).padStart(2, '0')} · {activeUnit?.subtitle ?? 'Campus life'}
           </p>
@@ -88,11 +106,6 @@ function Overview({ data, open }: { data: LearningOverviewResponse; open: (page:
           className={useIslandMap ? styles.map : 'grid gap-4 sm:grid-cols-2'}
           aria-label={`แผนที่บทเรียน Unit ${activeUnit?.unit ?? 1}`}
         >
-          {useIslandMap && (
-            <div className={styles.bear}>
-              <Berry look={3} />
-            </div>
-          )}
           {unitLessons.map((item, index) => {
             const state = item.completed ? 'done' : item === next ? 'next' : 'new';
             if (useIslandMap) {
@@ -157,9 +170,9 @@ function Overview({ data, open }: { data: LearningOverviewResponse; open: (page:
             <ProgressBar label="บทเรียนทั้งหมด" value={data.completed} max={data.total} />
             <button
               className={styles.cta}
-              onClick={() => open(next ? { lesson: next.slug } : sections[2])}
+              onClick={() => open(next ? { lesson: next.slug } : sections[4])}
             >
-              {next ? 'เริ่มเรียน' : sections[2]}
+              {next ? 'เริ่มเรียน' : 'เลือกชุดทดสอบ'}
             </button>
             <Button variant="secondary" className="min-h-11 py-2 text-sm" onClick={() => open(sections[1])}>
               เปิดคู่มือไวยากรณ์
@@ -192,12 +205,16 @@ async function exams() {
 
 function pageWidthClass(page: Page) {
   if (page === sections[3]) return 'max-w-[1200px]';
-  if (page === sections[1] || page === sections[4] || page === 'Dashboard') return 'max-w-[1040px]';
+  if (page === sections[1] || page === 'Dashboard') return 'max-w-[1040px]';
   return 'max-w-3xl';
 }
 
-export function LiveLearning({ email, logout }: { email: string; logout: () => void }) {
-  const [page, open] = useState<Page>(sections[0]);
+export function LiveLearning({ userId, email, logout }: { userId: string; email: string; logout: () => void }) {
+  const [{ page, filter }, navigate, remember] = useLearningHistory<{ page: Page; filter: Filter }>(
+    userId, { page: sections[0], filter: 'all' });
+  function open(target: Page, skill: Filter = 'all') {
+    navigate({ page: target, filter: skill });
+  }
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [page]);
@@ -209,17 +226,16 @@ export function LiveLearning({ email, logout }: { email: string; logout: () => v
       <header className={styles.top}>
         <div className={styles.bar}>
           <Brand />
-          <nav aria-label="เมนูหลัก">
-            {sections.map(name => (
-              <button
-                key={name}
-                aria-current={page === name ? 'page' : undefined}
-                onClick={() => open(name)}
-              >
-                {name}
-              </button>
-            ))}
-          </nav>
+          <LearningNav
+            active={typeof page === 'object' ? ('exam' in page ? 'exam' : 'practice')
+              : page === sections[0] ? 'home' : page === sections[2] || page === 'training' ? 'practice'
+              : page === sections[4] ? 'exam' : page === 'Dashboard' ? 'progress' : 'learn'}
+            home={() => { back(); window.scrollTo(0, 0); }}
+            learn={() => open('classroom')}
+            practice={() => open('training')}
+            exam={() => open(sections[4])}
+            progress={() => open('Dashboard')}
+          />
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
@@ -243,16 +259,73 @@ export function LiveLearning({ email, logout }: { email: string; logout: () => v
       </header>
 
       <main className="pb-16">
-        {page === sections[0] ? (
-          <Resource load={api.getOverview}>{data => <Overview data={data} open={open} />}</Resource>
+        {page === sections[4] ? (
+          <ExamCenter>
+            <Resource load={exams}>
+              {({ list, history }) => (
+                <div className="grid gap-6">
+                  {!list.length && <p>ยังไม่มีชุดสอบให้เลือก ลองฝึกตามเป้าหมายด้านบนได้เลย</p>}
+                  <div className="grid gap-4 md:grid-cols-2">
+                    {list.map(exam => (
+                      <Card key={exam.slug} className="flex flex-col gap-3 p-5 sm:p-6">
+                        <Badge>
+                          {exam.targetLevel} · {exam.minutes} นาที · {exam.questionCount} ข้อ
+                        </Badge>
+                        <h2 className="text-xl font-bold text-ink">{exam.title}</h2>
+                        <p className="mb-auto text-sm leading-relaxed text-muted">{exam.description}</p>
+                        <div className="pt-2">
+                          <Button onClick={() => open({ exam: exam.slug })}>เริ่มสอบ</Button>
+                        </div>
+                      </Card>
+                    ))}
+                  </div>
+
+                  <Card className="grid gap-3">
+                    <h2 className="text-xl font-bold">ประวัติการสอบ</h2>
+                    {!history.length ? (
+                      <p className="text-sm text-muted">ยังไม่มีผลสอบ</p>
+                    ) : (
+                      <div className="divide-y divide-line">
+                        {history.map(item => (
+                          <div
+                            key={item.requestKey}
+                            className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
+                          >
+                            <b className="text-ink">
+                              {list.find(e => e.slug === item.examSlug)?.title ?? item.examSlug}
+                            </b>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <Badge success>
+                                {item.score}/{item.total}
+                              </Badge>
+                              <Badge>ประมาณการ {item.estimatedCefr}</Badge>
+                              <span className="text-xs text-muted">
+                                {new Date(item.submittedAt).toLocaleString('th-TH')}
+                              </span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </Card>
+                </div>
+              )}
+            </Resource>
+          </ExamCenter>
+        ) : page === 'classroom' || page === 'training' ? (
+          <ActivityPage key={page} page={page} map={() => open('lessons')}
+            grammar={() => open(sections[1])} roots={() => open(sections[3])} review={() => open(sections[2])}
+          />
+        ) : page === sections[0] || page === 'lessons' ? (
+          <Resource load={api.getOverview}>{data => <Overview showHome={page === sections[0]} data={data} open={open} />}</Resource>
         ) : (
           <div className={`mx-auto grid w-[92%] gap-5 pt-7 ${pageWidthClass(page)}`}>
             {typeof page === 'string' && (
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h1 className="text-3xl font-bold tracking-tight text-ink">{page}</h1>
+                <h1 className="text-3xl font-bold tracking-tight text-ink">{page === 'Dashboard' ? 'ผลการเรียน' : page}</h1>
                 {page !== 'Dashboard' && (
-                  <Button variant="plain" className="min-h-9 px-3 py-1 text-sm" onClick={back}>
-                    ← กลับแผนที่เรียน
+                  <Button variant="plain" className="min-h-11 px-3 py-1 text-sm" onClick={() => open('lessons')}>
+                    ← กลับแผนที่บทเรียน
                   </Button>
                 )}
               </div>
@@ -262,96 +335,25 @@ export function LiveLearning({ email, logout }: { email: string; logout: () => v
               <LiveDashboard
                 email={email}
                 openLesson={lesson => open({ lesson })}
-                openMistakes={() => open(sections[2])}
+                openMistakes={skill => open(sections[2], skill)}
                 openExam={() => open(sections[4])}
-                back={back}
+                back={() => open('lessons')}
               />
             )}
 
             {page === sections[1] && <StudyGuide />}
 
             {page === sections[2] && (
-              <Resource load={api.getMistakeReview}>
-                {items =>
-                  items.length ? (
-                    <div className="grid gap-4">
-                      {items.map(item => (
-                        <Card key={item.lesson + item.position} className="grid gap-3">
-                          <Badge>{item.lesson}</Badge>
-                          <h2 className="text-xl font-bold">{item.prompt}</h2>
-                          <p className="text-sm text-muted">
-                            เลือก <b className="text-berry-dark">{item.selectedChoice}</b> · เฉลย{' '}
-                            <b className="text-success">{item.correctChoice}</b>
-                          </p>
-                          <p>{item.explanation}</p>
-                          <div>
-                            <Button onClick={() => open({ lesson: item.lesson })}>ฝึกอีกครั้ง</Button>
-                          </div>
-                        </Card>
-                      ))}
-                    </div>
-                  ) : (
-                    <Card className="text-center text-muted">ยังไม่มีข้อผิดพลาดให้ทบทวน</Card>
-                  )
-                }
+              <Resource load={loadReview}>
+                {rows => <SmartReview rows={rows} initial={filter} empty="ยังไม่มีข้อผิดพลาดให้ทบทวน"
+                  start={lesson => open({ lesson })} />}
               </Resource>
             )}
 
             {page === sections[3] && <Vocabulary />}
 
-            {page === sections[4] && (
-              <Resource load={exams}>
-                {({ list, history }) => (
-                  <div className="grid gap-6">
-                    <div className="grid gap-4 md:grid-cols-2">
-                      {list.map(exam => (
-                        <Card key={exam.slug} className="flex flex-col gap-3 p-5 sm:p-6">
-                          <Badge>
-                            {exam.targetLevel} · {exam.minutes} นาที · {exam.questionCount} ข้อ
-                          </Badge>
-                          <h2 className="text-xl font-bold text-ink">{exam.title}</h2>
-                          <p className="mb-auto text-sm leading-relaxed text-muted">{exam.description}</p>
-                          <div className="pt-2">
-                            <Button onClick={() => open({ exam: exam.slug })}>เริ่มสอบ</Button>
-                          </div>
-                        </Card>
-                      ))}
-                    </div>
-
-                    <Card className="grid gap-3">
-                      <h2 className="text-xl font-bold">ประวัติการสอบ</h2>
-                      {!history.length ? (
-                        <p className="text-sm text-muted">ยังไม่มีผลสอบ</p>
-                      ) : (
-                        <div className="divide-y divide-line">
-                          {history.map(item => (
-                            <div
-                              key={item.requestKey}
-                              className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
-                            >
-                              <b className="text-ink">
-                                {list.find(e => e.slug === item.examSlug)?.title ?? item.examSlug}
-                              </b>
-                              <div className="flex flex-wrap items-center gap-2">
-                                <Badge success>
-                                  {item.score}/{item.total}
-                                </Badge>
-                                <Badge>ประมาณการ {item.estimatedCefr}</Badge>
-                                <span className="text-xs text-muted">
-                                  {new Date(item.submittedAt).toLocaleString('th-TH')}
-                                </span>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </Card>
-                  </div>
-                )}
-              </Resource>
-            )}
-
-            {typeof page === 'object' && <Exercise target={page} back={back} />}
+            {typeof page === 'object' && <Exercise key={JSON.stringify(page)} target={page} scope={userId}
+              submitted={() => remember({ page: 'exam' in page ? sections[4] : sections[0], filter: 'all' })} back={'exam' in page ? () => open(sections[4]) : () => open('lessons')} />}
           </div>
         )}
       </main>

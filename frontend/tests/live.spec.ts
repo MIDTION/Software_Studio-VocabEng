@@ -5,6 +5,7 @@ test('authenticated learning, retry, saved words, globe/mindmap, dashboard, clos
   test.skip(process.env.NEXT_PUBLIC_SUPABASE_URL !== 'https://phase-one.supabase.test',
     'Build and run with the isolated Phase 1 test endpoint');
   let completed = false;
+  let hasMistakes = false;
   page.on('pageerror', error => { throw error; });
   let saved = false;
   let coins = 0;
@@ -53,7 +54,10 @@ test('authenticated learning, retry, saved words, globe/mindmap, dashboard, clos
       if (request.method() === 'POST') return send({signedURL:'/object/sign/lesson-audio/campus-calls.wav?token=test'});
       return route.fulfill({path:'backend/fixtures/audio/campus-calls.wav',contentType:'audio/wav'});
     }
-    if (name === 'mistake_review') return send([]);
+    if (name === 'mistake_review') return send(hasMistakes ? [{
+      lesson:lesson.slug, skill:'listening', position:1, prompt:'She ___',
+      selectedChoice:'b', correctChoice:'a', correct:false, explanation:'เลือกตามเสียงที่ได้ยิน',
+    }] : []);
     if (name === 'get_lesson') return send({...lesson, minutes:5, audioPath:'campus-calls.wav',
       questions:[{position:1, prompt:'She ___', choices:['runs','run','ran','running']}]});
     if (name === 'submit_lesson') {
@@ -113,22 +117,59 @@ test('authenticated learning, retry, saved words, globe/mindmap, dashboard, clos
   await expect.poll(() => page.locator('audio').evaluate((audio: HTMLAudioElement) => audio.duration)).toBeGreaterThan(0);
   await page.getByLabel('runs',{exact:true}).check();
   await click('ส่งคำตอบ');
+  await expect(page.getByText(/ยังยืนยันผลไม่ได้/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel('runs',{exact:true})).toBeChecked();
+  expect(submissions).toHaveLength(1);
   await click('ลองส่งอีกครั้ง');
   await expect(page.getByText(/คะแนน 1\/1/)).toBeVisible();
   expect(submissions[0]).toEqual(submissions[1]);
   expect(submissions[0]).toMatchObject({p_answers:['a'],p_lesson:lesson.slug});
   await page.reload();
   await expect(page.getByText('25 EXP')).toBeVisible();
+  await page.setViewportSize({width:320,height:800});
+  await expect(page.getByRole('navigation',{name:'เมนูหลัก'}).getByRole('button')).toHaveCount(5);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.screenshot({path:'test-results/live-home-320.png'});
+  await page.setViewportSize({width:1280,height:880});
   await expect(page.getByRole('tab', { name: /UNIT 02: Grammar & Errors/ })).toBeVisible();
   await page.getByRole('tab', { name: /UNIT 02: Grammar & Errors/ }).click();
   await expect(page.getByRole('button', { name: /Tenses in Action/ })).toBeVisible();
-  await page.getByRole('navigation').getByText('คู่มือไวยากรณ์').click();
+  await click('ห้องเรียน');
+  await click('คู่มือไวยากรณ์');
   await expect(page.getByText('8 Tense ที่ใช้จริง')).toBeVisible();
   await expect(page.getByText('10 จุดที่คนไทยพลาดบ่อย')).toBeVisible();
-  await page.getByRole('navigation').getByText('ทบทวนข้อผิดพลาด').click();
+  await click('← กลับแผนที่บทเรียน');
+  await expect(page.getByRole('heading',{name:'แผนที่บทเรียน',level:1})).toBeInViewport();
+  await click('ฝึกฝน');
+  await click('ทบทวนข้อผิดพลาด');
   await expect(page.getByText('ยังไม่มีข้อผิดพลาดให้ทบทวน')).toBeVisible();
+  hasMistakes = true;
+  await click('ฝึกฝน');
+  await click('ทบทวนข้อผิดพลาด');
+  await click('Listening (1)');
+  await click('ฝึกเฉพาะข้อผิด · 1 ข้อ');
+  await expect(page.getByLabel('เสียงบทเรียน')).toBeVisible();
+  await click('run');
+  await expect(page.getByText('รอบนี้ตอบถูก 0 จาก 1 ข้อ')).toBeVisible();
+  await click('ดูสรุปการฝึก');
+  await expect(page.getByRole('dialog')).toContainText('ยังผิด 1 ข้อ');
+  await click('ฝึกต่ออีก 1 ข้อ');
+  await click('runs');
+  await click('ดูสรุปการฝึก');
+  await expect(page.getByRole('dialog')).toContainText('ตอบถูกในรอบที่ 2');
+  await click('ฝึกข้อที่เลือก · 1 ข้อ');
+  await expect(page.getByLabel('เสียงบทเรียน')).toBeVisible();
+  await click('runs');
+  await click('ดูสรุปการฝึก');
+  await expect(page.getByRole('dialog')).toContainText('ถูกทุกข้อตั้งแต่รอบแรก');
+  await click('กลับสรุปเดิม');
+  await expect(page.getByRole('dialog')).toContainText('ตอบถูกในรอบที่ 2');
+  await click('กลับหน้าทบทวน');
+  expect(submissions).toHaveLength(2);
 
   // TC-09: Root Word list + 3D Globe + Mind Map switching
+  await click('ห้องเรียน');
   await click('รากศัพท์');
   await click('3D Globe');
   await expect(page.locator('[data-globe=true]')).toBeVisible();
@@ -139,16 +180,22 @@ test('authenticated learning, retry, saved words, globe/mindmap, dashboard, clos
   await expect(page.getByText('เลิกบันทึก')).toBeVisible();
 
   // Advanced Exam
-  await click('Advanced Exam');
+  await click('ห้องสอบ');
   await click('เริ่มสอบ');
   await page.getByLabel('quick').check();
   await page.getByLabel('fast').check();
   await click('ส่งคำตอบ');
   await expect(page.getByText(/C1 · 100%/)).toBeVisible();
+  await click('กลับห้องสอบ');
+  await expect(page.getByRole('heading', {name:'ประวัติการสอบ'})).toBeVisible();
 
   // TC-08, TC-10, TC-11: Avatar -> Dashboard, Quests, Closet
   await page.getByRole('button', { name: 'โปรไฟล์และ Dashboard' }).click();
   await expect(page.getByText('เลเวล 1 · ไม่ใช่ระดับ CEFR')).toBeVisible();
+  const summary = page.getByRole('region', {name:'ภาพรวมการเรียน'});
+  await expect(summary.getByText('50%')).toBeVisible();
+  await expect(summary.getByText('100%')).toBeVisible();
+  await expect(summary.getByText('Tenses in Action')).toBeVisible();
   await expect(page.getByText('ยังไม่ได้ฝึก')).toBeVisible();
   await click('รับเหรียญ');
   await expect(page.getByText('รับแล้ววันนี้')).toBeVisible();

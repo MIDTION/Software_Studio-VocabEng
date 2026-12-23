@@ -23,12 +23,20 @@ for (const width of [320, 1280]) {
       ['placement', [1, 2, 1, 3]],
       ['mock', [1, 1, 0, 0]],
     ] as const) {
-      if (mode === 'mock') await click('Mock Exam');
+      if (mode === 'mock') {
+        await click('ห้องสอบ');
+        await click('จำลองการสอบ');
+      }
       for (const [i, choice] of answers.entries()) {
         const group = page.getByRole('group', { name: 'ตัวเลือกข้อสอบ' });
         await expect(group).toBeVisible();
         if (i === 0 || i === 2) await check(page, mode + i);
-        await group.getByRole('button').nth(choice).click();
+        const option = group.getByRole('button').nth(choice);
+        await option.click();
+        if (i === 1) {
+          await page.reload();
+          await expect(option).toHaveAttribute('aria-pressed', 'true');
+        }
         await click(i === 3 ? 'ส่งข้อสอบ' : 'ยืนยันคำตอบ');
       }
       await expect(page.getByText('4 / 4', { exact: true })).toBeVisible();
@@ -54,7 +62,7 @@ for (const width of [320, 1280]) {
     await expect(page.getByRole('dialog').locator('canvas[data-clip=Idle]')).toBeVisible();
     await click('ยืนยันแลกและสวม');
     await expect(page.getByText('200 Coins', { exact: true }).first()).toBeVisible();
-    await click('Profile');
+    await click('โปรไฟล์');
     await click('แก้ไขชื่อ');
     await page.getByLabel('ชื่อที่แสดง').fill('Learner');
     await click('บันทึกชื่อ');
@@ -63,13 +71,14 @@ for (const width of [320, 1280]) {
     await click('ดูอันดับ');
     await expect(page.getByText('Learner · คุณ')).toBeVisible();
     await check(page, 'board');
-    await click('Daily Quests');
+    await click('ภารกิจวันนี้');
     await check(page, 'quests');
     await click('ดู Streak');
     await expect(page.locator('canvas[data-clip=Lonely]')).toBeVisible();
     await check(page, 'freeze');
     await click('ใช้ Streak Freeze · เหลือ 1 สิทธิ์');
     await expect(button(page, 'ใช้สิทธิ์แล้ว · เหลือ 0 สิทธิ์')).toBeDisabled();
+    await click('ห้องเรียน');
     await click('รากศัพท์ 3D');
     await check(page, 'roots');
     const globe = page.locator('.touch-none').filter({has:button(page,'import')});
@@ -105,13 +114,13 @@ for (const width of [320, 1280]) {
       await click('พลิกบัตร');
       await click('จำได้แล้ว');
     }
-    await click('Daily Quests');
+    await click('ภารกิจวันนี้');
     await click('รับ Coins');
     await expect(button(page, 'รับแล้ว')).toBeDisabled();
-    await click('Dashboard');
+    await click('ผลเรียน');
     await check(page, 'dashboard');
     await page.reload();
-    await click('Profile');
+    await click('โปรไฟล์');
     await expect(page.getByText(/210 Coins/)).toBeVisible();
     await expect(page.getByRole('img', { name: /Berry Beats/ })).toBeVisible();
   });
@@ -122,7 +131,7 @@ test('seven costumes preview, purchase and persist', async ({ page }) => {
   await page.setViewportSize({width:375,height:812});
   await page.goto(url);
   await page.getByRole('button', { name: /ผู้เรียนใหม่ · วัดระดับก่อนเรียน$/ }).click();
-  await button(page,'Berry Shop').click();
+  await button(page,'ร้านค้า Berry').click();
   const dialog=page.getByRole('dialog');
   for(const name of ['Peach Bunny','Star Wizard','Puddle Frog','Sugar Chef','Ocean Sailor','Honey Bee','Rose Princess']){
     const card=page.getByText(name,{exact:true}).locator('..');
@@ -136,7 +145,7 @@ test('seven costumes preview, purchase and persist', async ({ page }) => {
   await button(page,'เปิดตู้เสื้อผ้า').click();
   await expect(page.getByText('Rose Princess',{exact:true}).locator('..').getByRole('button')).toBeDisabled();
   await page.reload();
-  await button(page,'Profile').click();
+  await button(page,'โปรไฟล์').click();
   await expect(page.getByRole('img',{name:'Berry · Rose Princess'})).toHaveAttribute('data-renderer','3d');
   await expect(page.getByText(/140 Coins/)).toBeVisible();
 });

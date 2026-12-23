@@ -1,4 +1,5 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useDraft } from './learning-session';
 import type { AdvancedExamDetail, Choice, ExamSlug, LessonDetailResponse, LessonSlug,
   SubmitAdvancedExamResponse, SubmitLessonResponse } from '@api/learning';
 import { Badge, Button, Card } from '@/components/ui';
@@ -11,13 +12,15 @@ type Detail = LessonDetailResponse | AdvancedExamDetail;
 type Receipt = SubmitLessonResponse | SubmitAdvancedExamResponse;
 const letters: Choice[] = ['a', 'b', 'c', 'd'];
 
-export function Exercise({ target, back }: { target: Target; back: () => void }) {
+type Session = { scope: string; submitted: () => void; back: () => void };
+
+export function Exercise({ target, ...session }: Session & { target: Target }) {
   const load = useCallback(async () => 'lesson' in target
     ? api.getLesson(target.lesson) : api.getAdvancedExam(target.exam), [target]);
-  return <Resource load={load}>{detail => <Questions detail={detail} back={back} />}</Resource>;
+  return <Resource load={load}>{detail => <Questions detail={detail} {...session} />}</Resource>;
 }
 
-function Recording({ path }: { path: string }) {
+export function Recording({ path }: { path: string }) {
   const [expired, setExpired] = useState(false);
   const [version, setVersion] = useState(0);
   const load = useCallback(() => api.getLessonAudioUrl(path), [path]);
@@ -29,26 +32,40 @@ function Recording({ path }: { path: string }) {
   </Resource>;
 }
 
-function Questions({ detail, back }: { detail: Detail; back: () => void }) {
-  const [answers, setAnswers] = useState<number[][]>(() => detail.questions.map(() => []));
+function Questions({ detail, back, scope, submitted }: Session & { detail: Detail }) {
+  const active = useRef(false);
+  useEffect(() => {
+    active.current = true;
+    return () => { active.current = false; };
+  }, []);
   const [playing, setPlaying] = useState(false);
-  const [started] = useState(Date.now);
   const [receipt, setReceipt] = useState<Receipt>();
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const request = useRef<{ key: string; seconds: number } | null>(null);
   const questions = detail.questions.map(q => ({
     ...q,
     options: 'choices' in q ? q.choices : q.options,
     count: 'requiredSelections' in q ? q.requiredSelections : 1,
   }));
+  const version = Array.from(JSON.stringify(detail.questions)).reduce(
+    (hash, char) => Math.imul(hash ^ char.charCodeAt(0), 16777619), 0);
+  const [draft, save, clear] = useDraft(
+    [scope, 'skill' in detail ? 'lesson' : 'exam', detail.slug, version].join(':'),
+    { answers: questions.map(() => [] as number[]), started: Date.now(),
+      request: null as { key: string; seconds: number } | null },
+    d => Number.isFinite(d.started) && Array.isArray(d.answers) && d.answers.length === questions.length &&
+      d.answers.every((row, i) => Array.isArray(row) && row.length <= questions[i].count &&
+        row.every(n => Number.isInteger(n) && n >= 0 && n < questions[i].options.length)) &&
+      (!d.request || (typeof d.request.key === 'string' && Number.isInteger(d.request.seconds)))
+  );
+  const { answers, started } = draft;
+  const [failed, setFailed] = useState(!!draft.request);
   const complete = questions.every((q, i) => answers[i].length === q.count);
 
   function choose(i: number, option: number) {
     const current = answers[i];
     const next = questions[i].count === 1 ? [option] : current.includes(option)
       ? current.filter(n => n !== option) : [...current, option].sort((a, b) => a - b);
-    setAnswers(answers.map((old, index) => index === i ? next : old));
+    save({ ...draft, answers: answers.map((old, index) => index === i ? next : old) });
   }
 
   async function submit() {
@@ -57,11 +74,15 @@ function Questions({ detail, back }: { detail: Detail; back: () => void }) {
     setFailed(false);
     try {
       // Keep the exact payload and key for retries after an ambiguous network failure.
-      request.current ??= { key: crypto.randomUUID(), seconds: Math.floor((Date.now() - started) / 1000) };
-      const { key, seconds } = request.current;
+      const request = draft.request ?? { key: crypto.randomUUID(), seconds: Math.floor((Date.now() - started) / 1000) };
+      save({ ...draft, request });
+      const { key, seconds } = request;
       const result = 'skill' in detail
         ? await api.submitLesson(detail.slug, key, answers.map(([index]) => letters[index]))
         : await api.submitAdvancedExam(detail.slug, key, answers, seconds);
+      clear();
+      if (!active.current) return;
+      submitted();
       setReceipt(result);
       window.scrollTo(0, 0);
     } catch {
@@ -116,7 +137,7 @@ function Questions({ detail, back }: { detail: Detail; back: () => void }) {
       </Card>;
     })}
     {failed && <p role="alert">ยังยืนยันผลไม่ได้ ลองส่งคำตอบเดิมอีกครั้ง</p>}
-    {receipt ? <Button onClick={back}>กลับแผนที่บทเรียน</Button> :
+    {receipt ? <Button onClick={back}>{'skill' in detail ? 'กลับแผนที่บทเรียน' : 'กลับห้องสอบ'}</Button> :
       <Button disabled={busy || !complete} onClick={submit}>
         {busy ? 'กำลังส่ง…' : failed ? 'ลองส่งอีกครั้ง' : complete ? 'ส่งคำตอบ' : 'ตอบให้ครบทุกข้อ'}
       </Button>}

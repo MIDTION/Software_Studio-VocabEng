@@ -1,7 +1,9 @@
+import { Berry } from './berry';
+import { FlipCard } from './flip-card';
 import { WordGlobe } from './word-globe';
 import { useState } from 'react';
 import { Button, Card } from '@/components/ui';
-import { Berry } from './berry';
+
 import { today, unique, type Model, type Update, type Go } from './workspace';
 
 import { families } from './demo-families';
@@ -217,14 +219,10 @@ export function Flashcards({ model, update, go, singleWord }: Props & {singleWor
           <p className="text-muted">
             ใบที่ {current + 1} / {cards.length} · จำได้แล้ว {model.known.length} คำ
           </p>
-          <div className="grid items-center gap-6 rounded-panel bg-blush p-6 sm:grid-cols-[2fr_1fr] sm:p-10">
-            <div className="space-y-6">
-              <b className="text-berry">{answer ? 'คำตอบ' : 'WORD FAMILY'}</b>
-              <h2 className="text-3xl font-bold sm:text-5xl">{card[0]}</h2>
-              <p className="text-xl font-bold">{answer ? card[1] : 'ลองนึกความหมายก่อนพลิกบัตร'}</p>
-              <p>{answer ? card[3] : card[2]}</p>
-            </div>
-            <Berry look={model.style} />
+          <div className="grid items-center gap-4 md:grid-cols-[2fr_1fr]">
+            <FlipCard key={card[0]} word={card[0]} meaning={card[1]} hint={card[2]} example={card[3]}
+              label="Word family" flipped={answer} flip={flip} />
+            <div className="hidden md:block"><Berry look={model.style} action={answer ? 'Study' : 'Idle'} /></div>
           </div>
           <div className="flex flex-wrap justify-center gap-4">
             {answer ? (
@@ -234,9 +232,7 @@ export function Flashcards({ model, update, go, singleWord }: Props & {singleWor
                 </Button>
                 <Button onClick={() => mark(true)}>จำได้แล้ว</Button>
               </>
-            ) : (
-              <Button onClick={() => flip(true)}>พลิกบัตร</Button>
-            )}
+            ) : null}
           </div>
         </>
       ) : (
