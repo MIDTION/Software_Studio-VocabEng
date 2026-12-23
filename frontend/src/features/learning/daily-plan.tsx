@@ -113,6 +113,9 @@ export function DailyPlan({ skills }: { skills: Skills }) {
     </div>
     {state.failed && <p role="alert">เก็บแผนในเครื่องไม่ได้ การเปลี่ยนแปลงจะอยู่จนกว่าจะรีเฟรช</p>}
     {plan && <>
+      <p className="text-sm text-berry-dark">
+        <strong>เรียนต่อเนื่อง {state.streak ?? 0} วัน</strong> · จบอย่างน้อยวันละ 1 กิจกรรม
+      </p>
       <div className="grid gap-2 rounded-2xl bg-[#e4f4ef] p-4 text-sm">
         <b>Berry แนะนำจากผลบทเรียน</b>
         <div className="flex flex-wrap gap-x-5 gap-y-1">
@@ -151,7 +154,7 @@ export function DailyPlan({ skills }: { skills: Skills }) {
         <CardRound {...batch} rate={review.mark} back={close} finish={() => state.finish('cards')} />
       </> : playing === 'listen' || playing === 'translate'
         ? <LanguageDrill listen={playing === 'listen'} close={close} />
-        : <MiniTest goal={playing} close={close} finishLabel="กลับแผนวันนี้" />}
+        : <MiniTest daily goal={playing} close={close} finishLabel="กลับแผนวันนี้" />}
     </Modal>}
   </section></>;
 }

@@ -6,6 +6,8 @@ import { ActivityPage, type Destination } from './activity-page';
 import { ExamCenter } from './exam-center';
 import { LearningNav } from './learning-nav';
 import { IslandHome } from './island-home';
+import { UnitDaily } from './unit-daily-panel';
+import { TrailMap } from './trail-map';
 import { useEffect, useState } from 'react';
 import type { ExamSlug, LessonSlug, LearningOverviewResponse, UnitSummary } from '@api/learning';
 import { Brand } from '@/components/brand';
@@ -55,6 +57,11 @@ function Overview({ data, open, showHome }: { showHome: boolean; data: LearningO
 
   return (
     <div className={styles.main}>
+      {showHome && <p className="my-3 flex flex-wrap items-center gap-x-3 rounded-2xl bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+        <b>โหลดผลจากบัญชีแล้ว</b>
+        <span>บทเรียน {data.completed}/{data.total}</span>
+        <span>{process.env.NEXT_PUBLIC_TRAIL_SYNC === 'true' ? 'แต้มด่านแยกจากคะแนนบทเรียน' : 'ด่านฝึกและหัวใจเก็บแยกในเครื่องนี้'}</span>
+      </p>}
       {showHome && <IslandHome
         skills={data.skills}
         review={skill => open(sections[2], skill)}
@@ -101,6 +108,7 @@ function Overview({ data, open, showHome }: { showHome: boolean; data: LearningO
         )}
       </div>
 
+      <UnitDaily key={activeUnit?.unit} unit={activeUnit?.unit} />
       <div className={styles.overviewGrid}>
         <section
           className={useIslandMap ? styles.map : 'grid gap-4 sm:grid-cols-2'}
@@ -317,7 +325,10 @@ export function LiveLearning({ userId, email, logout }: { userId: string; email:
             grammar={() => open(sections[1])} roots={() => open(sections[3])} review={() => open(sections[2])}
           />
         ) : page === sections[0] || page === 'lessons' ? (
-          <Resource load={api.getOverview}>{data => <Overview showHome={page === sections[0]} data={data} open={open} />}</Resource>
+          <Resource load={api.getOverview} fallback={<div className="mx-auto w-[92%] max-w-[960px]">
+            <p>{process.env.NEXT_PUBLIC_TRAIL_SYNC === 'true' ? 'ตรวจการเชื่อมต่อด่านแยกจากบทเรียน' : 'ระหว่างรอเชื่อมต่อ ฝึกด่านในเครื่องต่อได้ คะแนนด่านจะไม่ถูกรวมกับบทเรียนในบัญชี'}</p>
+            <TrailMap />
+          </div>}>{data => <Overview showHome={page === sections[0]} data={data} open={open} />}</Resource>
         ) : (
           <div className={`mx-auto grid w-[92%] gap-5 pt-7 ${pageWidthClass(page)}`}>
             {typeof page === 'string' && (

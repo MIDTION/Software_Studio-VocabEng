@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.use({channel:'chrome'});
 test('recommendations use both lesson scores and preserve the time budget', async ({page}) => {
+  await page.clock.setFixedTime(new Date(2026,11,23,12));
   await page.setViewportSize({width:320,height:820});
   await page.goto((process.env.LOGIN_URL ?? 'http://localhost:3000/') + '#unit01');
   const plan = page.getByRole('region',{name:'แผนเรียนวันนี้'});
@@ -49,9 +50,18 @@ test('recommendations use both lesson scores and preserve the time budget', asyn
   await scores([1,2,0,1,2],[0,1,3,2,0]);
   await expect(plan).toContainText('ทำแล้ว 1 จาก 2');
   await expect(plan).toContainText('เน้น Listening');
+  await expect(plan).toContainText('Grammar · ถูก 5 จาก 5 ข้อ');
+  await expect(plan).toContainText('Listening · ถูก 3 จาก 5 ข้อ');
+  const tomorrow = await page.evaluate(() => Date.now() + 86400000);
+  await page.clock.setFixedTime(new Date(tomorrow));
+  await page.reload();
+  await expect(plan).toContainText('ทำแล้ว 0 จาก 2');
+  await expect(plan).toContainText('Grammar · ถูก 5 จาก 5 ข้อ');
+  await expect(plan).toContainText('Listening · ถูก 3 จาก 5 ข้อ');
 });
 for (const width of [320,1280]) {
   test('daily goals, progress and rollover at ' + width, async ({page}) => {
+    if (width === 320) await page.emulateMedia({reducedMotion:'reduce'});
     await page.setViewportSize({width,height:820});
     await page.clock.setFixedTime(new Date(2026,11,23,12));
     await page.goto((process.env.LOGIN_URL ?? 'http://localhost:3000/') + '#unit01');
@@ -64,16 +74,27 @@ for (const width of [320,1280]) {
     await click('บันทึกแผน');
     await expect(plan).toContainText('ทำแล้ว 0 จาก 1');
     await plan.getByText('เติมประโยคในที่ทำงาน').click();
+    const berry = modal.locator('[data-action]');
+    await expect(berry).toHaveAttribute('data-action','Study');
+    await click('A. care');
+    await expect(berry).toHaveAttribute('data-action','Encourage');
+    await expect(modal.getByRole('status')).not.toContainText('ครบแล้ววันนี้');
     await page.keyboard.press('Escape');
     await expect(plan).toContainText('ทำแล้ว 0 จาก 1');
     for (let i=0; i<2; i++) {
       await plan.getByText('เติมประโยคในที่ทำงาน').click();
       for (const name of ['C. carefully','A. held','D. on','B. since']) {
         await click(name);
-        if (name !== 'B. since') await click('ข้อต่อไป');
+        if (name !== 'B. since') {
+          await expect(berry).toHaveAttribute('data-action','HappyJump');
+          await click('ข้อต่อไป');
+        }
       }
+      await expect(berry).toHaveAttribute('data-action', i ? 'HappyJump' : 'Graduation');
+      await expect(modal.getByText(/ครบแล้ววันนี้/)).toHaveCount(i ? 0 : 1);
       await click('กลับแผนวันนี้');
       await expect(plan).toContainText('ทำแล้ว 1 จาก 1');
+      await expect(plan).toContainText('เรียนต่อเนื่อง 1 วัน');
       await expect(plan.getByRole('status')).toBeVisible();
     }
     await page.reload();
@@ -105,6 +126,21 @@ for (const width of [320,1280]) {
     await page.reload();
     await expect(plan).toContainText('ทำแล้ว 0 จาก 3');
     await expect(plan).toContainText('Exit Exam');
+    await expect(plan).toContainText('เรียนต่อเนื่อง 1 วัน');
+    await plan.getByText('ภาษาอังกฤษในมหาวิทยาลัย').click();
+    await expect(modal).toContainText('If it rains tomorrow');
+    for (const answer of ['B. will hold','C. who','A. little','D. seeing']) {
+      await click(answer);
+      if (answer !== 'D. seeing') await click('ข้อต่อไป');
+    }
+    await click('กลับแผนวันนี้');
+    await page.reload();
+    await expect(plan).toContainText('เรียนต่อเนื่อง 2 วัน');
+    await plan.getByText('ภาษาอังกฤษในมหาวิทยาลัย').click();
+    await expect(modal).toContainText('If it rains tomorrow');
+    await page.clock.setFixedTime(new Date(2026,11,26,12));
+    await page.reload();
+    await expect(plan).toContainText('เรียนต่อเนื่อง 0 วัน');
   });
 }
 
