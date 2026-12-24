@@ -234,8 +234,8 @@ export function TrailMap() {
           <progress className="h-2 w-full accent-rose-600" value={answers.length} max={10} aria-label="ความคืบหน้า" />
           <p className="text-sm font-bold text-berry-dark">{fixing?'แก้ข้อผิดฟรี':'ข้อ '+(index+1)+'/10'} · {q.skill}</p>
           <h3 className="text-xl font-bold">{q.prompt}</h3>
-          {q.audio && <Listen key={index} word={q.audio}/>}
-          {guided && !checked && <details key={index}><summary className="cursor-pointer text-sm underline">ดูคำใบ้</summary>
+          {q.audio && <Listen key={'audio-'+index} word={q.audio}/>}
+          {guided && !checked && <details key={'hint-'+index}><summary className="cursor-pointer text-sm underline">ดูคำใบ้</summary>
             {q.skill === 'Grammar' ? q.note : q.skill === 'Word building' ? 'ลองตัดส่วนหน้าคำออกแล้วเทียบความหมายกับคำเดิม'
               : q.audio ? 'ฟังซ้ำแล้วจับคำสำคัญ หากได้ยินเวลาให้แยกเวลาเดิมกับเวลาใหม่'
               : q.skill === 'Reading' ? 'มองหาคำบอกเวลา เงื่อนไข และคำเชื่อมที่เปลี่ยนความหมาย'
