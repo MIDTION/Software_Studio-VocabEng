@@ -149,7 +149,20 @@ export function TrailMap() {
     if (cost && life.hearts === 0) return;
     save({[goal]: result, ...life, ...(cost ? {hearts: life.hearts - 1, next: life.next || at + interval} : {})});
   }
-  async function advance() {
+  async function checkAnswer() {
+    if (!pick || checked || account.pending) return;
+    if (fixing ? !right : index !== 9) {
+      change({checked:true}, !right && !fixing);
+      return;
+    }
+    // The account API requires a confirmed check before advancing the round.
+    if (cloud && !free) {
+      const receipt = await account.request('check');
+      if (!receipt || receipt.conflict || !receipt.state[goal].checked) return;
+    }
+    await advance(!right && !fixing);
+  }
+  async function advance(cost = false) {
     const nextAnswers = fixing ? answers : [...answers, pick];
     const missed = fixing ? errors.slice(1) : right ? errors : [...errors, index];
     if (nextAnswers.length === 10 && free) {
@@ -166,7 +179,7 @@ export function TrailMap() {
       showScore(nextAnswers.filter((a,i) => a === questions[i].answer).length);
       return;
     }
-    change({answers: nextAnswers, errors: missed, checked: false, pick: ''});
+    change({answers: nextAnswers, errors: missed, checked: false, pick: ''}, cost);
   }
   const notice = cloud ? retry || (account.pending && <p role="status">กำลังซิงก์…</p>) :
     failed && <p role="alert">เซฟในเครื่องไม่ได้ อย่าเพิ่งปิดหน้านี้</p>;
@@ -218,7 +231,7 @@ export function TrailMap() {
         <Button variant="secondary" onClick={() => play(false)}>พักไว้ก่อน</Button>
       </div>
     </Modal>}
-    {open && summary === undefined && <Modal open title={(free?'ทวนฟรี':'ด่าน')+' '+(stage+1)+(stage%10===9?' · สอบท้ายระดับ':'')} onClose={() => play(false)}>
+    {open && summary === undefined && <Modal key={fixing?'fix-'+index:finished?'result':'questions'} open title={(free?'ทวนฟรี':'ด่าน')+' '+(stage+1)+(stage%10===9?' · สอบท้ายระดับ':'')} onClose={() => play(false)}>
       <div className="grid gap-4">
         {notice}
         {free ? <p>ไม่เสียหัวใจ · ไม่เพิ่มแต้ม</p> : life}
@@ -228,11 +241,15 @@ export function TrailMap() {
           <Button onClick={() => start(stage)}>ทวนฟรี</Button>
         </> : finished ? <>
           <b>ตอบถูก {score}/10 ข้อ</b>
+          {!free && <p>ต้องตอบถูกอย่างน้อย 8 ข้อเพื่อผ่านด่าน ลองทบทวนข้อที่พลาดแล้วเล่นอีกครั้ง</p>}
           {errors.map(i => <p key={i}>{questions[i].note}</p>)}
           <Button onClick={() => free ? play(false) : change({...fresh(), passed: current.passed})}>{free?'จบการทวน':'ลองอีกครั้ง'}</Button>
         </> : <>
           <progress className="h-2 w-full accent-rose-600" value={answers.length} max={10} aria-label="ความคืบหน้า" />
-          <p className="text-sm font-bold text-berry-dark">{fixing?'แก้ข้อผิดฟรี':'ข้อ '+(index+1)+'/10'} · {q.skill}</p>
+          {fixing && <p role="status" className="rounded-xl bg-blush p-3">
+            ตอบถูก {score}/10 · แก้ข้อผิดฟรีอีก {errors.length} ข้อเพื่อผ่านด่าน
+          </p>}
+          <p className="text-sm font-bold text-berry-dark">{fixing?'ทวนข้อ '+(index+1):'ข้อ '+(index+1)+'/10'} · {q.skill}</p>
           <h3 className="text-xl font-bold">{q.prompt}</h3>
           {q.audio && <Listen key={'audio-'+index} word={q.audio}/>}
           {guided && !checked && <details key={'hint-'+index}><summary className="cursor-pointer text-sm underline">ดูคำใบ้</summary>
@@ -246,9 +263,9 @@ export function TrailMap() {
               (checked && value===q.answer?'border-emerald-600 bg-emerald-50':pick===value?'border-berry bg-blush':'border-line enabled:hover:bg-blush')}
             onClick={() => change({pick:value})}>{value}</button>)}
           {checked && <div role="status"><b>{right?'ถูกต้อง':'เฉลย · '+q.answer}</b><p>{q.note}</p></div>}
-          {!checked ? <Button disabled={!pick || account.pending} onClick={() => change({checked:true}, !right && !fixing)}>ตรวจคำตอบ</Button>
+          {!checked ? <Button disabled={!pick || account.pending} onClick={checkAnswer}>ตรวจคำตอบ</Button>
           : fixing && !right ? <Button onClick={() => change({pick:'',checked:false})}>แก้อีกครั้ง</Button>
-          : <Button disabled={account.pending} onClick={advance}>{fixing || index===9?'สรุปผล':'ข้อต่อไป'}</Button>}
+          : <Button disabled={account.pending} onClick={()=>advance()}>{fixing || index===9?'สรุปผล':'ข้อต่อไป'}</Button>}
         </>}
       </div>
     </Modal>}

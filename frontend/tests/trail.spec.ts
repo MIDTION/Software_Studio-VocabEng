@@ -1,6 +1,55 @@
 import { expect, test } from '@playwright/test';
 import { lesson, recover, interval } from '../src/features/learning/trail';
 test.use({channel:'chrome'});
+for(const wrongLast of [false,true]) test('check ends stage 1 directly, wrong last = '+wrongLast,async({page})=>{
+  await page.setViewportSize({width:320,height:600});
+  await page.goto((process.env.LOGIN_URL ?? 'http://localhost:3000/')+'#unit01');
+  await page.getByLabel('ด่าน 1 เริ่ม',{exact:true}).click();
+  const dialog=page.getByRole('dialog');
+  const click=(name:string)=>dialog.getByRole('button',{name,exact:true}).click();
+  const qs=lesson('Exit Exam',0,true);
+  for(const [i,q] of qs.entries()){
+    await click(wrongLast && i===9?q.options.find(a=>a!==q.answer)!:q.answer);
+    await click('ตรวจคำตอบ');
+    if(i<9) await click('ข้อต่อไป');
+  }
+  if(wrongLast){
+    await expect(dialog).toContainText('แก้ข้อผิดฟรี');
+    await expect(dialog).toContainText('4/5');
+    await click(qs[9].answer);
+    await click('ตรวจคำตอบ');
+  }
+  await expect(dialog).toContainText((wrongLast?9:10)+'/10 · +20 EXP',{timeout:2000});
+  await click('ไปด่านถัดไป');
+  await expect(dialog).toContainText('ด่าน 2');
+});
+test('insufficient score allows retry and an old checked answer can still advance',async({page})=>{
+  await page.goto((process.env.LOGIN_URL ?? 'http://localhost:3000/')+'#unit01');
+  const map=page.getByRole('region',{name:'เส้นทางฝึกภาษา'});
+  const dialog=page.getByRole('dialog');
+  const click=(name:string)=>dialog.getByRole('button',{name,exact:true}).click();
+  const qs=lesson('Exit Exam',0,true);
+  const save=async(failed:boolean)=>{
+    const answers=qs.slice(0,9).map((q,i)=>failed && i<3?q.options.find(a=>a!==q.answer)!:q.answer);
+    await page.evaluate(({answers,failed,pick})=>{
+      const run={version:3,passed:0,answers,pick,checked:!failed,errors:failed?[0,1,2]:[]};
+      localStorage.setItem('berry:trail:v1:demo',JSON.stringify({
+        goal:'Exit Exam',guided:true,hearts:failed?2:5,next:failed?Date.now()+18000000:0,
+        'Exit Exam':run,TOEIC:{...run,answers:[],errors:[],checked:false,pick:''},
+      }));
+    },{answers,failed,pick:qs[9].answer});
+    await page.reload();
+    await map.getByText('เล่นต่อ ด่าน 1',{exact:false}).click();
+  };
+  await save(true);
+  await click('ตรวจคำตอบ');
+  await expect(dialog).toContainText('ตอบถูก 7/10 ข้อ');
+  await click('ลองอีกครั้ง');
+  await expect(dialog).toContainText('ข้อ 1/10');
+  await save(false);
+  await click('สรุปผล');
+  await expect(dialog).toContainText('10/10 · +20 EXP');
+});
 test('guided listening keeps hints and audio separate between questions',async({page})=>{
   const warnings:string[]=[];
   page.on('console',msg=>{
@@ -81,7 +130,7 @@ for(const width of [320,1280]) test('resume and unlock second level '+width, asy
     await click(width===320 && i<2 ? q.options.find(a=>a!==q.answer)! : q.answer);
     await click('ตรวจคำตอบ');
     expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
-    await click(i===9?'สรุปผล':'ข้อต่อไป');
+    if(i<9) await click('ข้อต่อไป');
   }
   if(width===320) {
     for(const q of lesson('Exit Exam',9,false).slice(0,2)){
@@ -89,7 +138,6 @@ for(const width of [320,1280]) test('resume and unlock second level '+width, asy
       await expect(dialog).toContainText('3/5');
       await click(q.answer);
       await click('ตรวจคำตอบ');
-      await click('สรุปผล');
     }
     await expect(dialog).toContainText('8/10');
   }
