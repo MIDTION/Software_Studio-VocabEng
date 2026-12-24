@@ -1,5 +1,7 @@
 # Berry Island — คู่มือพรีเซนต์ VocabEng
 
+**โพยวันนี้ 24 ธันวาคม 2026** เปิด [เฉลยครบ 9 บท พร้อมเหตุผลและบทฟัง](berry-island-daily-answers.md) บนจอส่วนตัว หรือดูโพยย่อในหัวข้อ 1
+
 **นำเสนอ 25 ธันวาคม 2026 · 5 นาที · อัปเดต 24 ธันวาคม 2026** คู่มือนี้อ้างอิงรุ่นแผนที่เดียว ก่อนสาธิตให้ตรวจว่าเว็บออนไลน์แสดงรุ่นเดียวกับในเครื่อง
 
 **เปิดก่อนขึ้นจอ** ใช้ <http://127.0.0.1:3001/> ในโปรไฟล์แยก กด **Demo Login → ดูแผนที่บทเรียน** ตรวจว่ามีแท็บ UNIT 01 และ UNIT 02 และกดด่านบนเกาะแล้วเห็นข้อ 1/10 หากเปิดไม่ได้ ดูหัวข้อ 2
@@ -41,6 +43,45 @@
 | 4:35–5:00 | กลับหน้าหลัก → ดูแผนที่บทเรียน → UNIT 02 → Past and future แล้วเปิดผลเรียน | “ที่เกาะนี้เราได้โจทย์ใหม่ทุกวันครับ แต่ละด่านมีสิบข้อ กราฟใช้คะแนนครั้งแรก จึงเล่นซ้ำเพื่อทบทวนได้โดยไม่ทำให้กราฟสูงขึ้นครับ” |
 
 ### โพยสำหรับคนสาธิตเท่านั้น
+
+#### แผนที่บทเรียนวันนี้ · 24 ธันวาคม 2026
+
+ระบบสุ่ม 10 ข้อต่อบทตอนเริ่มเล่นและสลับลำดับแต่ละรอบใหม่ ให้จับคู่จาก **ข้อความโจทย์** เพราะแม้เปิดวันเดียวกัน คนละเครื่องก็อาจได้คนละชุด กด Ctrl+F ในภาคผนวกแล้วค้นวลีที่จำเพาะ เช่น `Jane looks forward` สำหรับข้อฟังให้กด **อ่านแทนเสียง** แล้วเทียบประโยคเต็ม
+
+| ด่าน | ตัวอย่างที่ใช้สังเกต | คำตอบของตัวอย่าง |
+|---|---|---|
+| [01 · Present simple](berry-island-daily-answers.md#lesson-1) | `Mina ___ the report every Friday.` | **writes** |
+| [01 · Campus calls](berry-island-daily-answers.md#lesson-2) | ได้ยิน “let’s meet at the library instead” | **library** |
+| [01 · Past simple](berry-island-daily-answers.md#lesson-3) | `Mina ___ the report yesterday.` | **wrote** |
+| [01 · Short talks](berry-island-daily-answers.md#lesson-4) | ได้ยิน “Please move to the library instead” | **library** |
+| [02 · Tenses in action](berry-island-daily-answers.md#lesson-5) | `Mina is ___ the report right now.` | **writing** |
+| [02 · Past and future](berry-island-daily-answers.md#lesson-6) | `Tomorrow, Mina will ___ the report.` | **write** |
+| [02 · Modals and conditionals](berry-island-daily-answers.md#lesson-7) | `Mina can ___ the report without help.` | **write** |
+| [02 · Clauses and voice](berry-island-daily-answers.md#lesson-8) | `The report was ___ by Mina yesterday.` | **written** |
+| [02 · Common errors](berry-island-daily-answers.md#lesson-9) | `Jane looks forward to ___ the worksheet.` | **printing** |
+
+**ถ้าเลือก Past and future ตามบทสาธิต** ดูคำรอบช่องว่างแล้วเลือกกริยาตามตารางนี้ ครบทั้ง 10 รูปประโยค ลำดับบนจออาจต่างกัน
+
+| คำใบ้ | รูปที่เลือก | ตัวอย่าง |
+|---|---|---|
+| will / are going to / Will + ประธาน / promised to | กริยารูปพื้นฐาน | write, check, choose, copy |
+| was / will be | กริยาเติม -ing | taking, making |
+| will have / had / had already | กริยาช่อง 3 | sent, prepared, printed |
+| last Tuesday | กริยาช่อง 2 | reviewed |
+
+#### บทเรียนหลักเดโม · 5 ข้อต่อบท
+
+ใช้เมื่อเข้าจากปุ่มเริ่มไวยากรณ์หรือเริ่มฝึกฟัง ตรวจจาก [demo.ts](../frontend/src/features/learning/demo.ts) หากเห็นข้อ 1/10 ให้ใช้ตารางแผนที่ด้านบน
+
+| ข้อ | Present simple | Campus calls |
+|---|---|---|
+| 1 | goes | At the library |
+| 2 | study | At 8:15 |
+| 3 | starts | Friday |
+| 4 | eat | Her student card |
+| 5 | has | Get coffee |
+
+#### เส้นทางฝึกภาษา · ด่าน 1
 
 ใช้กับ **KMITL Exit Exam ด่าน 1 รอบใหม่** เลือกตามข้อความ ตัวเลือกอยู่คนละตำแหน่งในแต่ละข้อ
 
