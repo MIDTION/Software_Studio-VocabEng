@@ -1,6 +1,29 @@
 import { expect, test } from '@playwright/test';
 import { lesson, recover, interval } from '../src/features/learning/trail';
 test.use({channel:'chrome'});
+test('guided listening keeps hints and audio separate between questions',async({page})=>{
+  const warnings:string[]=[];
+  page.on('console',msg=>{
+    if(msg.text().includes('same key')) warnings.push(msg.text());
+  });
+  await page.goto((process.env.LOGIN_URL ?? 'http://localhost:3000/')+'#unit01');
+  await page.getByLabel('ด่าน 1 เริ่ม',{exact:true}).click();
+  const dialog=page.getByRole('dialog');
+  const click=(name:string)=>dialog.getByRole('button',{name,exact:true}).click();
+  for(const q of lesson('Exit Exam',0,true).slice(0,7)){
+    await expect(dialog.locator('details')).not.toHaveAttribute('open','');
+    if(q.audio){
+      await dialog.getByText('ดูคำใบ้').click();
+      await click('อ่านแทนเสียง');
+      await click('ฟังเสียง');
+      await expect(dialog).toContainText(q.audio);
+    }
+    await click(q.answer);
+    await click('ตรวจคำตอบ');
+    await click('ข้อต่อไป');
+  }
+  expect(warnings).toEqual([]);
+});
 test('trail bank and heart timer', () => {
   for (const goal of ['Exit Exam','TOEIC'] as const) for (const guided of [true,false]) for(let i=0;i<20;i++) {
     const qs = lesson(goal,i,guided);
