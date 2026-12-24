@@ -134,7 +134,7 @@ test('authenticated learning, retry, saved words, globe/mindmap, dashboard, clos
   await page.setViewportSize({width:1280,height:880});
   await expect(page.getByRole('tab', { name: /UNIT 02: Grammar & Errors/ })).toBeVisible();
   await page.getByRole('tab', { name: /UNIT 02: Grammar & Errors/ }).click();
-  await expect(page.getByRole('button', { name: /Tenses in Action/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Tenses in action/ })).toBeVisible();
   await click('ห้องเรียน');
   await click('คู่มือไวยากรณ์');
   await expect(page.getByText('8 Tense ที่ใช้จริง')).toBeVisible();
@@ -193,7 +193,7 @@ test('authenticated learning, retry, saved words, globe/mindmap, dashboard, clos
   await page.getByRole('button', { name: 'โปรไฟล์และ Dashboard' }).click();
   await expect(page.getByText('เลเวล 1 · ไม่ใช่ระดับ CEFR')).toBeVisible();
   const summary = page.getByRole('region', {name:'ภาพรวมการเรียน'});
-  await expect(summary.getByText('50%')).toBeVisible();
+  await expect(summary.getByText('1 จาก 2 บท')).toBeVisible();
   await expect(summary.getByText('100%')).toBeVisible();
   await expect(summary.getByText('Tenses in Action')).toBeVisible();
   await expect(page.getByText('ยังไม่ได้ฝึก')).toBeVisible();

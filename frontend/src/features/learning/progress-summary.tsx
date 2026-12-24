@@ -1,3 +1,4 @@
+import {UnitDaily} from './unit-daily-panel';
 import { useCardReview } from './card-review';
 import type { Filter } from './smart-review';
 import { ArrowRight, BookOpen, Headphones } from 'lucide-react';
@@ -6,6 +7,7 @@ import { Button, ProgressBar } from '@/components/ui';
 type Skill = { name: string; correct: number; total: number };
 type Action = () => void;
 type Props = {
+  xp: number;
   completed: number;
   total: number;
   skills: Skill[];
@@ -15,8 +17,8 @@ type Props = {
   demo?: boolean;
 };
 
-export function ProgressSummary({ completed, total, skills, next, review, exam, demo }: Props) {
-  const percent = total ? Math.round(completed * 100 / total) : 0;
+export function ProgressSummary({ xp, completed, total, skills, next, review, exam, demo }: Props) {
+
   const missed = skills.filter(s => s.total && s.correct < s.total)
     .sort((a, b) => a.correct / a.total - b.correct / b.total);
   const lowest = missed[0];
@@ -30,18 +32,19 @@ export function ProgressSummary({ completed, total, skills, next, review, exam, 
   const reason = lowest
     ? focus.map(s => s.name + ' ยังพลาด ' + (s.total - s.correct) + ' จาก ' + s.total + ' ข้อ').join(' · ')
     : next ? 'ทำบทนี้แล้วกลับมาดูคะแนนรายทักษะได้ที่นี่'
-      : allDone ? 'เรียนครบทุกบทแล้ว ลองนำสิ่งที่เรียนไปใช้กับโจทย์ชุดใหม่' : 'เริ่มฝึกตามเป้าหมายที่สนใจได้เลย';
+      : allDone ? 'มีผลครบทุกบทหลักแล้ว ลองนำสิ่งที่เรียนไปใช้กับโจทย์ชุดใหม่' : 'เริ่มฝึกตามเป้าหมายที่สนใจได้เลย';
 
   return <section aria-label="ภาพรวมการเรียน" className="grid min-w-0 gap-6">
+    <UnitDaily report />
     <div className="grid items-center gap-5 rounded-3xl bg-[#ffeff1] p-5 sm:grid-cols-[auto_1fr] sm:gap-8 sm:p-7">
       <div className="flex items-center gap-4 sm:flex-col sm:text-center">
         <div className="grid size-20 shrink-0 place-items-center rounded-full sm:size-28"
-          style={{ background: `conic-gradient(#bd2046 ${percent}%, #f3d4db 0)` }}>
+          style={{ background: "#f3d4db" }}>
           <b className="grid size-[83%] place-items-center rounded-full bg-white text-xl text-berry-dark sm:text-2xl">
-            {total ? percent + '%' : '—'}
+            {xp}
           </b>
         </div>
-        <div><b>เรียนจบแล้ว</b><p>{completed} จาก {total} บท</p></div>
+        <div><b>EXP · บทเรียนหลักสะสม</b><p>{completed} จาก {total} บท</p></div>
       </div>
       <div className="grid min-w-0 justify-items-start gap-2">
         <p className="text-sm font-bold text-berry-dark">Berry แนะนำ</p>
@@ -52,7 +55,7 @@ export function ProgressSummary({ completed, total, skills, next, review, exam, 
       </div>
     </div>
     <div>
-      <h2 className="text-xl font-bold">คะแนนรายทักษะ</h2>
+      <h2 className="text-xl font-bold">คะแนนรายทักษะ · บทเรียนหลัก</h2>
       <p className="mt-1 text-sm text-muted">{demo ? 'จำนวนข้อที่ตอบถูกจากการฝึกล่าสุดของแต่ละบท' : 'จำนวนข้อที่ตอบถูกจากผลบทเรียนที่บันทึกไว้'}</p>
     </div>
     <div className="grid gap-4 md:grid-cols-2">
@@ -97,6 +100,6 @@ function VocabularySummary() {
           </div>
         </div>)}
     </div>
-    <p className="text-sm text-muted">นับจากบัตรคำชุดสอบในเบราว์เซอร์นี้ คำที่จำได้อิงจากการประเมินครั้งล่าสุด บัตรเก่าที่ไม่มีผลประเมินจะนับเมื่อฝึกอีกครั้ง</p>
+    <p className="text-sm text-muted">จำนวนคำที่จำได้อิงจากการประเมินตัวเองครั้งล่าสุดของแต่ละคำ</p>
   </section>;
 }

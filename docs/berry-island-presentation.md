@@ -1,10 +1,29 @@
 # Berry Island — คู่มือพรีเซนต์ VocabEng
 
-**นำเสนอ 25 ธันวาคม 2026 · 5 นาที** อัปเดต 24 ธันวาคม สำหรับรุ่นสาธิตจาก dev เข้า main
+**นำเสนอ 25 ธันวาคม 2026 · 5 นาที · อัปเดต 24 ธันวาคม 2026** คู่มือนี้อ้างอิงรุ่นแผนที่เดียว ก่อนสาธิตให้ตรวจว่าเว็บออนไลน์แสดงรุ่นเดียวกับในเครื่อง
 
-**ก่อนขึ้นจอ** เปิด [เว็บออนไลน์](https://vocabeng-eight.vercel.app/) ในโปรไฟล์แยก กด Demo Login แล้วมองหาปุ่ม **ฝึก Unit วันนี้** ถ้ายังเห็นรุ่นเก่าหรือเน็ตช้า ให้ใช้ <http://127.0.0.1:3000/> ตามหัวข้อ 2 เลือกใช้ที่อยู่เดียวตลอดรอบ เพราะคะแนนเดโมไม่ย้ายระหว่างเว็บออนไลน์กับเครื่อง
+**เปิดก่อนขึ้นจอ** ใช้ <http://127.0.0.1:3001/> ในโปรไฟล์แยก กด **Demo Login → ดูแผนที่บทเรียน** ตรวจว่ามีแท็บ UNIT 01 และ UNIT 02 และกดด่านบนเกาะแล้วเห็นข้อ 1/10 หากเปิดไม่ได้ ดูหัวข้อ 2
 
-**ทางลัด** [เดโมออนไลน์](https://vocabeng-eight.vercel.app/#unit01) · [วัดระดับ](https://vocabeng-eight.vercel.app/#placement) · [แผนและข้อจำกัดรุ่นนี้](berry-island-7-phases.md)
+**ทางลัดในเครื่อง** เดโม <http://127.0.0.1:3001/#unit01> · วัดระดับ <http://127.0.0.1:3001/#placement> · [แผนและข้อจำกัด](berry-island-7-phases.md)
+
+## เปิดไฟล์ไหนเมื่ออาจารย์ถามถึงหน้าที่เห็น
+
+กดชื่อไฟล์ในตารางเพื่อเปิดโค้ด หรือใช้ Ctrl+P ใน VS Code แล้วพิมพ์ชื่อไฟล์ โค้ดหน้าจอส่วนใหญ่อยู่ใน `frontend/src/features/learning/` ส่วนหน้าแรกอยู่ใน `frontend/src/app/` หัวข้อ 3 มีรายการกิจกรรมย่อยและหัวข้อ 4 มีลำดับเปิดโค้ดขณะสาธิต
+
+| หน้าที่เห็นหรือปุ่มที่กด | ไฟล์ที่แสดงหน้าจอ | ถ้าจะอธิบายการทำงาน ให้เปิดต่อที่ |
+|---|---|---|
+| เข้าสู่ระบบ สมัครสมาชิก และ Demo Login | [app/page.tsx](../frontend/src/app/page.tsx) ส่งต่อไป [app/home.tsx](../frontend/src/app/home.tsx) | ค้น `StudyPlanProvider` ใน home.tsx เพื่อดูการแยกเดโมและบัญชี |
+| แถบเมนู 5 ปุ่ม | [learning-nav.tsx](../frontend/src/features/learning/learning-nav.tsx) แสดงชื่อและไอคอน | [learning-map.tsx](../frontend/src/features/learning/learning-map.tsx) ใช้ `view` ในเดโม ส่วน [live.tsx](../frontend/src/features/learning/live.tsx) ใช้ `page` ในบัญชี |
+| หน้าหลักและตัวละคร Berry | [island-home.tsx](../frontend/src/features/learning/island-home.tsx) และ [island-home.module.css](../frontend/src/features/learning/island-home.module.css) | [berry.tsx](../frontend/src/features/learning/berry.tsx) เรียกฉากใน [berry-scene.ts](../frontend/src/features/learning/berry-scene.ts) |
+| หน้าหลัก → เส้นทางฝึกภาษา Exit Exam / TOEIC | [trail-map.tsx](../frontend/src/features/learning/trail-map.tsx) ค้น `TrailMap` | [trail.ts](../frontend/src/features/learning/trail.ts) จัดโจทย์และคำนวณหัวใจที่ฟื้นคืน บทอ่านอยู่ใน [trail-stories.ts](../frontend/src/features/learning/trail-stories.ts) และ [trail-reading.ts](../frontend/src/features/learning/trail-reading.ts) |
+| ห้องเรียนและฝึกฝน | [activity-page.tsx](../frontend/src/features/learning/activity-page.tsx) ค้น `ActivityPage` | ค่า `classroom` และ `training` เลือกหน้าที่แสดง ส่วน `playing` เลือกกิจกรรมที่เปิดซ้อน |
+| แผนที่บทเรียน → UNIT 01 หรือ 02 → กดด่าน | [unit-daily-panel.tsx](../frontend/src/features/learning/unit-daily-panel.tsx) ค้น `UnitDaily` และ [map.module.css](../frontend/src/features/learning/map.module.css) ค้น `.node` | [unit-daily.ts](../frontend/src/features/learning/unit-daily.ts) เลือกข้อและกำหนดวันไทย ส่วน [unit-daily-bank.ts](../frontend/src/features/learning/unit-daily-bank.ts) สร้างโจทย์ ตัวเลือก และเฉลย |
+| แบบฝึกบทเรียนหลักและหน้าตรวจคำตอบ | เดโม [practice.tsx](../frontend/src/features/learning/practice.tsx) · บัญชี [live-exercise.tsx](../frontend/src/features/learning/live-exercise.tsx) | เดโมอ่าน [catalog.ts](../frontend/src/features/learning/catalog.ts) และเก็บผลผ่าน [demo.ts](../frontend/src/features/learning/demo.ts) ส่วนบัญชีเรียก [rpc.ts](../frontend/src/features/learning/rpc.ts) |
+| ฝึกฝน → Flashcards คำศัพท์ | [exam-flashcards.tsx](../frontend/src/features/learning/exam-flashcards.tsx) และ [flip-card.tsx](../frontend/src/features/learning/flip-card.tsx) | [exam-vocabulary.ts](../frontend/src/features/learning/exam-vocabulary.ts) ให้ชุดคำศัพท์ ส่วน [card-review.ts](../frontend/src/features/learning/card-review.ts) คำนวณวันทวน |
+| ห้องสอบ | [exam-center.tsx](../frontend/src/features/learning/exam-center.tsx) ค้น `ExamCenter` | เดโมวัดระดับและสอบจำลองใน [exam.tsx](../frontend/src/features/learning/exam.tsx) ส่วนบัญชีเปิดข้อสอบผ่าน [live.tsx](../frontend/src/features/learning/live.tsx) และ [live-exercise.tsx](../frontend/src/features/learning/live-exercise.tsx) |
+| ผลเรียน | เดโม [hub.tsx](../frontend/src/features/learning/hub.tsx) · บัญชี [live-dashboard.tsx](../frontend/src/features/learning/live-dashboard.tsx) ทั้งคู่เรียก [progress-summary.tsx](../frontend/src/features/learning/progress-summary.tsx) | [daily-report.tsx](../frontend/src/features/learning/daily-report.tsx) คำนวณเป้าวันนี้ กราฟ 7/30 วัน และบทแนะนำ ส่วน `VocabularySummary` อยู่ใน [progress-summary.tsx](../frontend/src/features/learning/progress-summary.tsx) |
+
+**จำให้แม่นก่อนพูด** ด่านรายวันบนเกาะเปลี่ยนโจทย์ตอนเที่ยงคืนไทย ส่วนเส้นทาง Exit Exam / TOEIC มีหัวใจและปลดล็อกด่านต่อเนื่อง ขณะที่บทเรียนหลักเก็บผลสะสม เช่น 9/9 บท ตัวเลขทั้งสามส่วนตอบคนละคำถาม
 
 ## 1. โพยพูดหน้าห้อง
 
@@ -19,7 +38,7 @@
 | 2:15–3:25 | ตอบข้อ 2–10 ตามโพย กดฟังข้อ 7 หรือกดอ่านแทนเสียง จากนั้นแก้ข้อ 1 ให้ถูก กดสรุปผล | “ด่านเดียวได้ฝึกทั้งคำศัพท์ การฟัง อ่าน และไวยากรณ์ เกณฑ์คือถูกครั้งแรกอย่างน้อยแปดในสิบแล้วแก้ข้อที่พลาดให้ครบ จึงจะผ่านครับ” |
 | 3:25–4:00 | ชี้คะแนนครั้งแรก 9/10 และ +20 EXP กด **พักไว้ก่อน** ชี้ด่าน 2 ที่เปิดแล้ว | “คะแนนครั้งแรกยังอยู่แม้แก้ถูกแล้ว เราเก็บจุดเรียนต่อให้ ไม่บังคับเริ่มด่านใหม่ทันทีครับ” |
 | 4:00–4:35 | เมนูห้องสอบ → **แหล่งฝึกจากมหาวิทยาลัยและ ETS** | “ห้องสอบแยกจากหัวใจ มีแบบฝึกที่ทีมสร้างและลิงก์ต้นฉบับจาก สจล. มข. ม.อ. และ ETS เอกสารโครงสร้างกับข้อสอบตัวอย่างมีป้ายแยกกันครับ” |
-| 4:35–5:00 | ถ้าเตรียมบัญชีไว้แล้ว เปิดแผนที่บทเรียนแล้วชี้จำนวนบทที่ผ่านบนแท็บ Unit 01/02 ถ้าไม่พร้อม ให้ชี้ส่วนเก็บข้อมูลในเครื่องแทน | “บทเรียนในบัญชีส่งคำตอบให้ฐานข้อมูลตรวจครับ ส่วนด่านที่สาธิตวันนี้ยังบันทึกแยกในเบราว์เซอร์ งานต่อไปคือซิงก์จุดเล่นต่อข้ามอุปกรณ์และวัดว่าผู้เรียนจำคำที่ทวนได้แค่ไหนครับ” |
+| 4:35–5:00 | กลับหน้าหลัก → ดูแผนที่บทเรียน → UNIT 02 → Past and future แล้วเปิดผลเรียน | “ที่เกาะนี้เราได้โจทย์ใหม่ทุกวันครับ แต่ละด่านมีสิบข้อ กราฟใช้คะแนนครั้งแรก จึงเล่นซ้ำเพื่อทบทวนได้โดยไม่ทำให้กราฟสูงขึ้นครับ” |
 
 ### โพยสำหรับคนสาธิตเท่านั้น
 
@@ -38,16 +57,16 @@
 
 ## 2. เตรียมเครื่องก่อนพรีเซนต์
 
-**สาธิตเสริม 30 วินาที** กด **ฝึก Unit วันนี้** บนหน้าแรก → เลือก Unit 02 · Past and future ในเดโม → **เริ่มชุดวันนี้** แล้วตอบหนึ่งข้อ ปิดและกด **ฝึกต่อวันนี้** ให้เห็นเฉลยเดิม ในบัญชีให้เลือกแท็บ UNIT 02 ก่อนเลือกบท พูดว่า “เรามีชุดฝึกเสริมวันละสิบข้อต่อบท เปลี่ยนตอนเที่ยงคืนเวลาไทย เว้นข้อเดิมเจ็ดวันเต็ม และเก็บคะแนนดีที่สุดของแต่ละวันในเบราว์เซอร์ ผลบทเรียนหลักยังอยู่ครับ”
+**สาธิตเสริม 30 วินาที** เปิดแผนที่บทเรียน → UNIT 02 → กดด่าน **Past and future** ตอบหนึ่งข้อแล้วปิด กดด่านเดิมที่ขึ้น **เล่นต่อ 1/10** เพื่อดูคำตอบเดิม เมื่อจบชุดให้ชี้ ✓ และคะแนนบนด่าน เปิด **ประวัติคะแนนรายวัน** ใต้เกาะเพื่อดูคะแนนดีที่สุดของแต่ละวัน
 
-1. เปิด PowerShell ที่รากโปรเจกต์ ลอง หน้าเว็บรุ่นในเครื่อง <http://127.0.0.1:3000/> ก่อน ถ้าเปิดได้และเห็นเส้นทางฝึกหลังเข้าเดโม ให้ใช้หน้าดังกล่าว ถ้ายังไม่ได้เปิด ให้เริ่มด้วยคำสั่งนี้เมื่อมี build ล่าสุดแล้ว
+1. เปิด PowerShell ที่รากโปรเจกต์ ตรวจว่าอยู่บน `dev` แล้วลองเปิด <http://127.0.0.1:3001/> ถ้าเซิร์ฟเวอร์ยังไม่ทำงาน ให้รันคำสั่งนี้
 
 ```powershell
-npm.cmd run start -- --hostname 127.0.0.1 --port 3000
+npm.cmd run dev -- --hostname 127.0.0.1 --port 3001
 ```
 
-2. ถ้ายังไม่มี build ให้รัน `npm.cmd run build` ก่อนเริ่มเซิร์ฟเวอร์ เปิดเทอร์มินัลค้างไว้ ถ้าพอร์ตถูกใช้ให้เปลี่ยนเป็น 3001 และใช้พอร์ตเดียวตลอดการซ้อม เพราะเบราว์เซอร์เก็บข้อมูลแยกตามที่อยู่และพอร์ต
-3. เปิด Chrome โปรไฟล์แยกสำหรับเดโม เตรียม ทางลัดเดโม <http://127.0.0.1:3000/#unit01> และ วัดระดับ <http://127.0.0.1:3000/#placement> ก่อนเริ่ม ถ้าซ้อมในโหมดไม่ระบุตัวตน ให้ปิดทุกหน้าต่างในโหมดนั้นแล้วเปิดใหม่เพื่อเริ่มด้วยข้อมูลว่าง ห้ามใช้ปุ่มล้างผลกับข้อมูลที่ต้องการเก็บ
+2. เปิดเทอร์มินัลค้างไว้และใช้ที่อยู่เดิมตลอดการสาธิต ถ้าต้องเปลี่ยนพอร์ต ให้เปลี่ยนลิงก์ที่เปิดตามด้วย เพราะเบราว์เซอร์เก็บผลเดโมแยกตามที่อยู่และพอร์ต
+3. เปิด Chrome โปรไฟล์แยกสำหรับเดโม เตรียม ทางลัดเดโม <http://127.0.0.1:3001/#unit01> และ วัดระดับ <http://127.0.0.1:3001/#placement> ก่อนเริ่ม ถ้าซ้อมในโหมดไม่ระบุตัวตน ให้ปิดทุกหน้าต่างในโหมดนั้นแล้วเปิดใหม่เพื่อเริ่มด้วยข้อมูลว่าง ห้ามใช้ปุ่มล้างผลกับข้อมูลที่ต้องการเก็บ
 4. ถ้าจะสาธิตบัญชี ให้เข้าบัญชีทดสอบในโปรไฟล์อื่นก่อนต่อจอ ตรวจแท็บ UNIT 01/02 หลีกเลี่ยงการเปิดโปรไฟล์ อีเมล ไฟล์ตั้งค่า หรือรหัสผ่านบนจอ ไม่ส่งคำตอบจากบัญชีส่วนตัวเพียงเพื่อสาธิต
 5. ทดสอบลำโพงที่ ฝึกฝน → Flashcards คำศัพท์ → TOEIC → **ฟังเสียงอ่าน** บัตรคำใช้ไฟล์เสียงในเว็บ กดซ้ำเพื่อฟังจากต้นคำได้ สำหรับข้อฟังในด่านใช้ **อ่านแทนเสียง** ได้ ถ้า Supabase ใช้ไม่ได้ให้กลับไปโปรไฟล์เดโมที่เปิดรอไว้ หรือใช้ด่านในเครื่องใต้ปุ่ม **ลองใหม่**
 
@@ -78,7 +97,8 @@ npm.cmd run start -- --hostname 127.0.0.1 --port 3000
 | หน้า | ทำอะไรและใช้อย่างไร | ไฟล์หลัก |
 |---|---|---|
 | ห้องเรียน | เลือกแผนที่ ไวยากรณ์ รากศัพท์ หรือ Flashcards ในเดโมมีทางลัดฝึกฟังด้วย | [activity-page.tsx](../frontend/src/features/learning/activity-page.tsx) |
-| แผนที่บทเรียน | เลือกบทที่เปิดให้เรียน ดูเป้าหมายแล้วเริ่มทำแบบฝึกหัด เดโม Unit 01 มี Present simple และ Campus calls | [catalog.ts](../frontend/src/features/learning/catalog.ts) · [learning-map.tsx](../frontend/src/features/learning/learning-map.tsx) · [map.module.css](../frontend/src/features/learning/map.module.css) · [live.tsx](../frontend/src/features/learning/live.tsx) |
+| แผนที่บทเรียน | เดโมและบัญชีใช้เกาะเดียวกัน สลับ UNIT 01 มี 4 ด่าน หรือ UNIT 02 มี 5 ด่าน กดด่านเพื่อเริ่ม 10 ข้อหรือเล่นต่อ | [unit-daily-panel.tsx](../frontend/src/features/learning/unit-daily-panel.tsx) · [map.module.css](../frontend/src/features/learning/map.module.css) · [unit-daily-bank.ts](../frontend/src/features/learning/unit-daily-bank.ts) · [unit-daily.ts](../frontend/src/features/learning/unit-daily.ts) |
+| บทเรียนหลัก | ในเดโมมี Present simple และ Campus calls เข้าจากปุ่มเริ่มไวยากรณ์หรือฝึกฟัง ส่วนบัญชีใช้ปุ่มเริ่มเรียนหรือทบทวนบทเรียนหลัก | [learning-map.tsx](../frontend/src/features/learning/learning-map.tsx) · [catalog.ts](../frontend/src/features/learning/catalog.ts) · [live.tsx](../frontend/src/features/learning/live.tsx) · [live-exercise.tsx](../frontend/src/features/learning/live-exercise.tsx) |
 | ไวยากรณ์ | เดโมเปิดบท Present simple เลือกคำกริยาตามประธาน ส่วนบัญชีมีคู่มือกฎและตัวอย่างให้เปิดอ่าน | [practice.tsx](../frontend/src/features/learning/practice.tsx) · [study-guide.tsx](../frontend/src/features/learning/study-guide.tsx) · [live-exercise.tsx](../frontend/src/features/learning/live-exercise.tsx) |
 | ฝึกฟัง | เปิด Campus calls เล่นเสียง ฟังซ้ำ ปรับความเร็วแล้วเลือกคำตอบ | [practice.tsx](../frontend/src/features/learning/practice.tsx) · [live-exercise.tsx](../frontend/src/features/learning/live-exercise.tsx) |
 | เฉลยหลังส่ง | ทำครบแล้วตรวจคำตอบ เลือกดูรายข้อ เปรียบเทียบคำตอบ และเปิดฝึกอีกครั้ง | [practice.tsx](../frontend/src/features/learning/practice.tsx) ส่วน Report · [demo.ts](../frontend/src/features/learning/demo.ts) · [hub.tsx](../frontend/src/features/learning/hub.tsx) · [live-exercise.tsx](../frontend/src/features/learning/live-exercise.tsx) |
@@ -106,7 +126,9 @@ npm.cmd run start -- --hostname 127.0.0.1 --port 3000
 | ห้องสอบ | เปิดฝึกตามเป้าหมาย เลือก Exit Exam หรือ TOEIC ทำชุดสั้นแล้วดูผล หรือขยายแหล่งฝึกจากมหาวิทยาลัยและ ETS | [exam-center.tsx](../frontend/src/features/learning/exam-center.tsx) ส่วน ExamCenter และ MiniTest |
 | วัดระดับ / จำลองการสอบ | ในเดโมเลือกชุด ตอบและยืนยันทีละข้อ ส่งแล้วดูผลและเฉลย ชุดจำลองแสดงเวลาโดยไม่จำกัดเวลา | [exam.tsx](../frontend/src/features/learning/exam.tsx) · [exam-center.tsx](../frontend/src/features/learning/exam-center.tsx) ส่วน DemoExams · [hub.tsx](../frontend/src/features/learning/hub.tsx) |
 | Advanced Exam ในบัญชี | เลือกชุดสอบที่มีข้อมูล เลือกคำตอบตามจำนวนที่โจทย์กำหนด ส่งและดูผลหรือประวัติ | [live.tsx](../frontend/src/features/learning/live.tsx) · [live-exercise.tsx](../frontend/src/features/learning/live-exercise.tsx) · [rpc.ts](../frontend/src/features/learning/rpc.ts) |
-| ผลเรียน | ดูบทที่จบ คะแนน Grammar/Listening และคำแนะนำบทถัดไปหรือทบทวนข้อผิด | [progress-summary.tsx](../frontend/src/features/learning/progress-summary.tsx) · [hub.tsx](../frontend/src/features/learning/hub.tsx) สำหรับเดโม · [live-dashboard.tsx](../frontend/src/features/learning/live-dashboard.tsx) สำหรับบัญชี |
+| ผลเรียน → เป้าหมายวันนี้ | แผน 5/10/15 นาทีให้เป้า 1/2/3 ชุดตามลำดับ บทเดิมจบซ้ำในวันเดียวกันนับครั้งเดียว | [study-plan.tsx](../frontend/src/features/learning/study-plan.tsx) · [daily-report.tsx](../frontend/src/features/learning/daily-report.tsx) |
+| ผลเรียน → ความแม่นยำและกราฟ | เลือก 7 หรือ 30 วันเพื่อเปลี่ยนช่วงกราฟ ส่วน Grammar และ Listening ใช้ 30 วันเสมอ ต้องมีอย่างน้อย 20 ข้อต่อทักษะจึงแสดงเปอร์เซ็นต์ | [daily-report.tsx](../frontend/src/features/learning/daily-report.tsx) · [unit-daily-panel.tsx](../frontend/src/features/learning/unit-daily-panel.tsx) |
+| ผลเรียน → ผลสะสม | ดูจำนวนบทหลักที่ทำแล้ว คะแนนรายทักษะของบทหลัก และด่านสะสม | [progress-summary.tsx](../frontend/src/features/learning/progress-summary.tsx) · [trail-map.tsx](../frontend/src/features/learning/trail-map.tsx) ส่วน `TrailStats` |
 | คำศัพท์ของฉัน | เลื่อนในผลเรียน ดูจำนวนฝึกแล้วจาก 100 คำ จำได้จากการประเมินล่าสุด และถึงวันทวน แยกตามชุดสอบ คำที่จำได้อาจถึงวันทวนอีกครั้ง | [progress-summary.tsx](../frontend/src/features/learning/progress-summary.tsx) ส่วน VocabularySummary · [card-review.ts](../frontend/src/features/learning/card-review.ts) |
 | ภารกิจและ Streak | เดโมเปิดผลเรียน → ภารกิจวันนี้ ดูเงื่อนไข รับ Coins เมื่อครบ และเปิดดู Streak หรือใช้สิทธิ์รักษาสถิติเมื่อมี | [community.tsx](../frontend/src/features/learning/community.tsx) · [workspace.ts](../frontend/src/features/learning/workspace.ts) · [live-dashboard.tsx](../frontend/src/features/learning/live-dashboard.tsx) ส่วนภารกิจบัญชี |
 | โปรไฟล์และอันดับ | ในเดโมเปิดโปรไฟล์ แก้ชื่อแล้วบันทึก กดดูอันดับเพื่อดูตำแหน่งในข้อมูลตัวอย่าง | [hub.tsx](../frontend/src/features/learning/hub.tsx) · [community.tsx](../frontend/src/features/learning/community.tsx) · [live-dashboard.tsx](../frontend/src/features/learning/live-dashboard.tsx) ส่วนโปรไฟล์บัญชี |
@@ -114,13 +136,25 @@ npm.cmd run start -- --hostname 127.0.0.1 --port 3000
 
 ### หน้าทดลองสำหรับทีมพัฒนา
 
-- /playground <http://127.0.0.1:3000/playground> เปิดตัวอย่างแผนที่จาก [playground/page.tsx](../frontend/src/app/playground/page.tsx) สำหรับพรีเซนต์ให้ใช้ Demo Login เพื่อได้เส้นทางแบบฝึกครบกว่า
-- /playground/components <http://127.0.0.1:3000/playground/components> ทดสอบปุ่ม ฟอร์ม หน้าต่าง และสถานะ UI จาก [components/page.tsx](../frontend/src/app/playground/components/page.tsx) และ [ชุด UI กลาง](../frontend/src/components/ui/index.tsx)
-- /playground/roots <http://127.0.0.1:3000/playground/roots> ทดลองค้นคำและสำรวจต้นไม้รากศัพท์จาก [roots/page.tsx](../frontend/src/app/playground/roots/page.tsx) ใช้ข้อมูลตัวอย่าง อ่านรายละเอียดใน [แผน Root Word Universe V2](root-word-universe-v2.md)
+- /playground <http://127.0.0.1:3001/playground> เปิดตัวอย่างแผนที่จาก [playground/page.tsx](../frontend/src/app/playground/page.tsx) สำหรับพรีเซนต์ให้ใช้ Demo Login เพื่อได้เส้นทางแบบฝึกครบกว่า
+- /playground/components <http://127.0.0.1:3001/playground/components> ทดสอบปุ่ม ฟอร์ม หน้าต่าง และสถานะ UI จาก [components/page.tsx](../frontend/src/app/playground/components/page.tsx) และ [ชุด UI กลาง](../frontend/src/components/ui/index.tsx)
+- /playground/roots <http://127.0.0.1:3001/playground/roots> ทดลองค้นคำและสำรวจต้นไม้รากศัพท์จาก [roots/page.tsx](../frontend/src/app/playground/roots/page.tsx) ใช้ข้อมูลตัวอย่าง อ่านรายละเอียดใน [แผน Root Word Universe V2](root-word-universe-v2.md)
 
 ## 4. ถ้าอาจารย์ขอให้เปิดโค้ด
 
 เปิด VS Code แล้วกด Ctrl+P พิมพ์ชื่อไฟล์ ใช้ Ctrl+F ค้นชื่อฟังก์ชันตามลำดับนี้
+
+### ตัวอย่างแรก กดด่านบนเกาะแล้วคะแนนไปไหน
+
+1. เปิด [learning-map.tsx](../frontend/src/features/learning/learning-map.tsx) สำหรับเดโม หรือ [live.tsx](../frontend/src/features/learning/live.tsx) ฟังก์ชัน `Overview` สำหรับบัญชี ค้น `<UnitDaily` เพื่อชี้ว่าทั้งสองโหมดใช้แผนที่เดียวกัน
+2. เปิด [unit-daily-panel.tsx](../frontend/src/features/learning/unit-daily-panel.tsx) ค้น `start(s)` ตรงปุ่มด่าน เมื่อกด ระบบค้นรอบของบทนั้นในวันนี้ ถ้าพบจะเปิดต่อ ถ้ายังไม่มีจึงสร้างชุดใหม่
+3. เปิด [unit-daily.ts](../frontend/src/features/learning/unit-daily.ts) ค้น `thaiDay` และ `createRound` อธิบายการเปลี่ยนวันตามเวลาไทย เลี่ยงข้อที่เจอใน 7 วันล่าสุด และนำข้อผิดที่ถึงเวลาทวนกลับมาได้สูงสุด 2 ข้อ จากนั้นเปิด [unit-daily-bank.ts](../frontend/src/features/learning/unit-daily-bank.ts) ค้น `dailyItem` เพื่อดูโจทย์ 9 บท บทละ 100 ข้อ
+4. กลับไป [unit-daily-panel.tsx](../frontend/src/features/learning/unit-daily-panel.tsx) ค้น `updated.first` และ `updated.best` ถ้าทำครั้งแรก 6/10 แล้วเล่นซ้ำได้ 9/10 ด่านแสดง 9/10 แต่กราฟยังใช้ 6/10 เมื่อข้ามเที่ยงคืน ✓ หายไป ประวัติเดิมยังอยู่ รอบที่เปิดค้างทำต่อได้โดยนับตามวันเริ่ม
+5. เปิด [daily-report.tsx](../frontend/src/features/learning/daily-report.tsx) ค้น `recent`, `period` และ `recommended` เพื่อชี้ช่วงเวลาและการเลือกบทที่ควรทวน ประวัติเก่าที่มีเฉพาะคะแนนสูงสุดจะไม่ถูกนับเป็นครั้งแรก ดูหลักฐานใน [unit-daily.spec.ts](../frontend/tests/unit-daily.spec.ts)
+
+**ถ้าถามถึงฐานข้อมูล** เปิด [rpc.ts](../frontend/src/features/learning/rpc.ts) ค้น `submit_lesson` แล้วเปิด [SQL บทเรียนหลัก](../database/supabase/migrations/202612170001_learning.sql) เพื่อดูการตรวจผลบทหลักในบัญชี ส่วนประวัติรายวันบนเกาะใช้ `storageKey` ใน [unit-daily.ts](../frontend/src/features/learning/unit-daily.ts) ยังไม่ซิงก์ข้ามอุปกรณ์
+
+### ตัวอย่างที่สอง พลิกบัตรคำแล้วระบบนัดทวนอย่างไร
 
 1. **ทางเข้าระบบ** เปิด [home.tsx](../frontend/src/app/home.tsx) ค้น LearningMap และ LiveLearning อธิบายว่าหนึ่งทางเข้ามีทั้งเดโมและโหมดบัญชี
 2. **หน้าจอ** เปิด [activity-page.tsx](../frontend/src/features/learning/activity-page.tsx) ค้น ExamFlashcards เพื่อชี้ว่าปุ่มเรียกหน้าต่างฝึกอย่างไร
@@ -132,7 +166,7 @@ npm.cmd run start -- --hostname 127.0.0.1 --port 3000
 
 **ข้อมูลเก็บที่ไหน?** เดโมใช้ข้อมูลในเบราว์เซอร์ ร่างบางแบบฝึกเก็บใน sessionStorage ของแท็บ ส่วนแผนและตารางทวนใช้ localStorage แยกตามขอบเขตผู้ใช้ โหมดบัญชีมีโค้ดเชื่อม Supabase ผ่าน [rpc.ts](../frontend/src/features/learning/rpc.ts) สำหรับข้อมูลเรียนและการส่งผล แต่ยังไม่ได้ยืนยันทุกเส้นทางบนบัญชีจริงและอุปกรณ์อื่น
 
-**ใช้เทคโนโลยีอะไร?** หน้าเว็บใช้ Next.js, React และ TypeScript บัตรพลิกใช้ CSS 3D ส่วน Berry มีโค้ดแสดงโมเดลแยกใน [berry-scene.ts](../frontend/src/features/learning/berry-scene.ts) เสียงอ่านบัตรคำใช้ระบบสังเคราะห์เสียงของเบราว์เซอร์ คุณภาพขึ้นกับอุปกรณ์
+**ใช้เทคโนโลยีอะไร?** หน้าเว็บใช้ Next.js, React และ TypeScript บัตรพลิกใช้ CSS 3D ส่วน Berry มีโค้ดแสดงโมเดลแยกใน [berry-scene.ts](../frontend/src/features/learning/berry-scene.ts) เสียงอ่านบัตรคำชุดสอบใช้ไฟล์ WAV ใน `frontend/public/pronunciation/` ก่อน หากเล่นไม่ได้จึงลองใช้เสียงสังเคราะห์ของเบราว์เซอร์ ดู [exam-flashcards.tsx](../frontend/src/features/learning/exam-flashcards.tsx)
 
 **คะแนนเชื่อถือได้แค่ไหน?** แยกคะแนนโจทย์ที่มีเฉลยออกจากการกดจำได้เอง การฝึกพูดเป็นการอัดแล้วฟังเทียบ ชุดข้อสอบสั้นใช้ฝึกและยังไม่รับรองคะแนนสอบจริงหรือเกณฑ์ผ่านมหาวิทยาลัย
 

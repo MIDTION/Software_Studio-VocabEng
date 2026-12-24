@@ -6,7 +6,7 @@ export const dayLabel = (day:number) => new Date(day*dayMs).toLocaleDateString('
   timeZone:'UTC',day:'numeric',month:'short',year:'numeric',
 });
 export type Round = {
-  day:number; ids:number[]; review:number[]; answers:string[]; checked:boolean; best?:number;
+  day:number; ids:number[]; review:number[]; answers:string[]; checked:boolean; first?:number; best?:number;
 };
 export type RecordBook = {
   rounds:Round[]; errors:Record<number,number>; best?:number;

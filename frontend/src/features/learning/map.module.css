@@ -383,3 +383,40 @@
     top: 56%;
   }
 }
+
+.node:nth-of-type(5) {
+  left: 80%;
+  top: 9%;
+}
+
+.map:has(.node:nth-of-type(5))::after {
+  content: '';
+  position: absolute;
+  top: 18%;
+  left: 80%;
+  height: 42%;
+  border-left: 0.65cqw dotted #fa9cb8;
+  pointer-events: none;
+}
+
+.node { z-index: 1; }
+
+.node b {
+  line-height: 1.18;
+  padding: 0.75cqw 0.4cqw;
+  overflow-wrap: anywhere;
+}
+
+.node small {
+  color: var(--color-ink);
+  background: #ffffffe6;
+  border-radius: 1em;
+  padding: 0 0.7em;
+  font-size: clamp(10px, 2cqw, 15px);
+}
+
+@container (max-width: 520px) {
+  .node { width: 30%; }
+  .node b { font-size: 3.35cqw; }
+  .node:nth-of-type(5) { top: 3%; }
+}

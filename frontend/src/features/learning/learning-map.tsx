@@ -20,12 +20,7 @@ import { Avatar, Modal } from '@/components/ui';
 import { catalog } from './catalog';
 import styles from './map.module.css';
 
-const nodes = [
-  ...catalog,
-  { title: 'Past simple', skill: 'Grammar' },
-  { title: 'Short talks', skill: 'Listening' },
-];
-
+const nodes = catalog;
 
 export function LearningMap({ demo = false, entry = 'map' }: { demo?: boolean; entry?: Screen }) {
   const [results, setResults] = useState<Results>(empty);
@@ -184,46 +179,11 @@ export function LearningMap({ demo = false, entry = 'map' }: { demo?: boolean; e
               ...(demo ? [['สำรวจคำศัพท์', 'สำรวจคำที่มีรากเดียวกัน', () => setView('roots')] as [string, string, () => void]] : []),
             ]}
           />}
-          <div className={styles.heading}>
-            {view === 'map' ? <h2 id="lessons" tabIndex={-1}>แผนที่บทเรียน</h2> : <h1>แผนที่บทเรียน</h1>}
-            <p>
-              UNIT 01 <span>/</span> Campus life
-            </p>
-          </div>
-          <UnitDaily key={'daily-'+resetCount} />
-          <section className={styles.map} aria-label="แผนที่บทเรียน">
-            {nodes.map((node, i) => {
-              const done = demo ? !!results[i] : i < completed;
-              const status = done
-                ? 'จบแล้ว'
-                : i === next
-                  ? completed
-                    ? 'แนะนำถัดไป'
-                    : 'แนะนำให้เริ่ม'
-                  : i > 1
-                    ? 'แผนระยะถัดไป'
-                    : 'ยังไม่เริ่ม';
-              return (
-                <button
-                  key={node.title}
-                  className={styles.node}
-                  disabled={i > 1}
-                  onClick={() => start(i)}
-                  data-state={done ? 'done' : i === next ? 'next' : 'future'}
-                >
-                  <span>{done ? '✓' : '0' + (i + 1)}</span>
-                  <b>{node.title}</b>
-                  <small>
-                    {node.skill} · {status}
-                  </small>
-                </button>
-              );
-            })}
-          </section>
+          <UnitDaily key={'daily-'+resetCount} home={view==='map'}>
           <aside className={styles.side}>
             <section>
               <p className="text-label font-bold text-berry">
-                {completed === 2 ? 'เรียนครบแล้ว' : completed ? 'เรียนต่อ' : 'เริ่มเรียน'}
+                {completed === 2 ? 'ทบทวนบทเรียนหลัก' : completed ? 'เรียนต่อ' : 'เริ่มเรียน'}
               </p>
               <h2>{current.title}</h2>
               <p className="text-muted">{current.skill} · 5 ข้อ · ประมาณ 4 นาที</p>
@@ -234,13 +194,13 @@ export function LearningMap({ demo = false, entry = 'map' }: { demo?: boolean; e
             </section>
             <section>
               <div className="flex flex-wrap items-baseline gap-3 font-bold">
-                <h3 className="text-[22px]">ความคืบหน้าใน Unit</h3>
+                <h3 className="text-[22px]">บทเรียนหลักสะสม</h3>
                 <span className="text-berry">{completed} / 2 บท</span>
               </div>
               <progress aria-label="ความคืบหน้าใน Unit" value={completed} max={2} />
               <p className="text-muted">
                 {completed === 2
-                  ? 'จบ Unit 01 แล้ว'
+                  ? 'มีผลครบ 2 บทหลักแล้ว'
                   : completed
                     ? 'จบ ' + catalog[1 - next].title + ' แล้ว'
                     : 'ยังไม่ได้เริ่มบทเรียน'}
@@ -255,6 +215,7 @@ export function LearningMap({ demo = false, entry = 'map' }: { demo?: boolean; e
               )}
             </section>
           </aside>
+          </UnitDaily>
         </main>
       )}
       <Modal open={!!panel} title={panel} onClose={close}>

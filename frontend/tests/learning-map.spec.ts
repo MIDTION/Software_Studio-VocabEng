@@ -8,10 +8,10 @@ for (const width of [320, 768, 1280]) {
     await page.setViewportSize({ width, height: 880 });
     await page.goto(url);
     const button = (name: RegExp) => page.getByRole('button', { name });
-    const progress = page.getByRole('progressbar');
+    const progress = page.getByRole('progressbar',{name:'ความคืบหน้าใน Unit'});
     const dialog = page.getByRole('dialog');
-    await expect(button(/Past simple/)).toBeDisabled();
-    await expect(button(/Short talks/)).toBeDisabled();
+    await expect(button(/Past simple/)).toBeEnabled();
+    await expect(button(/Short talks/)).toBeEnabled();
     for (const [count, title, action] of [
       [1, 'Campus calls', /เริ่มฝึกฟัง/],
       [0, 'Present simple', /เริ่มไวยากรณ์/],

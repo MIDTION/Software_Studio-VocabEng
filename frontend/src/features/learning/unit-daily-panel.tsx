@@ -7,11 +7,15 @@ import {useStudyPlan} from './study-plan';
 import {blank, createRound, dayLabel, dayMs, storageKey, thaiDay, type Library, type Round} from './unit-daily';
 import {dailyItem, slugs, topics, unitOf} from './unit-daily-bank';
 
-export function UnitDaily({unit}: {unit?:number}) {
+import styles from './map.module.css';
+import {DailyReport} from './daily-report';
+
+export function UnitDaily({report, home, children, initialUnit=1}: {report?:boolean; home?:boolean; children?:React.ReactNode; initialUnit?:number}) {
   const key=storageKey(useContext(RoundScope));
   const plan=useStudyPlan();
   const [day,setDay]=useState(0);
   const [library,setLibrary]=useState<Library>({});
+  const [unit,select]=useState(initialUnit);
   const [slug,choose]=useState<LessonSlug>(unit===2?'tenses-in-action':'present-simple');
   const [active,open]=useState<number>();
   const [warning,warn]=useState('');
@@ -31,6 +35,7 @@ export function UnitDaily({unit}: {unit?:number}) {
           const book=data[topic];
           if(!book) continue;
           if(!book.errors || !Array.isArray(book.rounds) || book.rounds.some((r:Round)=>
+            [r.first,r.best].some(n=>n!==undefined&&(!Number.isInteger(n)||n<0||n>10))||
             !Number.isInteger(r.day)||!Array.isArray(r.ids)||r.ids.length!==10||
             r.ids.some(id=>!Number.isInteger(id)||id<0||id>99)||!Array.isArray(r.answers)||
             r.answers.length>10||!Array.isArray(r.review))) throw Error();
@@ -48,23 +53,26 @@ export function UnitDaily({unit}: {unit?:number}) {
   },[key]);
   if(!day) return null;
   const book=library[slug]??blank();
-  const today=book.rounds.find(r=>r.day===day);
+
   const round=book.rounds.find(r=>r.day===active);
-  const history=book.rounds.filter(r=>r.best!==undefined);
-  const save=(r:Round, errors=book.errors)=>{
+
+  const save=(r:Round, errors=book.errors, target=slug)=>{
+    const book=library[target]??blank();
     const rounds=[r,...book.rounds.filter(item=>item.day!==r.day)].sort((a,b)=>b.day-a.day);
     const best=r.best===undefined?book.best:Math.max(book.best??0,r.best);
-    const data={...library,[slug]:{rounds,errors,best}};
+    const data={...library,[target]:{rounds,errors,best}};
     setLibrary(data);
     if(!warning){
       try {localStorage.setItem(key,JSON.stringify(data));}
       catch {warn('บันทึกไม่ได้ คะแนนรอบนี้จะอยู่จนกว่าจะปิดหน้านี้');}
     }
   };
-  function start(){
+  function start(target=slug){
+    choose(target);
+    const book=library[target]??blank();
     const date=thaiDay();
     setDay(date);
-    if(!book.rounds.some(r=>r.day===date)) save(createRound(book,date));
+    if(!book.rounds.some(r=>r.day===date)) save(createRound(book,date),book.errors,target);
     open(date);
   }
   const index=round ? round.answers.length-Number(round.checked) : 0;
@@ -72,23 +80,53 @@ export function UnitDaily({unit}: {unit?:number}) {
   const choice=round?.answers[index];
   const count=round?.answers.reduce((n,a,i)=>n+Number(a===dailyItem(slug,round.ids[i]).answer),0)??0;
   const close=()=>open(undefined);
-  return <section id="unit-daily" tabIndex={-1} aria-label="ชุดฝึกประจำวัน" className="col-span-full my-4 grid min-w-0 scroll-mt-32 gap-3 rounded-3xl bg-[#fff1dc] p-4 sm:p-6">
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <h2 className="text-xl font-bold">ชุดฝึกประจำวัน</h2>
-      <span className="text-sm">{dayLabel(day)} · เปลี่ยนชุด 00:00 น. เวลาไทย</span>
-    </div>
-    <p className="text-sm">10 ข้อต่อบท · ทวนข้อที่พลาดหลังเว้นอย่างน้อย 7 วัน · เก็บคะแนนในเครื่องแยกจากผล Unit</p>
-    <div className="flex flex-wrap items-center gap-3">
-      <select aria-label="เลือกบทฝึกรายวัน" value={slug} onChange={e=>choose(e.target.value as LessonSlug)}
-        className="min-h-12 w-full min-w-0 rounded-xl bg-white px-3 font-bold sm:w-auto">
-        {slugs.filter(s=>!unit||unitOf(s)===unit).map(s=><option key={s} value={s}>Unit 0{unitOf(s)} · {topics[s]}</option>)}
-      </select>
-      <Button onClick={start}>{today?.answers.length===10&&!today.checked?'ดูผลวันนี้':today?'ฝึกต่อวันนี้':'เริ่มชุดวันนี้'}</Button>
-    </div>
-    <p className="text-sm">วันนี้ {today?.best!==undefined?today.best+'/10 คะแนน':(today?.answers.length??0)+'/10 ข้อ'} · สูงสุด {book.best===undefined?'ยังไม่มีผล':book.best+'/10 คะแนน'}</p>
-    {history.length>0 && <details><summary className="min-h-11 cursor-pointer py-2 font-bold">ประวัติคะแนนรายวัน</summary>
-      <ul className="max-h-48 overflow-auto">{history.map(r=><li className="py-1" key={r.day}>{dayLabel(r.day)} · {r.best}/10</li>)}</ul>
-    </details>}
+  const current=(s:LessonSlug)=>library[s]?.rounds.find(r=>r.day===day);
+  const lessons=slugs.filter(s=>unitOf(s)===unit);
+  const next=lessons.find(s=>current(s)?.best===undefined);
+  const history=lessons.flatMap(s=>(library[s]?.rounds??[])
+    .filter(r=>r.best!==undefined).map(r=>({...r,slug:s}))).sort((a,b)=>b.day-a.day);
+  const Heading=home?'h2':'h1';
+  return <section aria-label="ชุดฝึกประจำวัน" className={report?'grid min-w-0 gap-3 rounded-3xl bg-[#fff1dc] p-4 sm:p-6':'min-w-0'}>
+    {report ? <DailyReport day={day} library={library} start={start}/> : <>
+      <div className={styles.mainTop}>
+        <div className={styles.heading}>
+          <Heading id="lessons" tabIndex={-1}>แผนที่บทเรียน</Heading>
+          <p>10 ข้อต่อด่าน · เปลี่ยนโจทย์เวลา 00:00 น. ไทย</p>
+        </div>
+        <div className={styles.unitTabs} role="tablist" aria-label="เลือกหน่วยเรียน">
+          {['Campus Life','Grammar & Errors'].map((name,i)=>{
+            const group=slugs.filter(s=>unitOf(s)===i+1);
+            const done=group.filter(s=>current(s)?.best!==undefined).length;
+            return <button key={name} role="tab" aria-selected={unit===i+1} onClick={()=>select(i+1)}
+              className="min-h-11 rounded-full border border-line bg-white px-4 py-2 text-sm font-bold aria-selected:border-berry aria-selected:bg-berry aria-selected:text-white">
+              UNIT 0{i+1}: {name} · วันนี้ {done}/{group.length}
+            </button>;
+          })}
+        </div>
+      </div>
+      <div className={styles.overviewGrid}>
+        <div className="min-w-0">
+          <section className={styles.map} aria-label={'แผนที่บทเรียน Unit '+unit}>
+            {lessons.map((s,i)=>{
+              const row=current(s);
+              const done=row?.best!==undefined;
+              const resume=row && (row.answers.length<10||row.checked);
+              return <button key={s} className={styles.node} onClick={()=>start(s)}
+                data-state={done?'done':s===next||row?'next':'new'}>
+                <span>{done?'✓':i+1}</span>
+                <b>{topics[s]}</b>
+                <small>{resume?'เล่นต่อ '+row.answers.length+'/10':done?'วันนี้ '+row.best+'/10':'เริ่มเล่น'}</small>
+              </button>;
+            })}
+          </section>
+          {history.length>0 && <details>
+            <summary className="min-h-11 cursor-pointer py-2 font-bold">ประวัติคะแนนรายวัน</summary>
+            <ul className="max-h-48 overflow-auto">{history.map(r=><li className="py-1" key={r.slug+r.day}>{dayLabel(r.day)} · {topics[r.slug]} · {r.best}/10</li>)}</ul>
+          </details>}
+        </div>
+        {children}
+      </div>
+    </>}
     {warning && <p role="alert">{warning}</p>}
     {round && <Modal open title={topics[slug]} onClose={close}>
       <div className="grid gap-3">
@@ -108,8 +146,9 @@ export function UnitDaily({unit}: {unit?:number}) {
               if(correct) delete errors[item.id]; else errors[item.id]=round.day;
               const updated={...round,answers,checked:true};
               if(answers.length===10){
+                updated.first=round.first??(round.best===undefined?count+Number(correct):undefined);
                 updated.best=Math.max(round.best??0,count+Number(correct));
-                plan?.finish('unitDaily');
+                if(round.day===thaiDay()) plan?.finish('unitDaily');
               }
               save(updated,errors);
             }}>{value}</button>)}

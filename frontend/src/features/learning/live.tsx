@@ -9,7 +9,7 @@ import { IslandHome } from './island-home';
 import { UnitDaily } from './unit-daily-panel';
 import { TrailMap } from './trail-map';
 import { useEffect, useState } from 'react';
-import type { ExamSlug, LessonSlug, LearningOverviewResponse, UnitSummary } from '@api/learning';
+import type { ExamSlug, LessonSlug, LearningOverviewResponse } from '@api/learning';
 import { Brand } from '@/components/brand';
 import { Badge, Button, Card, ProgressBar } from '@/components/ui';
 import { learningApi as api } from './rpc';
@@ -24,37 +24,8 @@ import styles from './map.module.css';
 const sections = ['Berry Island', 'คู่มือไวยากรณ์', 'ทบทวนข้อผิดพลาด', 'รากศัพท์', 'Advanced Exam'] as const;
 type Page = Destination | typeof sections[number] | 'Dashboard' | { lesson: LessonSlug } | { exam: ExamSlug };
 
-function getUnits(data: LearningOverviewResponse): UnitSummary[] {
-  if (data.units?.length) return data.units;
-  const counts = new Map<number, { completed: number; total: number }>();
-  for (const lesson of data.lessons) {
-    const unitNum = lesson.unit ?? 1;
-    const prev = counts.get(unitNum) ?? { completed: 0, total: 0 };
-    counts.set(unitNum, {
-      completed: prev.completed + (lesson.completed ? 1 : 0),
-      total: prev.total + 1,
-    });
-  }
-  return Array.from(counts.entries())
-    .sort(([a], [b]) => a - b)
-    .map(([unit, stat]) => ({
-      unit,
-      title: unit === 1 ? 'Berry Island' : `Unit ${String(unit).padStart(2, '0')}`,
-      subtitle: unit === 1 ? 'Campus life' : 'Grammar & practice',
-      completed: stat.completed,
-      total: stat.total,
-    }));
-}
-
 function Overview({ data, open, showHome }: { showHome: boolean; data: LearningOverviewResponse; open: (page: Page, skill?: Filter) => void }) {
-  const units = getUnits(data);
   const next = data.lessons.find(item => item.slug === data.nextLesson);
-  const initialUnit = next?.unit ?? units[0]?.unit ?? 1;
-  const [selectedUnit, setSelectedUnit] = useState<number>(initialUnit);
-  const activeUnit = units.find(u => u.unit === selectedUnit) ?? units[0];
-  const unitLessons = data.lessons.filter(item => (item.unit ?? 1) === (activeUnit?.unit ?? 1));
-  const useIslandMap = (activeUnit?.unit ?? 1) === 1 && unitLessons.length <= 4;
-
   return (
     <div className={styles.main}>
       {showHome && <IslandHome
@@ -70,107 +41,20 @@ function Overview({ data, open, showHome }: { showHome: boolean; data: LearningO
           ['เลือกชุดสอบ', 'เปิดห้องสอบและดูผลสอบที่ผ่านมา', () => open(sections[4])],
         ]}
       />}
-      <div className={styles.mainTop}>
-        <div className={styles.heading}>
-          {showHome ? <h2 id="lessons" tabIndex={-1}>แผนที่บทเรียน</h2> : <h1>แผนที่บทเรียน</h1>}
-          <p>
-            UNIT {String(activeUnit?.unit ?? 1).padStart(2, '0')} · {activeUnit?.subtitle ?? 'Campus life'}
-          </p>
-        </div>
-
-        {units.length > 1 && (
-          <div className={styles.unitTabs} role="tablist" aria-label="เลือกหน่วยเรียน">
-            {units.map(u => {
-              const isCurrent = u.unit === activeUnit?.unit;
-              return (
-                <button
-                  key={u.unit}
-                  type="button"
-                  role="tab"
-                  aria-selected={isCurrent}
-                  onClick={() => setSelectedUnit(u.unit)}
-                  className={`rounded-full border px-4 py-2 text-sm font-bold transition ${
-                    isCurrent
-                      ? 'border-berry bg-berry text-white shadow-sm'
-                      : 'border-line bg-white text-ink hover:border-berry hover:text-berry-dark'
-                  }`}
-                >
-                  UNIT {String(u.unit).padStart(2, '0')}: {u.title} ({u.completed}/{u.total})
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      <UnitDaily key={activeUnit?.unit} unit={activeUnit?.unit} />
-      <div className={styles.overviewGrid}>
-        <section
-          className={useIslandMap ? styles.map : 'grid gap-4 sm:grid-cols-2'}
-          aria-label={`แผนที่บทเรียน Unit ${activeUnit?.unit ?? 1}`}
-        >
-          {unitLessons.map((item, index) => {
-            const state = item.completed ? 'done' : item === next ? 'next' : 'new';
-            if (useIslandMap) {
-              return (
-                <button
-                  key={item.slug}
-                  className={styles.node}
-                  data-state={state}
-                  onClick={() => open({ lesson: item.slug })}
-                >
-                  <span>{item.completed ? '✓' : index + 1}</span>
-                  <b>{item.title}</b>
-                  <small>{item.completed ? 'จบแล้ว' : item === next ? `ถัดไป · ${item.skill}` : item.skill}</small>
-                </button>
-              );
-            }
-            return (
-              <button
-                key={item.slug}
-                data-state={state}
-                onClick={() => open({ lesson: item.slug })}
-                className={`group flex min-h-[146px] flex-col items-start gap-3 rounded-panel border bg-white p-5 text-left transition hover:-translate-y-0.5 hover:shadow-md ${
-                  state === 'next'
-                    ? 'border-berry/50 ring-2 ring-berry/15'
-                    : state === 'done'
-                      ? 'border-success/35'
-                      : 'border-line hover:border-berry/40'
-                }`}
-              >
-                <div className="flex w-full items-center justify-between gap-2">
-                  <span
-                    className={`inline-flex size-9 items-center justify-center rounded-full text-sm font-bold ${
-                      state === 'done'
-                        ? 'bg-success text-white'
-                        : state === 'next'
-                          ? 'bg-berry text-white'
-                          : 'bg-blush text-berry-dark'
-                    }`}
-                  >
-                    {item.completed ? '✓' : index + 1}
-                  </span>
-                  <Badge success={item.completed}>
-                    {item.completed ? 'จบแล้ว' : item === next ? 'บทถัดไป' : item.skill}
-                  </Badge>
-                </div>
-                <b className="text-lg font-bold text-ink group-hover:text-berry-dark">{item.title}</b>
-                <small className="mt-auto text-xs font-semibold text-muted">
-                  ทักษะ: {item.skill} · แตะเพื่อเริ่มฝึก
-                </small>
-              </button>
-            );
-          })}
-        </section>
-
+      <UnitDaily home={showHome} initialUnit={next?.unit===2?2:1}>
         <aside className={styles.side}>
           <section>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <strong className="text-2xl font-bold text-berry">{data.xp} EXP</strong>
               <Badge>เลเวล {1 + Math.floor(data.xp / 100)}</Badge>
             </div>
-            <h2>{next?.title ?? 'เรียนครบแล้ว'}</h2>
-            <ProgressBar label="บทเรียนทั้งหมด" value={data.completed} max={data.total} />
+            <p className="font-bold text-berry-dark">บทเรียนหลัก</p>
+            <h2>{next?.title ?? 'ทบทวนบทเรียนหลัก'}</h2>
+            <details>
+              <summary className="cursor-pointer py-2">ทบทวนบทเรียนหลัก</summary>
+              {data.lessons.map(item=><button key={item.slug} className="block min-h-11 text-left" onClick={()=>open({lesson:item.slug})}>{item.completed?'✓ ':''}{item.title}</button>)}
+            </details>
+            <ProgressBar label="บทเรียนหลักสะสม" value={data.completed} max={data.total} />
             <button
               className={styles.cta}
               onClick={() => open(next ? { lesson: next.slug } : sections[4])}
@@ -196,7 +80,7 @@ function Overview({ data, open, showHome }: { showHome: boolean; data: LearningO
             )}
           </section>
         </aside>
-      </div>
+      </UnitDaily>
     </div>
   );
 }

@@ -27,6 +27,29 @@ function valid(s: Save) {
 }
 
 
+export function TrailStats() {
+  const scope = useContext(RoundScope);
+  const cloud = process.env.NEXT_PUBLIC_TRAIL_SYNC === 'true' && scope !== 'demo' && scope !== 'preview';
+  const account = useTrailAccount(cloud,scope);
+  const [local,set] = useState<Save>();
+  useEffect(()=>{
+    if(cloud) return;
+    function load(){
+      try {
+        const value = JSON.parse(localStorage.getItem('berry:trail:v1:'+scope) ?? 'null') ?? initial();
+        set(valid(value) ? value : undefined);
+      } catch { set(undefined); }
+    }
+    load();
+    window.addEventListener('storage',load);
+    return ()=>window.removeEventListener('storage',load);
+  },[cloud,scope]);
+  const data = cloud ? account.snapshot?.state : local;
+  if(!data) return <p>{account.error || (cloud?'กำลังโหลดผลด่าน…':'อ่านผลด่านไม่ได้')}</p>;
+  const passed = goals.reduce((sum,g)=>sum+data[g].passed,0);
+  return <p>ด่านสะสม · Exit Exam {data['Exit Exam'].passed}/20 · TOEIC {data.TOEIC.passed}/20 · {cloud?account.snapshot?.xp:passed*20} EXP จากด่าน</p>;
+}
+
 export function TrailMap() {
   const scope = useContext(RoundScope);
   const key = 'berry:trail:v1:' + scope;
