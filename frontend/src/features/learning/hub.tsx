@@ -79,7 +79,7 @@ export function Hub(props: Props) {
         </h1>
         <Card className="flex min-h-[475px] flex-col gap-6 lg:p-10">
           {page === 'dashboard' ? (
-            <ProgressSummary
+            <ProgressSummary xp={props.xp}
                 demo
                 completed={results.filter(Boolean).length}
                 total={catalog.length}

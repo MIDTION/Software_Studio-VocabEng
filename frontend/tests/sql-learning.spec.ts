@@ -97,13 +97,13 @@ test('Chrome submits Unit 01 to the team SQL and reloads both units',async ({pag
     await expect(page.getByText(/คะแนน 5\/5/)).toBeVisible();
     await click('กลับแผนที่บทเรียน');
     await page.reload();
-    await expect(page.getByRole('tab',{name:/UNIT 01.*1\/4/})).toBeVisible();
+    await expect(page.getByRole('tab',{name:/UNIT 01.*0\/4/})).toBeVisible();
     await page.getByRole('tab',{name:/UNIT 02/}).click();
     const daily=page.getByRole('region',{name:'ชุดฝึกประจำวัน'});
-    await expect(daily.locator('option')).toHaveCount(5);
-    await daily.getByText('เริ่มชุดวันนี้').click();
+    await expect(daily.getByRole('region',{name:/แผนที่บทเรียน/}).getByRole('button')).toHaveCount(5);
+    await daily.getByRole('button',{name:/Tenses in action/}).click();
     await expect(page.getByRole('dialog')).toContainText('Tenses in action');
     await page.keyboard.press('Escape');
-    await expect(page.getByText('Tenses in Action',{exact:true}).first()).toBeVisible();
+    await expect(daily.getByRole('button',{name:/Tenses in action/})).toBeVisible();
   } finally {await db.close();}
 });

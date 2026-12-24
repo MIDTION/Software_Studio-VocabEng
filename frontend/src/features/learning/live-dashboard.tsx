@@ -90,7 +90,7 @@ function OverviewSection({
         <Badge>เลเวล {level} · ไม่ใช่ระดับ CEFR</Badge>
         <p className="text-sm text-muted break-all">{email || 'ผู้เรียน'}</p>
       </div>
-      <ProgressSummary
+      <ProgressSummary xp={overview.xp}
         completed={overview.completed}
         total={overview.total}
         skills={Object.entries(overview.skills).map(([name, score]) => ({

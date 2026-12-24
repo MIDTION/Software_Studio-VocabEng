@@ -70,15 +70,14 @@ export function IslandHome({ lesson, completed, total, start, links, look = 3, s
     <section className={styles.hero}>
       <div>
         <h1>ยินดีต้อนรับสู่ <span>Berry Island</span></h1>
-        <p>{complete ? 'เรียนครบทุกบทแล้ว ฝึกชุดใหม่ได้ทุกวัน' : 'วันนี้เราจะมาเรียนอะไรกันดี?'}</p>
+        <p>{complete ? 'วันนี้มีชุดฝึกใหม่ให้ลอง เลือกบทจากแผนที่ได้เลย' : 'วันนี้เราจะมาเรียนอะไรกันดี?'}</p>
         <div className={styles.actions}>
           <button className={styles.primary} onClick={start}>
             {complete ? 'ไปห้องสอบ' : completed ? 'เรียนต่อกับ Berry' : 'เริ่มเรียนกับ Berry'} →
           </button>
           <button onClick={() => document.getElementById('lessons')?.focus()}>ดูแผนที่บทเรียน ↓</button>
-          <button onClick={() => document.getElementById('unit-daily')?.focus()}>ฝึก Unit วันนี้ ↓</button>
         </div>
-        <small>{!complete && lesson && lesson + ' · '}เรียนจบแล้ว {completed} จาก {total} บท</small>
+        <small>{!complete && lesson && lesson + ' · '}บทเรียนหลักสะสม {completed} จาก {total} บท</small>
       </div>
       <div className={styles.scene}><Berry look={look} /></div>
     </section>
