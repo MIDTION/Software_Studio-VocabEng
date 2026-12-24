@@ -83,7 +83,7 @@ test('Chrome submits Unit 01 to the team SQL and reloads both units',async ({pag
         for(const i of [1,2,3,4,5,6,7,8,9,0]){
           await popup.getByRole('button',{name:qs[i].answer,exact:true}).click();
           await popup.getByText('ตรวจคำตอบ').click();
-          await popup.getByText(i===9 || i===0?'สรุปผล':'ข้อต่อไป').click();
+          if(i!==9 && i!==0) await popup.getByText('ข้อต่อไป').click();
         }
         await expect(popup).toContainText('9/10 · +20 EXP');
       } finally {await mobile.close();}

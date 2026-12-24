@@ -23,8 +23,10 @@ test('presentation rehearsal: one mistake, resume, correct and rest',async ({pag
     }
     await click(answer);
     await click('ตรวจคำตอบ');
-    await expect(dialog.getByRole('status')).toContainText('ถูกต้อง');
-    await click(i>=8?'สรุปผล':'ข้อต่อไป');
+    if(i<8){
+      await expect(dialog.getByRole('status')).toContainText('ถูกต้อง');
+      await click('ข้อต่อไป');
+    } else if(i===8) await expect(dialog).toContainText('แก้ข้อผิดฟรีอีก 1 ข้อ');
   }
   await expect(dialog).toContainText('9/10 · +20 EXP');
   await click('พักไว้ก่อน');
